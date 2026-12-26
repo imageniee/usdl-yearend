@@ -349,6 +349,7 @@ textarea{resize:vertical;min-height:70px}
         <div class="row">
           <button class="btn small" id="hSoloBig" type="button">매칭 결과 크게 보기</button>
           <button class="btn small" id="hSoloBest" type="button">궁합 1위 커플 팀에 +20씩</button>
+          <button class="btn small" id="hSoloWorst" type="button">궁합 꼴찌 커플 팀에 −5씩</button>
           <button class="btn small" id="hSoloReset" type="button">매칭 초기화</button>
         </div>
         <div id="hSoloPreview" class="scorelist"></div>
@@ -1047,6 +1048,9 @@ function wire(){
   $("hSoloBig").onclick=()=>openMatchBoard();
   $("hSoloBest").onclick=async()=>{ const g=(soloMatch.groups||[])[0]; if(!g){ $("hSoloStatus").textContent="먼저 매칭을 계산해 주세요."; return; }
     if(!confirm((g.names||[]).join(", ")+"의 팀에 각각 +20점을 줄까요?")) return; for(const id of g.m) await addScoreFor(id,20); $("hSoloStatus").textContent="궁합 1위 커플의 팀에 +20점씩 줬어요."; };
+  $("hSoloWorst").onclick=async()=>{ const gs=soloMatch.groups||[]; if(gs.length<2){ $("hSoloStatus").textContent="매칭된 커플이 두 쌍 이상이어야 해요."; return; }
+    const g=gs[gs.length-1]; if(!confirm((g.names||[]).join(", ")+" (궁합 "+g.score+"%)의 팀에서 각각 5점을 뺄까요?")) return;
+    for(const id of g.m) if(!await addScoreFor(id,-5)) return; $("hSoloStatus").textContent="궁합 꼴찌 커플의 팀에서 5점씩 뺐어요."; };
   $("hSoloReset").onclick=async()=>{ if(!confirm("매칭 결과와 모든 성향 답변을 지울까요?")) return;
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
