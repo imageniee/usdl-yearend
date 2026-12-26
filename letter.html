@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a241f">
+<meta property="og:title" content="사랑의 우체통 · 2026 USDL">
+<meta property="og:description" content="고마웠던 사람에게 익명으로 편지를 보내세요.">
+<title>사랑의 우체통</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#7a241f;--deep:#5c1915;--paper:#fbf5e6;--ink:#2b2418;--gold:#e6c377;--cream:#f6e7cf;--green:#2f5a3f;
+  --display:"Black Han Sans","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--cream);font:17px/1.6 var(--body);padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font:400 clamp(34px,9vw,46px)/1.15 var(--display);color:#fff;margin:0;text-align:center}
+.lead{text-align:center;margin:8px 0 20px}
+.narrow{max-width:480px;margin:0 auto}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+label{display:block;font-weight:700;margin-bottom:6px}
+.paper input,.paper select,.paper textarea{width:100%;background:#fff;color:var(--ink);border:1px solid #cdbd9c;border-radius:10px;padding:12px;font-size:17px}
+.paper textarea{min-height:190px;resize:vertical;line-height:1.7}
+.f+.f{margin-top:18px}
+.cnt{text-align:right;font-size:13px;color:#75684f;margin-top:4px}
+.big{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:19px;padding:15px;margin-top:14px}
+.big:disabled{opacity:.5;cursor:default}
+.msg{min-height:1.6em;margin:10px 0 0;text-align:center;font-size:15px}.paper .msg{color:#8b2d2a}
+.sent{text-align:center}.sent b{display:block;font:400 28px/1.3 var(--display);margin:6px 0}
+.screen{max-width:1200px;margin:0 auto;min-height:calc(100dvh - 130px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.screen h1{font-size:clamp(44px,8vw,104px)}
+.screen p{margin:0;font-size:clamp(18px,2.4vw,30px)}
+.screen img{width:min(340px,42vh,70vw);background:#fff;padding:26px;border-radius:16px;image-rendering:pixelated}
+.n{color:var(--gold);font-weight:700}
+.ghost{border:1px solid var(--gold);background:transparent;color:var(--cream);border-radius:10px;padding:9px 16px}
+.gold{border:0;background:var(--gold);color:#2b1d05;font-weight:700;border-radius:12px;padding:13px 26px;font-size:19px}
+.wallhead{text-align:center;max-width:1500px;margin:0 auto 22px}
+.wallhead input{margin-top:14px;width:min(320px,100%);border:1px solid var(--gold);background:var(--deep);color:#fff;border-radius:999px;padding:10px 18px}
+.wallhead input::placeholder{color:#e3c9b4}
+.wall{max-width:1600px;margin:0 auto;columns:290px;column-gap:18px}
+.let{display:block;width:100%;text-align:left;border:0;break-inside:avoid;margin:0 0 18px;background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,.26);animation:up .6s both}
+.to{display:block;font-weight:700;color:#8b2d2a;font-size:19px;margin-bottom:8px}
+.tx{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.7}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){.let{animation:none}}
+dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);width:min(900px,92vw);max-height:88dvh;overflow:auto;padding:clamp(24px,5vw,60px)}
+dialog::backdrop{background:rgba(30,6,4,.82)}
+dialog .to{font-size:clamp(22px,3vw,36px)}dialog .tx{font-size:clamp(20px,2.8vw,34px)}
+dialog button{margin-top:26px;border:1px solid #a8987a;background:transparent;color:var(--ink);border-radius:10px;padding:8px 18px}
+details{max-width:640px;margin:34px auto 0;font-size:15px}
+summary{cursor:pointer;color:#efd6bf;width:max-content;margin:0 auto}
+.host{background:var(--deep);border-radius:14px;padding:18px;margin-top:12px}
+.host textarea,.host input{width:100%;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.host .item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding:8px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <section id="write" class="narrow" hidden>
+    <h1>사랑의 우체통</h1>
+    <p class="lead">고마웠던 사람에게 편지를 보내세요.<br>누가 썼는지는 아무도 알 수 없어요.</p>
+    <form id="form" class="paper">
+      <div class="f"><label for="toSel" id="toLab">받는 사람</label>
+        <select id="toSel" hidden></select>
+        <input id="to" maxlength="20" autocomplete="off" placeholder="이름을 적어 주세요" aria-labelledby="toLab"></div>
+      <div class="f"><label for="text">편지</label>
+        <textarea id="text" maxlength="500" placeholder="올해 고마웠지만 직접 말하지 못했던 마음을 적어 주세요."></textarea>
+        <div class="cnt"><span id="cnt">0</span> / 500</div></div>
+      <button class="big" id="send">우체통에 넣기</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <div id="sent" class="paper sent" hidden>
+      <div style="font-size:52px">💌</div><b>편지를 넣었어요</b>
+      <span>사랑의 우체통 시간에 다 같이 열어 볼게요.</span>
+      <button class="big" id="again" type="button">한 통 더 쓰기</button>
+    </div>
+  </section>
+
+  <section id="screen" class="screen" hidden>
+    <h1>사랑의 우체통</h1>
+    <p>QR을 찍고, 고마웠던 사람에게 익명으로 편지를 보내세요</p>
+    <img alt="편지 쓰기 페이지로 가는 QR 코드" src="data:image/png;base64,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">
+    <p>지금까지 모인 편지 <span class="n" id="count">0</span>통</p>
+  </section>
+
+  <section id="opened" hidden>
+    <div class="wallhead"><h1>사랑의 우체통이 열렸어요</h1>
+      <input id="find" type="search" placeholder="받는 사람 이름 찾기" aria-label="받는 사람 이름 찾기"></div>
+    <div class="wall" id="wall"></div>
+    <p class="msg" id="none" hidden></p>
+  </section>
+  <p class="msg" id="boot" role="status">우체통을 불러오는 중…</p>
+</main>
+
+<details id="login"><summary>진행자</summary>
+  <form id="hf" class="host"><label for="key">진행자 비밀번호</label><input id="key" type="password" autocomplete="off">
+    <div class="row"><button class="ghost">확인</button></div><span id="hm" role="status"></span></form></details>
+<details id="host" hidden><summary>진행자 메뉴</summary><div class="host">
+  <div class="row"><button class="gold" id="openBtn" type="button">우체통 열기</button></div>
+  <span id="hs" role="status"></span>
+  <div class="f"><label for="names">받는 사람 명단 (한 줄에 한 명, 비워 두면 직접 입력)</label><textarea id="names" rows="5"></textarea>
+    <div class="row"><button class="ghost" id="saveNames" type="button">명단 저장</button></div></div>
+  <div id="zero"></div>
+  <details><summary>편지 미리 보기 · 지우기 (스크린에 내용이 보여요)</summary><div id="items"></div>
+    <div class="row"><button class="ghost" id="wipe" type="button">편지 모두 지우기</button></div></details>
+</div></details>
+<dialog id="dlg"><span class="to" id="dTo"></span><span class="tx" id="dTx"></span><button type="button" id="dClose">닫기</button></dialog>
+
+<script src="firebase-config.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id), V="https://www.gstatic.com/firebasejs/10.12.2/";
+let fx,db,uid,host=false,cfg=null,letters={},unsub=null,sub="",shown=new Set();
+const R=p=>fx.ref(db,p), OTHER="__other";
+const norm=n=>String(n||"").replace(/\s+/g,"").replace(/(교수님|교수|선배님|선배|박사님|님)$/,"");
+const list=()=>Object.entries(letters||{}).filter(([,l])=>l&&l.text).map(([id,l])=>({id,to:String(l.to||""),text:String(l.text)}));
+const names=()=>Array.isArray(cfg&&cfg.names)?cfg.names:[];
+
+function watch(){ // 편지는 우체통이 열린 뒤에만(진행자는 언제나) 읽을 수 있어요
+  const want=host?"host":(cfg&&cfg.open?"open":""); if(want===sub) return; sub=want;
+  if(unsub){unsub();unsub=null;} letters={};
+  if(want) unsub=fx.onValue(R("mailbox"),s=>{letters=s.val()||{};draw();},()=>{sub="";});
+}
+function draw(){
+  if(!cfg) return; $("boot").hidden=true; const open=!!cfg.open, a=list();
+  $("write").hidden=open||host; $("screen").hidden=open||!host; $("opened").hidden=!open;
+  $("login").hidden=host; $("host").hidden=!host; $("count").textContent=a.length;
+  if(open) drawWall(a); else shown.clear();
+  if(host) drawHost(a);
+}
+function drawWall(a){
+  const q=norm($("find").value), v=a.filter(l=>!q||norm(l.to).includes(q)).sort((x,y)=>x.to.localeCompare(y.to,"ko")), w=$("wall"); w.textContent="";
+  v.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.className="let";
+    if(shown.has(l.id)) b.style.animation="none"; else {b.style.animationDelay=Math.min(i*70,2500)+"ms";shown.add(l.id);}
+    const t=document.createElement("span");t.className="to";t.textContent="To. "+l.to;const x=document.createElement("span");x.className="tx";x.textContent=l.text;
+    b.append(t,x);b.onclick=()=>{$("dTo").textContent=t.textContent;$("dTx").textContent=l.text;$("dlg").showModal();};w.append(b);});
+  $("none").hidden=!!v.length; $("none").textContent=a.length?"그 이름으로 온 편지를 찾지 못했어요.":"아직 편지가 없어요.";
+}
+function drawHost(a){
+  $("openBtn").textContent=cfg.open?"우체통 다시 닫기":"우체통 열기";
+  if(document.activeElement!==$("names")&&!$("names").dataset.d) $("names").value=names().join("\n");
+  const z=names().filter(n=>!a.some(l=>norm(l.to)===norm(n)));
+  $("zero").textContent=names().length?(z.length?"아직 편지가 없는 사람: "+z.join(", "):"명단의 모든 사람에게 편지가 있어요."):"";
+  const box=$("items");box.textContent="";
+  a.forEach(l=>{const d=document.createElement("div");d.className="item";const s=document.createElement("span");s.textContent="To. "+l.to+" — "+l.text;
+    const b=document.createElement("button");b.type="button";b.className="ghost";b.textContent="지우기";
+    b.onclick=()=>{if(confirm("이 편지를 지울까요? 되돌릴 수 없어요."))act(()=>fx.remove(R("mailbox/"+l.id)),"편지를 지웠어요.");};d.append(s,b);box.append(d);});
+}
+function drawNames(){
+  const n=names(), s=$("toSel"), keep=s.value; s.hidden=!n.length; $("toLab").htmlFor=n.length?"toSel":"to"; s.textContent="";
+  if(n.length){ s.add(new Option("이름을 골라 주세요","")); n.forEach(x=>s.add(new Option(x,x))); s.add(new Option("직접 입력",OTHER)); s.value=[...s.options].some(o=>o.value===keep)?keep:""; }
+  $("to").hidden=!!n.length&&s.value!==OTHER;
+}
+async function act(fn,ok){ try{await fn();$("hs").textContent=ok;}catch(e){$("hs").textContent="바꾸지 못했어요. 인터넷 연결을 확인해 주세요.";} }
+
+$("toSel").onchange=()=>{$("to").hidden=$("toSel").value!==OTHER;$("to").style.marginTop="8px";if(!$("to").hidden)$("to").focus();};
+$("text").oninput=()=>{$("cnt").textContent=$("text").value.length;};
+$("form").onsubmit=async e=>{e.preventDefault();
+  const pick=$("toSel").hidden?"":$("toSel").value, to=(pick&&pick!==OTHER?pick:($("to").hidden?"":$("to").value)).trim(), text=$("text").value.trim(), m=$("msg");
+  if(!to){m.textContent="받는 사람을 알려 주세요.";return;} if(!text){m.textContent="편지를 적어 주세요.";return;}
+  $("send").disabled=true;m.textContent="넣는 중…";
+  try{await fx.set(fx.push(R("mailbox")),{to,text});m.textContent="";$("text").value="";$("to").value="";$("cnt").textContent=0;$("toSel").value="";drawNames();$("form").hidden=true;$("sent").hidden=false;}
+  catch(x){m.textContent="편지를 넣지 못했어요. 쓴 내용은 그대로 있으니 다시 눌러 주세요.";}
+  $("send").disabled=false;};
+$("again").onclick=()=>{$("sent").hidden=true;$("form").hidden=false;};
+$("find").oninput=()=>drawWall(list());
+$("dClose").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close();};
+$("openBtn").onclick=()=>{const o=!cfg.open;if(o&&!confirm("우체통을 열면 모두의 화면에 편지가 보여요. 열까요?"))return;act(()=>fx.update(R("mailboxCfg"),{open:o}),"");$("host").open=false;};
+$("names").oninput=()=>{$("names").dataset.d="1";};
+$("saveNames").onclick=()=>{const n=[...new Set($("names").value.split("\n").map(x=>x.trim().slice(0,20)).filter(Boolean))].slice(0,150);
+  delete $("names").dataset.d;act(()=>fx.update(R("mailboxCfg"),{names:n}),n.length+"명을 저장했어요.");};
+$("wipe").onclick=()=>{if(confirm("모인 편지를 모두 지울까요? 되돌릴 수 없어요."))act(()=>fx.remove(R("mailbox")),"편지를 모두 지웠어요.");};
+$("hf").onsubmit=async e=>{e.preventDefault();const k=$("key").value.trim();if(!k||!uid)return;$("hm").textContent="확인 중…";
+  let ok=false;for(const v of [k,...(/^-?\d+(\.\d+)?$/.test(k)?[Number(k)]:[])]){try{await fx.set(R("hostClaims/"+uid),v);ok=true;break;}catch(x){}}
+  $("hm").textContent=ok?"":"비밀번호가 맞지 않아요.";$("key").value="";};
+
+try{
+  const [a,b,c]=await Promise.all(["app","auth","database"].map(n=>import(V+"firebase-"+n+".js")));
+  const app=a.initializeApp(window.USDL_FIREBASE_CONFIG); fx=c; db=c.getDatabase(app);
+  uid=(await b.signInAnonymously(b.getAuth(app))).user.uid;
+  // 진행자 확인: 비밀번호가 맞아야만 읽히는 자리로 확인해요
+  fx.onValue(R("hostClaims/"+uid),s=>{ if(!s.exists()||host) return; fx.get(R("mailbox")).then(()=>fx.get(R("mailboxHost"))).then(()=>{host=true;watch();draw();}).catch(()=>{}); });
+  fx.onValue(R("mailboxCfg"),s=>{cfg=s.val()||{};drawNames();watch();draw();},()=>{$("boot").textContent="우체통을 불러오지 못했어요. 새로고침해 주세요.";});
+}catch(e){$("boot").textContent="연결하지 못했어요. 인터넷을 확인하고 새로고침해 주세요.";}
+</script>
+</body>
+</html>
