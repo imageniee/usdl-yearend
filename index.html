@@ -756,9 +756,9 @@ function say(text){
 }
 // ---------- 반짝이: 누른 사람의 캐릭터에서 터지고, 모두의 화면에 보여요
 const Glit={p:[],on:false,last:0};
-function glitter(origin){
+function glitter(origin,few){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const vw=innerWidth, vh=innerHeight, n=46, C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b","#ffffff","#ff9d8a"];
+  const vw=innerWidth, vh=innerHeight, n=few||46, C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b","#ffffff","#ff9d8a"];
   for(let i=0;i<n&&Glit.p.length<1100;i++){
     const a=-Math.PI/2+(Math.random()-.5)*2.3, v=(origin?4+Math.random()*9:1+Math.random()*2);
     Glit.p.push(origin?{x:origin.x,y:origin.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.2,d:0}:{x:Math.random()*vw,y:-20-Math.random()*vh*.6,vx:(Math.random()-.5)*1.6,vy:v+Math.random()*3,g:.03+Math.random()*.045,d:0});
@@ -850,6 +850,9 @@ function startCurtains(){
   });
 })();
 // 캐릭터가 화면에 보이면 그 자리에서, 점수판 등을 띄워 두었거나 안 보이면 위에서 내려요
+// 화면 아무 데나 톡 누르면 그 자리에서 반짝이 (내 화면에만. 스크롤이나 길게 끄는 동작은 빼요)
+{ let d=null; addEventListener("pointerdown",e=>{ d=e.isPrimary?{x:e.clientX,y:e.clientY}:null; },true); addEventListener("pointercancel",()=>{ d=null; },true);
+  addEventListener("pointerup",e=>{ const p=d; d=null; if(!p||e.button>0||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||(e.target.closest&&e.target.closest(".glit"))) return; glitter({x:e.clientX,y:e.clientY},24); },true); }
 function glitOrigin(key){ const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])"); return !cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null; }
 function glitFrom(key,big){
   if(big==="clap") return clapAll(); if(big) return fireworks(); glitter(glitOrigin(key));
