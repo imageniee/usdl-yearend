@@ -225,9 +225,9 @@ textarea{resize:vertical;min-height:70px}
 :root{--gold:linear-gradient(180deg,#fff0c2,#e6b85f 62%,#b9842f);--goldbtn:linear-gradient(180deg,#ffe7a8,#dca94a)}
 html{background:var(--bg)}
 body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transparent),radial-gradient(30% 760px at 16% 0,rgba(236,178,80,.12),transparent),radial-gradient(30% 760px at 84% 0,rgba(236,178,80,.12),transparent),var(--bg);background-repeat:no-repeat}
-body::before,body::after{content:"";position:fixed;z-index:4;top:0;bottom:0;width:clamp(0px,calc(50vw - 612px),120px);pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,.7);
-  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#5d1210 0,#a3261f 9px,#7a1a16 16px,#4a0d0c 23px)}
-body::before{left:0}body::after{right:0}
+.drapes{position:fixed;z-index:4;top:0;height:100%;width:calc(clamp(0px,50vw - 612px,120px) + 26px);pointer-events:none;filter:drop-shadow(0 0 14px rgba(0,0,0,.7))}
+.drapes.l{left:0}.drapes.r{right:0;transform:scaleX(-1)}
+@media (max-width:1240px){.drapes{display:none}}
 .brand{align-items:center}.brand .laurel{height:46px;width:31px;color:var(--line);flex:none}.brand .laurel.r{transform:scaleX(-1)}
 .brand h1,.bigboard h2,.ticket h2 em,.entry h2{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand h1{font-size:32px;line-height:1.2}.brand small{display:block;font-family:var(--body);letter-spacing:0;font-size:13px}
@@ -531,6 +531,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   <ul class="gb" id="gbWall"></ul>
   <button class="btn" id="gbClose" type="button">닫기</button>
 </div>
+<canvas class="drapes l" aria-hidden="true"></canvas><canvas class="drapes r" aria-hidden="true"></canvas>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <canvas id="glitter" aria-hidden="true" hidden></canvas>
 <button class="gbtoast" id="gbToast" type="button" hidden><b></b><span></span></button>
@@ -604,14 +605,13 @@ function drawPlan(){
   const grad=(id,stops,o={})=>{const g=el(o.r?"radialGradient":"linearGradient",{id,...(o.r?{}:{x1:0,y1:0,x2:o.h?1:0,y2:o.h?0:1})},defs);stops.forEach(([f,c,a=1])=>el("stop",{offset:f,"stop-color":c,"stop-opacity":a},g));};
   grad("floor",[[0,"#2a1d0c"],[.5,"#150f08"],[1,"#0d0905"]]); grad("board",[[0,"#5a3c17"],[1,"#2b1c0a"]]); grad("beam",[[0,"#ffe7a8",.34],[1,"#ffe7a8",0]]);
   grad("glow",[[0,"#ffe7a8",.3],[1,"#ffe7a8",0]],{r:1}); grad("carpet",[[0,"#7a1a16"],[.5,"#a3261f"],[1,"#7a1a16"]],{h:1});
-  const pt=el("pattern",{id:"drape",width:26,height:10,patternUnits:"userSpaceOnUse"},defs); [["#5d1210",0,8],["#8f211b",8,7],["#a3261f",15,5],["#6c1613",20,6]].forEach(([c,x,wd])=>el("rect",{x,y:0,width:wd,height:10,fill:c},pt));
   el("rect",{x:0,y:0,width:W,height:H,fill:"url(#floor)"});
   // 무대: 커튼 배경, 바닥, 앞 조명
-  el("rect",{x:14,y:14,width:972,height:140,fill:"url(#drape)"}); el("rect",{x:14,y:14,width:972,height:140,fill:"#000",opacity:.25});
+  el("rect",{x:14,y:14,width:972,height:140,fill:"#5d1210"}); for(const c of ["#7a1a16","#a3261f","#c2372c"]) el("path",{class:"stfold",fill:c}); el("rect",{x:14,y:14,width:972,height:140,fill:"#000",opacity:.25});
   el("path",{d:"M60 150 H940 L980 206 H20 Z",fill:"url(#board)",stroke:"#e6b85f","stroke-width":2}); el("rect",{x:20,y:206,width:960,height:12,fill:"#1d1308",stroke:"#e6b85f"});
   for(let x=44;x<970;x+=38) el("circle",{cx:x,cy:212,r:3,fill:"#ffe7a8"});
   // 위쪽 드리움
-  let d="M14 14 H986 V34"; for(let i=0;i<9;i++){const x=986-i*108; d+=` Q${x-54} 74 ${x-108} 34`;} el("path",{d:d+" Z",fill:"#8b1f1a",stroke:"#e6b85f","stroke-width":2});
+  el("path",{id:"swag",fill:"#8b1f1a",stroke:"#e6b85f","stroke-width":2}); swayStage(0);
   // 무대 스크린
   el("rect",{x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3}); el("g",{id:"screen"});
   // 시상대와 트로피, 사회자 마이크
@@ -783,6 +783,28 @@ function burst(p,out){
   const n=innerWidth<700?54:84, pow=Math.min(innerWidth,innerHeight)/(innerWidth<700?75:95)*(.85+Math.random()*.35);
   for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+Math.random()*.1, v=pow*(i%3===0?.5:1)*(.86+Math.random()*.2);
     out.push({fw:2,x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.035,drag:.965,r:i%4?2:2.8,c:p.cs[i%3],d:0,life:75+Math.random()*45}); }
+}
+// 커튼: 위는 고정되고 아래로 갈수록 크게 펄럭여요. 가끔 바람이 세져요
+const gust=t=>.6+.4*Math.sin(t*.45)+.3*Math.sin(t*1.13+1);
+const flutter=(u,v,t)=>Math.pow(v,1.2)*gust(t)*(Math.sin(u*5.2+v*2.6-t*2.1)+.45*Math.sin(u*11+v*5-t*3.7)); // u: 가로 위치, v: 위 0 → 아래 1
+function swayStage(t){ // 시상식장 무대 커튼
+  const s=$("plan"), folds=s.querySelectorAll(".stfold"), n=37, wd=972/n, r=x=>x.toFixed(1), X=(x,v)=>Math.max(14,Math.min(986,x+flutter((x-14)/160,v,t)*8));
+  [[.2,.8],[.36,.66],[.45,.55]].forEach(([a,b],k)=>{ let d=""; for(let i=0;i<n;i++){ const x=14+i*wd, p=(f,v)=>r(X(x+f*wd,v))+" "+r(14+v*140); d+=`M${p(a,0)}Q${p(a,.5)} ${p(a,1)}L${p(b,1)}Q${p(b,.5)} ${p(b,0)}Z`; } folds[k].setAttribute("d",d); });
+  let d="M14 14 H986 V34"; for(let i=0;i<9;i++){ const x=986-i*108, f=flutter(i*.8,1,t); d+=` Q${r(x-54+f*9)} ${r(74+f*7)} ${x-108} 34`; } s.querySelector("#swag").setAttribute("d",d+" Z");
+}
+function swaySides(t){ // 넓은 화면 양옆 커튼
+  document.querySelectorAll(".drapes").forEach((c,side)=>{
+    const w=c.clientWidth, h=c.clientHeight, cw=w-26; if(!w||cw<6) return; if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+    const g=c.getContext("2d"), n=Math.max(1,Math.round(cw/23)), fw=cw/n, X=(x,v)=>x+flutter(x/70+side*2,v,t)*13*Math.min(1,x/cw+.12); g.clearRect(0,0,w,h);
+    const band=(a,b,col)=>{ g.fillStyle=col; g.beginPath(); for(let k=0;k<=14;k++) g.lineTo(X(a,k/14),k/14*h); for(let k=14;k>=0;k--) g.lineTo(X(b,k/14),k/14*h); g.fill(); };
+    band(-30,cw,"#5d1210"); for(let i=0;i<n;i++){ const x=i*fw; band(x+fw*.18,x+fw*.8,"#7a1a16"); band(x+fw*.34,x+fw*.66,"#a3261f"); band(x+fw*.45,x+fw*.54,"#c2372c"); } band(cw-3,cw,"#e6b85f");
+    const sh=g.createLinearGradient(0,0,0,h); sh.addColorStop(.35,"rgba(0,0,0,0)"); sh.addColorStop(1,"rgba(0,0,0,.55)"); g.globalCompositeOperation="source-atop"; g.fillStyle=sh; g.fillRect(0,0,w,h); g.globalCompositeOperation="source-over";
+  });
+}
+function startCurtains(){
+  const calm=matchMedia("(prefers-reduced-motion:reduce)"); let last=0; swaySides(0); addEventListener("resize",()=>swaySides(last/1000));
+  requestAnimationFrame(function f(now){ requestAnimationFrame(f); if(now-last<40||calm.matches||document.querySelector(".bigboard:not([hidden])")) return; last=now;
+    swaySides(now/1000); const b=$("plan").getBoundingClientRect(); if(b.width&&b.bottom>0&&b.top<innerHeight) swayStage(now/1000); });
 }
 // 늘 내리는 반짝이: 누르지 않아도 모두의 화면에 은은하게 (배터리를 아끼려고 초당 24번만 그려요)
 (function ambient(){
@@ -1385,7 +1407,7 @@ function wire(){
 function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); }
 function failGate(msg){ $("gateNote").dataset.err=msg; $("gateNote").textContent=msg; $("liveText").textContent="연결 안 됨"; }
 async function boot(){
-  drawPlan(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
+  drawPlan(); startCurtains(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
   setInterval(()=>{ if(!$("gateView").hidden) renderGate(); },1000);
   setInterval(()=>{ if(me) renderPeers(); },5000);
   setInterval(()=>{ if(me) pres({}); },60000);
