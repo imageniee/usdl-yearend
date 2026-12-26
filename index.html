@@ -293,6 +293,7 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 .vo em{font-style:normal;font-variant-numeric:tabular-nums;color:#ffe7a8;white-space:nowrap}
 button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 .vo.sel{border:2px solid #ffe7a8;background:#3a2a0f}.vo.win{border:2px solid #ffe7a8;background:linear-gradient(180deg,#ffe7a8,#dca94a);color:#241703}.vo.win em{color:#241703}.vo.win>i{background:rgba(255,255,255,.35)}
+.vhead p{margin:6px 0 0;color:var(--ink);font-size:16px}.vhead p:empty,.vbdesc:empty{display:none}.vbdesc{margin:-8px 0 0;text-align:center;font-size:clamp(18px,2.1vw,30px);color:var(--ink)}.vrow .won{color:#ffe7a8;font-weight:700}
 #voteAdd{display:flex;gap:8px;flex-wrap:wrap}#voteAdd input{flex:1 1 180px;min-width:0;font-size:17px}#voteAdd .btn{flex:0 1 auto}
 .vo.none{border-style:dashed;color:var(--muted);font-weight:500}.vx{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px}
 .voteboard .vopts.many{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.voteboard .vopts.many .vo{min-height:64px;font-size:clamp(18px,2vw,30px);padding:8px 20px}
@@ -316,7 +317,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   </header>
 
   <section class="votebar" id="voteBar" aria-labelledby="voteTitle" hidden>
-    <div class="vhead"><small>현장 투표</small><b id="voteTitle"></b></div>
+    <div class="vhead"><small>현장 투표</small><b id="voteTitle"></b><p id="voteDesc"></p></div>
     <div class="vopts" id="voteOpts"></div>
     <form id="voteAdd"><input type="text" id="voteName" maxlength="20" list="voteNames" placeholder="후보 직접 추가하기" aria-label="추가할 후보" autocomplete="off"><button class="btn primary" type="submit">추가하고 투표</button></form>
     <datalist id="voteNames"></datalist>
@@ -538,6 +539,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 <div class="bigboard voteboard" id="voteBoard" hidden>
   <p class="note">현장 투표</p>
   <h2 id="vbTitle"></h2>
+  <p class="vbdesc" id="vbDesc"></p>
   <div class="vopts" id="vbOpts"></div>
   <p class="vbnote" id="vbNote"></p>
   <div class="row"><span class="row" id="vbCtl"></span><button class="btn" id="vbClose" type="button">닫기</button></div>
@@ -1151,7 +1153,7 @@ function voteList(box,big){
 function renderVote(){
   $("voteBar").hidden=!voteR||!me;
   if(voteR){
-    $("voteTitle").textContent=$("vbTitle").textContent=voteR.title; $("voteAdd").hidden=voteR.state!=="open";
+    $("voteTitle").textContent=$("vbTitle").textContent=voteR.title; $("voteDesc").textContent=$("vbDesc").textContent=voteR.desc||""; $("voteAdd").hidden=voteR.state!=="open";
     voteList($("voteOpts"),false); voteList($("vbOpts"),true); $("voteNote").textContent=voteNote(false); $("vbNote").textContent=voteNote(true);
     if(voteR.state==="shown"&&voteList.done!==voteR.id){ const id=voteR.id; setTimeout(()=>{voteList.done=id;},1500); }
     const dl=$("voteNames"); if(roster&&!dl.childElementCount) for(const n of Object.keys(roster).filter(n=>voteKey(n)===n).sort((a,b)=>a.localeCompare(b,"ko"))) dl.append(new Option(n));
@@ -1174,12 +1176,16 @@ async function addVoteOption(ev){
 }
 const vbtn=(t,f,c="")=>{const b=document.createElement("button");b.type="button";b.className="btn "+c;b.textContent=t;b.onclick=f;return b;};
 const voteTry=async(f,ok="")=>{ try{ await f(); $("hVoteStatus").textContent=ok; return true; }catch(e){ $("hVoteStatus").textContent="바꾸지 못했어요. 진행자 로그인을 확인해 주세요."; return false; } };
-function voteStart(title){ if(voteR&&voteR.state!=="shown"&&!confirm("진행 중인 투표를 끝내고 새로 시작할까요?")) return Promise.resolve(false);
-  return voteTry(()=>fx.set(R("vote"),{round:{id:Date.now(),title,state:"open"}}),"투표를 시작했어요."); }
+function voteStart(title,desc,prep){ if(voteR&&voteR.state!=="shown"&&!confirm("진행 중인 투표를 끝내고 새로 시작할까요?")) return Promise.resolve(false);
+  return voteTry(()=>fx.set(R("vote"),{round:{id:Date.now(),title,state:"open",desc:desc||null,prep:prep||null}}),"투표를 시작했어요."); }
+function voteShow(){ // 저장해 둔 투표라면 1위 이름을 목록에 남겨요 (상장에 이름 적을 때)
+  const p=voteR.prep, L=voteRank().filter(o=>o.win), won=L.map(o=>o.name).join(", ")+(L.length?" ("+L[0].n+"표)":"");
+  return voteTry(async()=>{ await fx.update(R("vote/round"),{state:"shown"}); if(p&&votePrep[p]&&won) await fx.update(R("votePrep/"+p),{won}); });
+}
 function voteControls(box,big){
   box.textContent=""; if(!voteR||!canEdit) return; const go=(st)=>()=>voteTry(()=>fx.update(R("vote/round"),{state:st}));
   if(voteR.state==="open") box.append(vbtn("투표 마감",go("closed"),"primary"));
-  if(voteR.state==="closed") box.append(vbtn("결과 발표",go("shown"),"primary"),vbtn("다시 열기",go("open")));
+  if(voteR.state==="closed") box.append(vbtn("결과 발표",voteShow,"primary"),vbtn("다시 열기",go("open")));
   if(!big) box.append(vbtn("크게 보기",openVoteBoard),vbtn("끝내기",()=>{ if(voteR.state==="shown"||confirm("결과를 발표하지 않고 끝낼까요?")) voteTry(()=>fx.set(R("vote"),null),"투표를 끝냈어요."); }));
 }
 function openVoteBoard(){ if(!voteR) return; $("voteBoard").hidden=false; renderVote(); $("vbClose").focus(); }
@@ -1190,8 +1196,8 @@ function renderHostVote(){
     if(voteR.state!=="shown") for(const o of voteOpts()){ const d=document.createElement("div"), x=document.createElement("span"), b=document.createElement("button"); d.className="vrow"; x.textContent=o.name; b.type="button"; b.className="vx"; b.textContent="후보 지우기"; b.setAttribute("aria-label",o.name+" 후보 지우기");
       b.onclick=()=>{ if(confirm("‘"+o.name+"’ 후보를 지울까요? 이 후보에게 간 표도 빠져요.")) voteTry(()=>fx.set(R("vote/options/"+o.k),null),"후보를 지웠어요."); }; d.append(x,b); now.append(d); } }
   const box=$("hVoteSaved"); box.textContent="";
-  Object.entries(votePrep||{}).filter(([,v])=>v&&v.title).forEach(([id,v])=>{ const d=document.createElement("div"), t=document.createElement("span"); d.className="vrow"; t.textContent=v.title;
-    d.append(t,vbtn("시작",()=>voteStart(String(v.title)),"primary"),vbtn("지우기",()=>{if(confirm("저장한 제목을 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); });
+  Object.entries(votePrep||{}).filter(([,v])=>v&&v.title).forEach(([id,v])=>{ const d=document.createElement("div"), t=document.createElement("span"); d.className="vrow"; t.textContent=v.title; if(v.won){ const m=document.createElement("small"); m.className="won"; m.textContent="🏆 "+v.won; t.append(m); }
+    d.append(t,vbtn("시작",()=>voteStart(String(v.title),v.desc,id),v.won?"":"primary"),vbtn("지우기",()=>{if(confirm("저장한 제목을 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); });
 }
 function voteTitleInput(){ const t=$("hVoteTitle").value.trim().slice(0,30); if(!t) $("hVoteStatus").textContent="투표 제목을 적어 주세요."; return t; }
 function voteHostWatch(){ fx.onValue(R("votePrep"),s=>{votePrep=s.val()||{};renderHostVote();},()=>{}); voteWatch(); renderVote(); }
