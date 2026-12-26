@@ -293,6 +293,21 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 .vo em{font-style:normal;font-variant-numeric:tabular-nums;color:#ffe7a8;white-space:nowrap}
 button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 .vo.sel{border:2px solid #ffe7a8;background:#3a2a0f}.vo.win{border:2px solid #ffe7a8;background:linear-gradient(180deg,#ffe7a8,#dca94a);color:#241703}.vo.win em{color:#241703}.vo.win>i{background:rgba(255,255,255,.35)}
+.vtop small{display:block;color:var(--muted);font-size:14px}.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vtabs:empty{display:none}
+.vtabs button{min-height:42px;border:1px solid rgba(230,184,95,.45);border-radius:21px;background:#0d0905;color:var(--ink);font-size:15px;padding:0 14px}.vtabs button.done{color:#ffe7a8;border-color:#e6b85f}.vtabs button[aria-pressed=true]{background:var(--goldbtn);color:#241703;font-weight:700}
+.voteboard{gap:clamp(8px,1.7vh,22px)!important;padding-top:14px!important;padding-bottom:14px!important}.voteboard>*{flex:none;margin-top:0!important;margin-bottom:0!important}.vbnote:empty{display:none}.hands{position:absolute;left:50%;top:0;width:34px;height:41px;transform:translateX(-50%);pointer-events:none}.hands i{position:absolute;top:60%;width:33%;height:29%;border-radius:48% 48% 42% 42%;background:#f3d2b0;border:1px solid #a87b52;left:50%}
+.hands i:first-child{animation:clapl .26s ease-in-out infinite alternate}.hands i:last-child{animation:clapr .26s ease-in-out infinite alternate}.clapping .disc{animation:hop .52s ease-in-out infinite}
+@keyframes clapl{from{transform:translateX(-165%) rotate(-28deg)}to{transform:translateX(-88%) rotate(-6deg)}}@keyframes clapr{from{transform:translateX(65%) rotate(28deg)}to{transform:translateX(-12%) rotate(6deg)}}@keyframes hop{50%{transform:translateY(-7%)}}
+.avl .hands{width:clamp(15px,4cqw,46px);height:clamp(18px,4.8cqw,55px)}
+.applause{position:fixed;z-index:65;bottom:-50px;font-size:clamp(30px,4vw,58px);pointer-events:none;animation:applause 3s ease-out both}@keyframes applause{0%{transform:none;opacity:0}15%{opacity:1}30%,60%{transform:translateY(-16vh) rotate(-12deg)}45%{transform:translateY(-15vh) rotate(12deg)}100%{transform:translateY(-34vh) rotate(8deg);opacity:0}}
+.vbwrap{display:flex;align-items:flex-end;justify-content:center;gap:clamp(20px,4vw,70px)}.aud{display:flex;gap:clamp(8px,1.2vw,20px);padding-bottom:10px}.aud:empty{display:none}.aud>div{position:relative;width:clamp(48px,9.5vh,96px)}.aud .hands{width:100%;height:100%}.aud svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.hands i,.clapping .disc,.applause{animation:none!important}.applause{display:none}}
+.vbwin{display:flex;justify-content:center;gap:clamp(24px,5vw,80px)}.vbwin:empty{display:none}.vbwin div{display:flex;flex-direction:column;align-items:center;animation:walkout 2.6s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 0}.vbwin span{display:block;width:clamp(90px,17vh,190px);filter:drop-shadow(0 0 22px rgba(255,216,130,.75));animation:step .32s ease-in-out 8 alternate}.vbwin svg{display:block;width:100%;height:auto}.vbwin b{font:400 clamp(30px,4.6vw,68px)/1.15 var(--display);color:#ffe7a8;margin-top:6px;animation:fadein .5s 2.3s both}
+@keyframes walkout{from{transform:translateY(-30px) scale(.18);opacity:0}15%{opacity:1}to{transform:none}}@keyframes step{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}@keyframes fadein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.vbwin div,.vbwin span,.vbwin b{animation:none}}
+#voteNext{align-self:flex-start;min-height:46px}
+.voteboard .vopts.all .vo{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:min(92px,13vh);font-size:clamp(19px,2vw,32px);cursor:default}.voteboard .vopts.all .vo em{font-size:.68em;font-weight:500}
+.vrow details{flex:1 1 100%}.vrow summary{font-size:14px;color:var(--hm);cursor:pointer}
 .vhead p{margin:6px 0 0;color:var(--ink);font-size:16px}.vhead p:empty,.vbdesc:empty{display:none}.vbdesc{margin:-8px 0 0;text-align:center;font-size:clamp(18px,2.1vw,30px);color:var(--ink)}.vrow .won{color:#ffe7a8;font-weight:700}
 #voteAdd{display:flex;gap:8px;flex-wrap:wrap}#voteAdd input{flex:1 1 180px;min-width:0;font-size:17px}#voteAdd .btn{flex:0 1 auto}
 .vo.none{border-style:dashed;color:var(--muted);font-weight:500}.vx{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px}
@@ -317,11 +332,13 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   </header>
 
   <section class="votebar" id="voteBar" aria-labelledby="voteTitle" hidden>
-    <div class="vhead"><small>현장 투표</small><b id="voteTitle"></b><p id="voteDesc"></p></div>
+    <div class="vtop"><small id="voteProg"></small><div class="vtabs" id="voteTabs"></div></div>
+    <div class="vhead"><b id="voteTitle"></b><p id="voteDesc"></p></div>
     <div class="vopts" id="voteOpts"></div>
     <form id="voteAdd"><input type="text" id="voteName" maxlength="20" list="voteNames" placeholder="후보 직접 추가하기" aria-label="추가할 후보" autocomplete="off"><button class="btn primary" type="submit">추가하고 투표</button></form>
     <datalist id="voteNames"></datalist>
     <p class="note" id="voteNote" role="status"></p>
+    <button class="btn primary" id="voteNext" type="button" hidden></button>
   </section>
   <div class="banner buzzbar" id="buzzBar" hidden>
     <div class="order"><b>✋ 손들기</b><span class="note" id="buzzNote"></span><span id="buzzOrder" class="order"></span></div>
@@ -392,6 +409,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
               <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
               <button class="btn" id="hGbBig" type="button">📖 방명록 크게 보기</button>
               <button class="btn" id="hFire" type="button">🎆 폭죽 터뜨리기</button>
+              <button class="btn" id="hClap" type="button">👏 다 같이 박수</button>
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
@@ -457,7 +475,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
     <div>
       <div class="mapbox" id="map" tabindex="0" aria-label="시상식장. 누르거나 방향키로 이동">
         <svg id="plan" viewBox="0 0 1000 640" role="img" aria-label="무대와 팀별 테이블이 있는 시상식장"></svg>
-        <div class="layer" id="avLayer"></div>
+        <div class="avl layer" id="avLayer"></div>
       </div>
       <div class="toolbar">
         <button class="glit" id="glitBtn" type="button">✦ 반짝이 뿌리기</button>
@@ -540,6 +558,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   <p class="note">현장 투표</p>
   <h2 id="vbTitle"></h2>
   <p class="vbdesc" id="vbDesc"></p>
+  <div class="vbwrap"><div class="aud" id="vbAudL" aria-hidden="true"></div><div class="vbwin" id="vbWin"></div><div class="aud" id="vbAudR" aria-hidden="true"></div></div>
   <div class="vopts" id="vbOpts"></div>
   <p class="vbnote" id="vbNote"></p>
   <div class="row"><span class="row" id="vbCtl"></span><button class="btn" id="vbClose" type="button">닫기</button></div>
@@ -628,12 +647,13 @@ function drawPlan(){
   el("rect",{x:6,y:6,width:988,height:628,rx:6,fill:"none",stroke:"#e6b85f","stroke-width":3});
   drawScreen("");
 }
-// 무대 스크린: 진행 중인 코너 이름
-function drawScreen(name){
+let stageNow=""; const renderStage=()=>voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
+// 무대 스크린: 진행 중인 코너 이름, 발표한 1위
+function drawScreen(name,top){
   const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent="";
   const big=name||"2026 USDL 방송대상", units=[...big].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===" "?.28:.6),0), size=Math.min(44,412/units);
   const put=(t,y,fs,fill,ff)=>{svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":fs,"font-family":ff},g).textContent=t;};
-  put(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다",70,15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
+  put(top||(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다"),70,15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
   put(big,98+size*.34,size,"#ffe7a8","Black Han Sans, sans-serif");
 }
 
@@ -823,11 +843,11 @@ function startCurtains(){
 })();
 // 캐릭터가 화면에 보이면 그 자리에서, 점수판 등을 띄워 두었거나 안 보이면 위에서 내려요
 function glitFrom(key,big){
-  if(big) return fireworks(); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
+  if(big==="clap") return clapAll(); if(big) return fireworks(); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
   glitter(!cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null);
 }
 let glitAt=0;
-function throwGlitter(big){ if(!me) return; const n=Date.now(); if(n-glitAt<350) return; glitAt=n; glitFrom("me",big); pres({glitAt:n,glitBig:!!big}); }
+function throwGlitter(big){ if(!me) return; const n=Date.now(); if(n-glitAt<350) return; glitAt=n; glitFrom("me",big); pres({glitAt:n,glitBig:big||false}); }
 function emote(e){
   if(!me) return; me.emote=e; me.emoteAt=Date.now(); pres({emote:e,emoteAt:me.emoteAt}); popEmote("me",e);
 }
@@ -853,7 +873,16 @@ function showBubble(a,text){
   let b=a.querySelector(".bubble"); if(!b){b=document.createElement("div");b.className="bubble";a.appendChild(b);}
   b.textContent=text; clearTimeout(b._t); b._t=setTimeout(()=>b.remove(),8000);
 }
+function clapOne(key,ms){ // 캐릭터가 손뼉을 쳐요
+  const a=avEls.get(key); if(!a) return; if(!a.querySelector(".hands")){ const h=document.createElement("div"); h.className="hands"; for(let i=0;i<2;i++){ const x=document.createElement("i"); x.style.animationDelay=a._cd||(a._cd=(-Math.random()*.5).toFixed(2)+"s"); h.append(x); } a.append(h); }
+  a.classList.add("clapping"); clearTimeout(a._ct); a._ct=setTimeout(()=>{ a.classList.remove("clapping"); a.querySelector(".hands")?.remove(); },ms);
+}
+function clapAll(skip=[]){ // 모두 박수. 큰 화면을 띄워 두었으면 아래에서 박수가 올라와요
+  for(const k of avEls.keys()){ const p=k==="me"?me:presData[k]; if(p&&skip.includes(voteKey(p.name||""))) continue; clapOne(k,6000); if(Math.random()<.35) setTimeout(()=>popEmote(k,"👏"),Math.random()*3500); }
+  if(document.querySelector(".bigboard:not([hidden])")) for(let i=0;i<16;i++) setTimeout(()=>{ const s=document.createElement("div"); s.className="applause"; s.textContent="👏"; s.style.left=(3+Math.random()*91)+"vw"; document.body.append(s); setTimeout(()=>s.remove(),3100); },i*190);
+}
 function popEmote(key,e){
+  if(e==="👏") clapOne(key,2600);
   const a=avEls.get(key); if(!a) return; const s=document.createElement("div"); s.className="emote"; s.textContent=String(e).slice(0,4);
   a.appendChild(s); setTimeout(()=>s.remove(),1900);
 }
@@ -874,7 +903,7 @@ function renderPeers(){
     const first=!peerSeen.has(p.peer), seen=peerSeen.get(p.peer)||{};
     if(pr.sayAt && pr.sayAt!==seen.sayAt && typeof pr.say==="string"){ if(seen.sayAt!==undefined||Date.now()-p.updatedAt<8000) showBubble(a,pr.say.slice(0,40)); seen.sayAt=pr.sayAt; }
     if(pr.emoteAt && pr.emoteAt!==seen.emoteAt && typeof pr.emote==="string"){ if(!first) popEmote(p.peer,pr.emote); seen.emoteAt=pr.emoteAt; }
-    if(pr.glitAt && pr.glitAt!==seen.glitAt){ if(!first) glitFrom(p.peer,!!pr.glitBig); seen.glitAt=pr.glitAt; }
+    if(pr.glitAt && pr.glitAt!==seen.glitAt){ if(!first) glitFrom(p.peer,pr.glitBig); seen.glitAt=pr.glitAt; }
     peerSeen.set(p.peer,seen);
   }
   for(const [k,a] of avEls){ if(!live.has(k)){a.remove();avEls.delete(k);peerSeen.delete(k);} }
@@ -900,7 +929,7 @@ function renderSchedule(){
   for(const [t,n,z] of PROGRAM){const li=document.createElement("li");if(config.nowOn===z)li.className="on";const tm=document.createElement("time");tm.textContent=t;const s=document.createElement("span");s.textContent=n;li.append(tm,s);ul.appendChild(li);}
   const now=PROGRAM.find(p=>p[2]===config.nowOn);
   
-  drawScreen(now?now[1]:"");
+  stageNow=now?now[1]:""; renderStage();
 }
 
 /* ---------- movement ---------- */
@@ -1111,96 +1140,157 @@ async function addScoreFor(id,d){
   await addScore(t.id,d); return true;
 }
 
-/* ---------- 현장 투표: 후보도 참가자가 추가해요 ---------- */
-// vote/round {id,title,state:open|closed|shown}, vote/options/{이름키} {name,r,at}, vote/ballots/{uid} {r,c:이름키}
-let voteR=null, voteO={}, voteB={}, votePrep={}, voteSub=null, voteSeen=null, votePick=null, voteAdds=0;
+/* ---------- 현장 투표: 여러 개를 동시에 열 수 있고, 후보도 참가자가 추가해요 ---------- */
+// vote/rounds/{id} {title,desc,prep,state:open|closed|shown,at}, vote/options/{id}/{이름키} {name,at}, vote/ballots/{id}/{uid} {c:이름키}
+let voteRs={}, voteO={}, voteB={}, votePrep={}, voteSubs={}, voteMine={}, voteAdds={}, voteStates=null, voteSel=null, boardSel="all", voteHold=false; const voteOpen=new Set();
 const voteKey=n=>nameKey(n)===nameKey(labOf("lim").prof)?nameKey(n).slice(0,4):nameKey(n)||String(n).replace(/\s+/g,"").replace(/[.#$\[\]\/]/g,"_");
-const voteOpts=()=>voteR?Object.entries(voteO||{}).filter(([,o])=>o&&o.r===voteR.id&&o.name).map(([k,o])=>({k,name:String(o.name).slice(0,20),at:Number(o.at)||0})).sort((a,b)=>a.at-b.at||a.k.localeCompare(b.k)):[];
-const voteValid=()=>{ const ks=new Set(voteOpts().map(o=>o.k)); return Object.values(voteB||{}).filter(b=>b&&b.r===voteR.id&&ks.has(b.c)); };
+const voteList_=()=>Object.entries(voteRs||{}).filter(([,v])=>v&&v.title&&v.state).map(([id,v])=>({...v,id})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
+const voteBy=id=>voteList_().find(v=>v.id===id)||null;
+const voteOpts=v=>Object.entries((voteO||{})[v.id]||{}).filter(([,o])=>o&&o.name).map(([k,o])=>({k,name:String(o.name).slice(0,20),at:Number(o.at)||0})).sort((a,b)=>a.at-b.at||a.k.localeCompare(b.k));
+const voteValid=v=>{ const ks=new Set(voteOpts(v).map(o=>o.k)); return Object.values(voteB[v.id]||{}).filter(b=>b&&ks.has(b.c)); };
+const votePicked=v=>{ const k=voteMine[v.id]; return k&&voteOpts(v).some(o=>o.k===k)?k:null; };
+const voteTyping=()=>["INPUT","TEXTAREA"].includes((document.activeElement||{}).tagName);
+function voteRank(v){ const n={}; voteValid(v).forEach(b=>n[b.c]=(n[b.c]||0)+1); const L=voteOpts(v).map(o=>({...o,n:n[o.k]||0})), m=Math.max(0,...L.map(o=>o.n)); return L.map(o=>({...o,win:m>0&&o.n===m,w:m?o.n/m*100:0})).sort((a,b)=>b.n-a.n||a.at-b.at); }
 function voteWatch(){ // 마감 전에는 진행자만 표를 읽을 수 있어요
-  const want=!voteR?"":canEdit?"host":voteR.state==="open"?"":"all"+voteR.id; if(want===voteSub) return; voteSub=want;
-  if(voteWatch.off){voteWatch.off();voteWatch.off=null;} voteB={};
-  if(want) voteWatch.off=fx.onValue(R("vote/ballots"),s=>{voteB=s.val()||{};renderVote();},()=>{voteSub=null;});
+  const L=voteList_(), ids=new Set(L.map(v=>v.id));
+  for(const id of Object.keys(voteSubs)) if(!ids.has(id)){ voteSubs[id].off&&voteSubs[id].off(); delete voteSubs[id]; delete voteB[id]; }
+  for(const v of L){ const want=canEdit?"host":v.state==="open"?"":"all", cur=voteSubs[v.id]; if(cur&&cur.want===want) continue;
+    if(cur&&cur.off) cur.off(); delete voteB[v.id]; const sub=voteSubs[v.id]={want};
+    if(want) sub.off=fx.onValue(R("vote/ballots/"+v.id),s=>{voteB[v.id]=s.val()||{};renderVote();},()=>{ if(voteSubs[v.id]===sub) delete voteSubs[v.id]; }); }
 }
-function onVoteRound(v){
-  const prev=voteSeen; voteR=v&&v.id&&v.title?v:null; const key=voteR?voteR.id+voteR.state:"";
-  if(!voteR||!votePick||votePick.r!==voteR.id){ votePick=null; voteAdds=0; $("voteName").value=""; }
-  voteWatch(); renderVote();
-  if(prev!==null&&key!==prev&&voteR&&me){
-    if(voteR.state==="open"&&$("voteBoard").hidden&&!canEdit&&!["INPUT","TEXTAREA"].includes((document.activeElement||{}).tagName)) $("voteBar").scrollIntoView({block:"center",behavior:"smooth"});
-    if(voteR.state==="shown") fireworks();
+function voteLoadMine(){ // 새로고침해도 내가 고른 후보를 기억해요
+  for(const v of voteList_()) if(!(v.id in voteMine)){ voteMine[v.id]=null; fx.get(R("vote/ballots/"+v.id+"/"+uid)).then(s=>{ if(!voteMine[v.id]&&s.val()){ voteMine[v.id]=s.val().c; renderVote(); } }).catch(()=>{}); }
+}
+function voteSelect(id){ if(voteSel===id) return; voteSel=id; $("voteName").value=""; }
+function onVoteRounds(all){
+  voteRs=all||{}; const L=voteList_(), prev=voteStates, now=Object.fromEntries(L.map(v=>[v.id,v.state])); voteStates=now;
+  voteWatch(); voteLoadMine();
+  if(prev){
+    const opened=L.filter(v=>v.state==="open"&&!prev[v.id]), shown=L.filter(v=>v.state==="shown"&&prev[v.id]!=="shown"), cur=voteBy(voteSel);
+    if(shown.length&&!voteTyping()) voteSelect(shown[shown.length-1].id);
+    else if(opened.length&&(!cur||cur.state!=="open"||votePicked(cur))) voteSelect(opened[0].id);
+    if(me&&shown.length) fireworks();
+    renderVote();
+    if(me&&opened.length&&!Object.values(prev).includes("open")&&$("voteBoard").hidden&&!canEdit&&!voteTyping()) $("voteBar").scrollIntoView({block:"start",behavior:"smooth"});
+  } else { L.forEach(v=>{ if(v.state==="shown") voteCame.add(v.id); }); renderVote(); }
+}
+let voteStage=null, onStage=false; const voteCame=new Set(); // 발표된 1위가 앞으로 나와요
+function voteLook(k){ // 접속 중이면 그 사람의 캐릭터, 아니면 팀 색 캐릭터
+  const pr=[me,...Object.values(presData||{})].find(p=>p&&p.name&&voteKey(p.name)===k), L=LABS.find(l=>voteKey(l.prof)===k), col=(labOf(pr&&pr.lab)||L||teamOf(pr?pr.team:rosterTeam(k))||{}).color;
+  return charSVG(pr&&BADGES.includes(pr.badge)?pr.badge:L?"교수님":"석사과정",/^#[0-9a-f]{6}$/i.test(col||"")?col:"#c9a227");
+}
+function voteComeOut(){
+  if(voteStage&&(voteBy(voteStage.id)||{}).state!=="shown"){ voteStage=null; renderStage(); if(onStage){ onStage=false; goTeam(); } }
+  for(const v of voteList_()) if(v.state==="shown"&&!voteCame.has(v.id)){
+    const W=voteRank(v).filter(o=>o.win); if(!W.length) continue; voteCame.add(v.id); voteStage={id:v.id,title:v.title,name:W.map(o=>o.name).join(", ")}; renderStage(); setTimeout(()=>clapAll(W.map(o=>o.k)),1200);
+    const i=me?W.findIndex(o=>o.k===voteKey(me.name)):-1; if(i>=0){ onStage=true; target={x:500+(i-(W.length-1)/2)*70,y:186}; setTimeout(()=>emote("🏆"),1500); } else if(onStage){ onStage=false; goTeam(); } // 앞 수상자는 자리로
   }
-  voteSeen=key;
 }
-function voteRank(){ const n={}; voteValid().forEach(b=>n[b.c]=(n[b.c]||0)+1); const L=voteOpts().map(o=>({...o,n:n[o.k]||0})), m=Math.max(0,...L.map(o=>o.n)); return L.map(o=>({...o,win:m>0&&o.n===m,w:m?o.n/m*100:0})).sort((a,b)=>b.n-a.n||a.at-b.at); }
-function voteNote(big){
-  if(voteR.state==="open") return big?(canEdit?voteValid().length+"명 투표했어요 · ":"")+"휴대폰에서 고르거나 새 후보를 추가해 주세요":votePick&&voteOpts().some(o=>o.k===votePick.c)?"투표했어요. 마감 전까지 바꿀 수 있어요.":"후보를 누르거나 직접 추가해 주세요.";
-  if(voteR.state==="closed") return "투표 마감! 결과를 기다려 주세요.";
-  const w=voteRank().filter(o=>o.win).map(o=>o.name); return w.length?(w.length>1?"공동 1위 ":"1위 ")+w.join(", "):"투표가 없었어요.";
+function voteWinShow(v){
+  const box=$("vbWin"), W=v&&v.state==="shown"?voteRank(v).filter(o=>o.win).slice(0,4):[];
+  votePaint(box,[v&&v.id,W.map(o=>o.k)],()=>{ for(const o of W){ const d=document.createElement("div"), s=document.createElement("span"), b=document.createElement("b"); s.innerHTML=voteLook(o.k); b.textContent=o.name; d.append(s,b); box.append(d); } });
+  const n=W.length&&W.length<3?4:0, ppl=n?Object.values(presData||{}).filter(p=>p&&p.name&&!W.some(o=>o.k===voteKey(p.name))).map(p=>voteKey(p.name)):[], tl=teamList();
+  votePaint($("vbAudL"),[v&&v.id,n],()=>{ $("vbAudR").textContent=""; for(let i=0;i<n*2;i++){ const d=document.createElement("div"), h=document.createElement("div"); d.innerHTML=ppl[i]?voteLook(ppl[i]):charSVG("석사과정",(tl[i%(tl.length||1)]||{}).color||"#c9a227"); h.className="hands"; for(let j=0;j<2;j++){ const x=document.createElement("i"); x.style.animationDelay=(-i*.11)+"s"; h.append(x); } d.append(h); $(i<n?"vbAudL":"vbAudR").append(d); } }); // 양옆에서 박수치는 사람들
 }
-function voteList(box,big){
-  const shown=voteR.state==="shown", live=!big&&voteR.state==="open", L=shown?voteRank().slice(0,big?9:12):voteOpts(); box.textContent=""; box.classList.toggle("many",L.length>9);
-  if(!L.length){ const d=document.createElement("div"); d.className="vo none"; d.textContent=voteR.state==="open"?"아직 후보가 없어요. 첫 후보를 추가해 주세요!":"후보가 없었어요."; box.append(d); }
-  for(const o of L){
-    const mine=!big&&votePick&&votePick.c===o.k, e=document.createElement(live?"button":"div"); e.className="vo"+(o.win?" win":"")+(mine&&!shown?" sel":"");
-    if(live){ e.type="button"; e.setAttribute("aria-pressed",String(!!mine)); e.onclick=()=>castVote(o.k); }
-    const bar=document.createElement("i"), t=document.createElement("span"); t.textContent=(o.win?"🏆 ":"")+o.name; bar.style.width="0%"; e.append(bar,t);
-    if(shown||mine){ const c=document.createElement("em"); c.textContent=shown?o.n+"표":"내 선택"; e.append(c); }
-    if(shown){ if(voteList.done===voteR.id) bar.style.width=o.w+"%"; else requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=o.w+"%";})); }
-    box.append(e);
-  }
+function voteNote(v,big){
+  if(v.state==="open") return big?(canEdit?voteValid(v).length+"명 투표했어요 · ":"")+"휴대폰에서 고르거나 새 후보를 추가해 주세요":votePicked(v)?"투표했어요. 마감 전까지 바꿀 수 있어요.":"후보를 누르거나 직접 추가해 주세요.";
+  if(v.state==="closed") return "투표 마감! 결과를 기다려 주세요.";
+  const w=voteRank(v).filter(o=>o.win).map(o=>o.name); return w.length?(w.length>1?"공동 1위 ":"1위 ")+w.join(", "):"투표가 없었어요.";
+}
+const votePaint=(box,key,build)=>{ key=JSON.stringify(key); if(box._k===key) return; box._k=key; box.textContent=""; build(box); }; // 바뀐 것만 다시 그려야 누르는 중에 버튼이 사라지지 않아요
+function voteList(box,v,big){
+  const shown=v.state==="shown", live=!big&&v.state==="open", L=shown?voteRank(v).slice(0,big?6:12):voteOpts(v), mine=big?null:votePicked(v), grow=box._id!==v.id+v.state; box.classList.toggle("many",L.length>9||(big&&shown)); box.classList.remove("all");
+  votePaint(box,[v.id,v.state,mine,L],()=>{ box._id=v.id+v.state;
+    if(!L.length){ const d=document.createElement("div"); d.className="vo none"; d.textContent=v.state==="open"?"아직 후보가 없어요. 첫 후보를 추가해 주세요!":"후보가 없었어요."; box.append(d); }
+    for(const o of L){
+      const e=document.createElement(live?"button":"div"); e.className="vo"+(o.win?" win":"")+(mine===o.k&&!shown?" sel":"");
+      if(live){ e.type="button"; e.setAttribute("aria-pressed",String(mine===o.k)); e.onclick=()=>castVote(v.id,o.k); }
+      const bar=document.createElement("i"), t=document.createElement("span"); t.textContent=(o.win?"🏆 ":"")+o.name; bar.style.width=shown&&!grow?o.w+"%":"0%"; e.append(bar,t);
+      if(shown||mine===o.k){ const c=document.createElement("em"); c.textContent=shown?o.n+"표":"내 선택"; e.append(c); }
+      if(shown&&grow) requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=o.w+"%";}));
+      box.append(e);
+    } });
 }
 function renderVote(){
-  $("voteBar").hidden=!voteR||!me;
-  if(voteR){
-    $("voteTitle").textContent=$("vbTitle").textContent=voteR.title; $("voteDesc").textContent=$("vbDesc").textContent=voteR.desc||""; $("voteAdd").hidden=voteR.state!=="open";
-    voteList($("voteOpts"),false); voteList($("vbOpts"),true); $("voteNote").textContent=voteNote(false); $("vbNote").textContent=voteNote(true);
-    if(voteR.state==="shown"&&voteList.done!==voteR.id){ const id=voteR.id; setTimeout(()=>{voteList.done=id;},1500); }
+  if(voteHold) return; const L=voteList_(); voteComeOut(); $("voteBar").hidden=!L.length||!me;
+  if(!L.length) $("voteBoard").hidden=true;
+  else {
+    const todo=L.filter(v=>v.state==="open"&&!votePicked(v)); if(!voteBy(voteSel)) voteSelect((todo[0]||L[0]).id); const v=voteBy(voteSel), opens=L.filter(x=>x.state==="open");
+    $("voteProg").textContent="현장 투표"+(L.length>1&&opens.length?" · 열린 투표 "+opens.length+"개 중 "+(opens.length-todo.length)+"개 투표했어요":"");
+    votePaint($("voteTabs"),L.length<2?[]:[voteSel,L.map(x=>[x.id,x.title,x.state,!!votePicked(x)])],box=>{ if(L.length>1) for(const x of L){ const b=document.createElement("button"), ok=!!votePicked(x); b.type="button"; b.textContent=(x.state==="shown"?"🏆 ":x.state==="closed"?"🔒 ":ok?"✓ ":"")+x.title; b.className=ok?"done":""; b.setAttribute("aria-pressed",String(x.id===voteSel)); b.onclick=()=>{ voteSelect(x.id); renderVote(); }; box.append(b); } });
+    $("voteTitle").textContent=v.title; $("voteDesc").textContent=v.desc||""; $("voteAdd").hidden=v.state!=="open"; voteList($("voteOpts"),v,false); $("voteNote").textContent=voteNote(v,false);
+    const nx=todo.find(x=>x.id!==v.id&&(x.at||0)>(v.at||0))||todo.find(x=>x.id!==v.id), nb=$("voteNext"); nb.hidden=!nx||(v.state==="open"&&!votePicked(v)); if(nx){ nb.textContent="다음 투표: "+nx.title+" →"; nb.onclick=()=>{ voteSelect(nx.id); renderVote(); $("voteBar").scrollIntoView({block:"start",behavior:"smooth"}); }; }
     const dl=$("voteNames"); if(roster&&!dl.childElementCount) for(const n of Object.keys(roster).filter(n=>voteKey(n)===n).sort((a,b)=>a.localeCompare(b,"ko"))) dl.append(new Option(n));
-  } else $("voteBoard").hidden=true;
+    if(!$("voteBoard").hidden) renderVoteBoard();
+  }
   if(canEdit) renderHostVote();
 }
-async function castVote(k){
-  if(!fx||!me||!voteR||voteR.state!=="open") return false; const old=votePick, r=voteR.id; votePick={r,c:k}; renderVote();
-  try{ await fx.set(R("vote/ballots/"+uid),{r,c:k}); return true; }
-  catch(e){ if(voteR&&voteR.id===r&&votePick&&votePick.c===k) votePick=old; renderVote(); if(voteR&&voteR.state==="open") $("voteNote").textContent="투표하지 못했어요. 다시 눌러 주세요."; return false; }
+function renderVoteBoard(){
+  const L=voteList_(); if(boardSel!=="all"&&!voteBy(boardSel)) boardSel="all"; const v=boardSel==="all"?(L.length===1?L[0]:null):voteBy(boardSel), box=$("vbOpts"), ctl=$("vbCtl"); voteWinShow(v);
+  if(v){ $("vbTitle").textContent=v.title; $("vbDesc").textContent=v.desc||""; voteList(box,v,true); $("vbNote").textContent=$("vbWin").childElementCount?"":voteNote(v,true); }
+  else {
+    const open=L.filter(x=>x.state==="open").length; $("vbTitle").textContent=open?"지금 투표하세요!":"투표 마감!"; $("vbDesc").textContent=open?"휴대폰으로 가상 연구실에 들어와 주세요":"결과는 하나씩 발표해요"; $("vbNote").textContent=""; box.classList.add("all"); box.classList.toggle("many",L.length>6);
+    votePaint(box,["all",canEdit,L.map(x=>[x.id,x.title,x.state,voteOpts(x).length,canEdit?voteValid(x).length:0,x.state==="shown"?voteNote(x):""])],()=>{ box._id="all"; for(const x of L){ const d=document.createElement(canEdit?"button":"div"), t=document.createElement("span"), m=document.createElement("em"); d.className="vo"; t.textContent=x.title; m.textContent=x.state==="shown"?"🏆 "+voteNote(x):(x.state==="closed"?"마감 · ":"")+"후보 "+voteOpts(x).length+"명"+(canEdit?" · "+voteValid(x).length+"명 투표":""); d.append(t,m); if(canEdit){ d.type="button"; d.style.cursor="pointer"; d.onclick=()=>{ boardSel=x.id; renderVote(); }; } box.append(d); } });
+  }
+  const next=L.find(x=>x.state==="closed"&&(!v||x.id!==v.id));
+  votePaint(ctl,[canEdit,v&&v.id,v&&v.state,next&&next.id,L.length,L.some(x=>x.state==="open")],()=>{ if(!canEdit) return;
+    if(v) voteButtons(v).forEach(b=>ctl.append(b)); else if(L.some(x=>x.state==="open")) ctl.append(vbtn("모두 마감",voteCloseAll,"primary"));
+    if(next&&(!v||v.state==="shown")) ctl.append(vbtn((v?"다음 발표: ":"발표 시작: ")+next.title+" →",()=>{ boardSel=next.id; renderVote(); },"primary"));
+    if(v&&L.length>1) ctl.append(vbtn("전체 보기",()=>{ boardSel="all"; renderVote(); })); });
+}
+async function castVote(id,k){
+  const v=voteBy(id); if(!fx||!me||!v||v.state!=="open") return false; const old=voteMine[id]; voteMine[id]=k; renderVote();
+  try{ await fx.set(R("vote/ballots/"+id+"/"+uid),{c:k}); return true; }
+  catch(e){ if(voteMine[id]===k) voteMine[id]=old||null; renderVote(); if(voteSel===id&&(voteBy(id)||{}).state==="open") $("voteNote").textContent="투표하지 못했어요. 다시 눌러 주세요."; return false; }
 }
 async function addVoteOption(ev){
-  ev.preventDefault(); const name=$("voteName").value.trim().slice(0,20), k=name&&voteKey(name); if(!k||!me||!voteR||voteR.state!=="open") return; const r=voteR.id;
-  if(!voteOpts().some(o=>o.k===k)){
-    if(voteAdds>=5){ $("voteNote").textContent="후보는 한 투표에 5개까지 추가할 수 있어요. 있는 후보를 눌러 주세요."; return; }
-    try{ await fx.set(R("vote/options/"+k),{name,r,at:fx.serverTimestamp()}); voteAdds++; }
-    catch(e){ if(!voteOpts().some(o=>o.k===k)){ if(voteR&&voteR.state==="open") $("voteNote").textContent="추가하지 못했어요. 다시 눌러 주세요."; return; } } // 방금 다른 사람이 같은 후보를 넣었으면 그 후보에 투표
+  ev.preventDefault(); const id=voteSel, v=voteBy(id), name=$("voteName").value.trim().slice(0,20), k=name&&voteKey(name); if(!k||!me||!v||v.state!=="open") return; const has=()=>voteOpts(v).some(o=>o.k===k), say=t=>{ if(voteSel===id) $("voteNote").textContent=t; };
+  if(!has()){
+    if((voteAdds[id]||0)>=5) return say("후보는 한 투표에 5개까지 추가할 수 있어요. 있는 후보를 눌러 주세요.");
+    try{ await fx.set(R("vote/options/"+id+"/"+k),{name,at:fx.serverTimestamp()}); voteAdds[id]=(voteAdds[id]||0)+1; }
+    catch(e){ if(!has()) return say("추가하지 못했어요. 다시 눌러 주세요."); } // 방금 다른 사람이 같은 후보를 넣었으면 그 후보에 투표
   }
-  if(voteR&&voteR.id===r&&await castVote(k)){ $("voteName").value=""; $("voteName").blur(); }
+  if(await castVote(id,k)&&voteSel===id){ $("voteName").value=""; $("voteName").blur(); }
 }
 const vbtn=(t,f,c="")=>{const b=document.createElement("button");b.type="button";b.className="btn "+c;b.textContent=t;b.onclick=f;return b;};
 const voteTry=async(f,ok="")=>{ try{ await f(); $("hVoteStatus").textContent=ok; return true; }catch(e){ $("hVoteStatus").textContent="바꾸지 못했어요. 진행자 로그인을 확인해 주세요."; return false; } };
-function voteStart(title,desc,prep){ if(voteR&&voteR.state!=="shown"&&!confirm("진행 중인 투표를 끝내고 새로 시작할까요?")) return Promise.resolve(false);
-  return voteTry(()=>fx.set(R("vote"),{round:{id:Date.now(),title,state:"open",desc:desc||null,prep:prep||null}}),"투표를 시작했어요."); }
-function voteShow(){ // 저장해 둔 투표라면 1위 이름을 목록에 남겨요 (상장에 이름 적을 때)
-  const p=voteR.prep, L=voteRank().filter(o=>o.win), won=L.map(o=>o.name).join(", ")+(L.length?" ("+L[0].n+"표)":"");
-  return voteTry(async()=>{ await fx.update(R("vote/round"),{state:"shown"}); if(p&&votePrep[p]&&won) await fx.update(R("votePrep/"+p),{won}); });
+function voteStart(items){ // [{title,desc,prep}] 를 한꺼번에 열어요
+  const t=Date.now(), busy=new Set(voteList_().filter(v=>v.state!=="shown").map(v=>v.prep||v.title)), up={}; let n=0;
+  for(const [i,x] of items.entries()) if(!busy.has(x.prep||x.title)){ up["v"+t+"_"+String(i).padStart(2,"0")]={title:x.title,desc:x.desc||null,prep:x.prep||null,state:"open",at:t+i}; n++; }
+  if(!n){ $("hVoteStatus").textContent="이미 열려 있는 투표예요."; return Promise.resolve(false); }
+  const old=voteList_().filter(v=>v.state==="shown"&&items.some(x=>x.prep&&x.prep===v.prep)), all={}; // 같은 상을 다시 열면 지난 결과는 치워요
+  for(const [k,x] of Object.entries(up)) all["rounds/"+k]=x; for(const v of old) for(const p of ["rounds","options","ballots"]) all[p+"/"+v.id]=null;
+  return voteTry(()=>fx.update(R("vote"),all),n+"개 투표를 시작했어요.");
 }
-function voteControls(box,big){
-  box.textContent=""; if(!voteR||!canEdit) return; const go=(st)=>()=>voteTry(()=>fx.update(R("vote/round"),{state:st}));
-  if(voteR.state==="open") box.append(vbtn("투표 마감",go("closed"),"primary"));
-  if(voteR.state==="closed") box.append(vbtn("결과 발표",voteShow,"primary"),vbtn("다시 열기",go("open")));
-  if(!big) box.append(vbtn("크게 보기",openVoteBoard),vbtn("끝내기",()=>{ if(voteR.state==="shown"||confirm("결과를 발표하지 않고 끝낼까요?")) voteTry(()=>fx.set(R("vote"),null),"투표를 끝냈어요."); }));
+const voteCloseAll=()=>{ const up={}; voteList_().filter(v=>v.state==="open").forEach(v=>up[v.id+"/state"]="closed"); return voteTry(()=>fx.update(R("vote/rounds"),up),"모두 마감했어요."); };
+function voteShow(id){ // 저장해 둔 투표라면 1위 이름을 목록에 남겨요 (상장에 이름 적을 때)
+  const v=voteBy(id); if(!v) return; const L=voteRank(v).filter(o=>o.win), won=L.map(o=>o.name).join(", ")+(L.length?" ("+L[0].n+"표)":"");
+  return voteTry(async()=>{ await fx.update(R("vote/rounds/"+id),{state:"shown"}); if(v.prep&&votePrep[v.prep]&&won) await fx.update(R("votePrep/"+v.prep),{won}); });
 }
-function openVoteBoard(){ if(!voteR) return; $("voteBoard").hidden=false; renderVote(); $("vbClose").focus(); }
+function voteButtons(v){ const go=st=>()=>voteTry(()=>fx.update(R("vote/rounds/"+v.id),{state:st}));
+  return v.state==="open"?[vbtn("투표 마감",go("closed"),"primary")]:v.state==="closed"?[vbtn("결과 발표",()=>voteShow(v.id),"primary"),vbtn("다시 열기",go("open"))]:[]; }
+function voteEnd(L){ if(L.some(v=>v.state!=="shown")&&!confirm("아직 발표하지 않은 투표가 있어요. 표를 지우고 끝낼까요?")) return; const up={}; for(const v of L) for(const p of ["rounds","options","ballots"]) up[p+"/"+v.id]=null; voteTry(()=>fx.update(R("vote"),up),"투표를 끝냈어요."); }
+function openVoteBoard(id){ if(!voteList_().length) return; boardSel=id; $("voteBoard").hidden=false; renderVote(); $("vbClose").focus(); }
 function renderHostVote(){
-  voteControls($("vbCtl"),true); const now=$("hVoteNow"); now.textContent="";
-  if(voteR){ const t=document.createElement("b"), n=document.createElement("span"), r=document.createElement("div"); t.textContent=voteR.title; n.className="note"; r.className="row";
-    n.textContent={open:"투표 받는 중",closed:"마감",shown:"발표함"}[voteR.state]+" · 후보 "+voteOpts().length+"명 · "+voteValid().length+"명 투표"; voteControls(r,false); now.append(t,n,r);
-    if(voteR.state!=="shown") for(const o of voteOpts()){ const d=document.createElement("div"), x=document.createElement("span"), b=document.createElement("button"); d.className="vrow"; x.textContent=o.name; b.type="button"; b.className="vx"; b.textContent="후보 지우기"; b.setAttribute("aria-label",o.name+" 후보 지우기");
-      b.onclick=()=>{ if(confirm("‘"+o.name+"’ 후보를 지울까요? 이 후보에게 간 표도 빠져요.")) voteTry(()=>fx.set(R("vote/options/"+o.k),null),"후보를 지웠어요."); }; d.append(x,b); now.append(d); } }
-  const box=$("hVoteSaved"); box.textContent="";
-  Object.entries(votePrep||{}).filter(([,v])=>v&&v.title).forEach(([id,v])=>{ const d=document.createElement("div"), t=document.createElement("span"); d.className="vrow"; t.textContent=v.title; if(v.won){ const m=document.createElement("small"); m.className="won"; m.textContent="🏆 "+v.won; t.append(m); }
-    d.append(t,vbtn("시작",()=>voteStart(String(v.title),v.desc,id),v.won?"":"primary"),vbtn("지우기",()=>{if(confirm("저장한 제목을 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); });
+  const L=voteList_(), now=$("hVoteNow"), P=Object.entries(votePrep||{}).filter(([,v])=>v&&v.title), live=new Set(L.filter(v=>v.state!=="shown").map(v=>v.prep)), rest=P.filter(([id,v])=>!v.won&&!live.has(id));
+  votePaint(now,L.map(v=>[v.id,v.title,v.state,voteOpts(v)]),()=>{ if(!L.length) return;
+    const r=document.createElement("div"); r.className="row"; if(L.some(v=>v.state==="open")) r.append(vbtn("모두 마감",voteCloseAll,"primary")); r.append(vbtn("크게 보기",()=>openVoteBoard("all")),vbtn("모두 끝내기",()=>voteEnd(voteList_()))); now.append(r);
+    for(const v of L){ const d=document.createElement("div"), t=document.createElement("span"), m=document.createElement("small"); d.className="vrow"; t.textContent=v.title; m.dataset.v=v.id; t.append(m); d.append(t,...voteButtons(v),vbtn("크게",()=>openVoteBoard(v.id)),vbtn("끝내기",()=>voteEnd([v])));
+      const O=voteOpts(v); if(v.state!=="shown"&&O.length){ const q=document.createElement("details"), y=document.createElement("summary"); y.textContent="후보 "+O.length+"명 보기 · 지우기"; q.open=voteOpen.has(v.id); q.ontoggle=()=>{ q.open?voteOpen.add(v.id):voteOpen.delete(v.id); }; q.append(y);
+        for(const o of O){ const e=document.createElement("div"), x=document.createElement("span"), b=document.createElement("button"); e.className="vrow"; x.textContent=o.name; b.type="button"; b.className="vx"; b.textContent="후보 지우기"; b.setAttribute("aria-label",o.name+" 후보 지우기");
+          b.onclick=()=>{ if(confirm("‘"+o.name+"’ 후보를 지울까요? 이 후보에게 간 표도 빠져요.")) voteTry(()=>fx.set(R("vote/options/"+v.id+"/"+o.k),null),"후보를 지웠어요."); }; e.append(x,b); q.append(e); } d.append(q); }
+      now.append(d); } });
+  for(const m of now.querySelectorAll("small[data-v]")){ const v=voteBy(m.dataset.v); if(v) m.textContent={open:"투표 받는 중",closed:"마감",shown:"발표함"}[v.state]+" · 후보 "+voteOpts(v).length+"명 · "+voteValid(v).length+"명 투표"; }
+  votePaint($("hVoteSaved"),[P,rest.map(x=>x[0]),[...live]],box=>{ if(!P.length) return;
+    const r=document.createElement("div"); r.className="row"; if(rest.length>1) r.append(vbtn("저장한 투표 모두 시작 ("+rest.length+"개)",()=>voteStart(rest.map(([id,v])=>({title:String(v.title),desc:v.desc,prep:id}))),"primary"));
+    if(P.some(([,v])=>v.won)) r.append(vbtn("1위 기록 지우기",()=>{ if(!confirm("목록에 남은 1위 기록을 모두 지울까요?")) return; const up={}; P.forEach(([id])=>up[id+"/won"]=null); voteTry(()=>fx.update(R("votePrep"),up),"1위 기록을 지웠어요."); })); box.append(r);
+    for(const [id,v] of P){ const d=document.createElement("div"), t=document.createElement("span"); d.className="vrow"; t.textContent=v.title; if(v.won){ const m=document.createElement("small"); m.className="won"; m.textContent="🏆 "+v.won; t.append(m); }
+      if(live.has(id)){ const m=document.createElement("small"); m.textContent="진행 중"; t.append(m); d.append(t); } else d.append(t,vbtn("시작",()=>voteStart([{title:String(v.title),desc:v.desc,prep:id}])),vbtn("지우기",()=>{if(confirm("저장한 투표를 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); } });
 }
 function voteTitleInput(){ const t=$("hVoteTitle").value.trim().slice(0,30); if(!t) $("hVoteStatus").textContent="투표 제목을 적어 주세요."; return t; }
-function voteHostWatch(){ fx.onValue(R("votePrep"),s=>{votePrep=s.val()||{};renderHostVote();},()=>{}); voteWatch(); renderVote(); }
+function voteHostWatch(){ fx.onValue(R("votePrep"),s=>{votePrep=s.val()||{};renderVote();},()=>{}); voteWatch(); renderVote(); }
+for(const id of ["voteBar","voteBoard","hostCard"]) $(id).addEventListener("pointerdown",()=>{ voteHold=true; }); // 누르는 동안에는 화면을 다시 그리지 않아요
+for(const ev of ["pointerup","pointercancel"]) addEventListener(ev,()=>{ if(voteHold) setTimeout(()=>{ voteHold=false; renderVote(); },60); });
 
 /* ---------- ✋ 손들기 ---------- */
 let buzz={};
@@ -1374,7 +1464,7 @@ function wire(){
   $("gbBig").onclick=$("gbMore").onclick=$("hGbBig").onclick=()=>openGbWall();
   $("vbClose").onclick=()=>{ $("voteBoard").hidden=true; };
   $("voteAdd").onsubmit=addVoteOption;
-  $("hVoteGo").onclick=async()=>{ const t=voteTitleInput(); if(t&&await voteStart(t)) $("hVoteTitle").value=""; };
+  $("hVoteGo").onclick=async()=>{ const t=voteTitleInput(); if(t&&await voteStart([{title:t}])) $("hVoteTitle").value=""; };
   $("hVoteKeep").onclick=async()=>{ const title=voteTitleInput(); if(title&&await voteTry(()=>fx.set(fx.push(R("votePrep")),{title}),"저장했어요. 당일에 ‘시작’만 누르면 돼요.")) $("hVoteTitle").value=""; };
   $("gbClose").onclick=()=>{ $("gbBoard").hidden=true; };
   $("gbToast").onclick=()=>{ $("gbToast").hidden=true; $("gbCard").scrollIntoView({behavior:"smooth",block:"start"}); };
@@ -1400,7 +1490,7 @@ function wire(){
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
-  $("glitBtn").onclick=()=>throwGlitter(false); $("hFire").onclick=()=>throwGlitter(true);
+  $("glitBtn").onclick=()=>throwGlitter(false); $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
@@ -1444,7 +1534,7 @@ async function boot(){
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); }, ()=>{});
   fx.onValue(R("buzz"), s=>{ buzz=s.val()||{}; renderBuzz(); }, ()=>{});
-  fx.onValue(R("vote/round"), s=>onVoteRound(s.val()), ()=>{});
+  fx.onValue(R("vote/rounds"), s=>onVoteRounds(s.val()), ()=>{});
   fx.onValue(R("vote/options"), s=>{ voteO=s.val()||{}; renderVote(); }, ()=>{});
   fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); }, ()=>{});
   fx.onValue(R("hostClaims/"+uid), s=>{ if(s.exists() && !claiming) becomeHost(); }, ()=>{});
