@@ -250,6 +250,32 @@ body::before{left:0}body::after{right:0}
 .biglist{gap:min(14px,1.5vh)}.brow{font-size:min(clamp(19px,3.2vw,40px),4.1vh);line-height:1.25}.brow .nm3{gap:min(8px,.7vh)}.brow .bar{height:min(clamp(8px,1.4vw,16px),1.4vh)}
 .bigcols{grid-template-columns:minmax(0,1fr)}.bigcol{width:min(1040px,100%);margin:0 auto}.bigboard .biglist{width:100%}
 .brow:first-child .nm3 span,.brow:first-child .pt{color:#fff0c2}
+
+/* ---------- 실시간 방명록 ---------- */
+.gbcard{margin-top:14px;gap:10px}
+.gbhead{display:flex;align-items:center;gap:10px}.gbhead .btn{margin-left:auto}.gbhead h3{font-size:24px}
+#sayForm input{font-size:16px}.toolbar .status{flex-basis:100%}.toolbar .status:empty{display:none}
+.gbx{border:0;background:none;color:var(--muted);font-size:12px;padding:0 2px;text-decoration:underline;text-underline-offset:2px}
+.gb{display:block;max-height:none;overflow:visible;columns:230px;column-gap:10px}
+.gb li{break-inside:avoid;margin:0 0 10px;padding:12px 14px;border:1px solid rgba(230,184,95,.32);border-left:4px solid var(--c,#8f6a2c);border-radius:8px;background:#0d0905;font-size:17px;line-height:1.5}
+.gb li .who{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:13px;margin:0 0 4px}.gb li .who b{font-size:15px;color:#fff0c2}.gb li .who time{margin-left:auto;font-variant-numeric:tabular-nums}
+.gb li.none{border-left-width:1px;color:var(--muted)}
+.gbcard .gb{max-height:520px;overflow:auto;padding:3px;margin:0 -3px}
+.gb li.new{animation:gbnew 6s ease-out}
+@keyframes gbnew{0%{transform:scale(.92);opacity:0;box-shadow:0 0 0 2px #ffe7a8,0 0 40px rgba(236,178,80,.8);background:#4a3512}8%{transform:none;opacity:1}55%{box-shadow:0 0 0 2px #ffe7a8,0 0 24px rgba(236,178,80,.5);background:#3a2a0f}}
+.gbmore{align-self:center}
+.gbwall{justify-content:flex-start}.gbwall .note{margin:0;font-size:clamp(15px,1.6vw,22px)}.gbwall .note b{color:#fff0c2}
+.gbwall .gb{width:min(1700px,100%);columns:340px;column-gap:18px;flex:1 0 auto;list-style:none;margin:0;padding:0}
+.gbwall .gb li{font-size:clamp(20px,2vw,30px);padding:18px 20px;margin-bottom:18px}.gbwall .gb li .who{font-size:clamp(14px,1.1vw,18px)}.gbwall .gb li .who b{font-size:clamp(17px,1.4vw,23px)}
+.gbwall>.btn{position:sticky;bottom:0;background:#15100a}
+.gbtoast{position:fixed;z-index:30;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:left;border:1px solid var(--line);border-radius:12px;background:#2a1d0a;color:var(--ink);padding:12px 18px;box-shadow:0 0 40px rgba(236,178,80,.35),0 12px 34px rgba(0,0,0,.6);animation:gbup .35s ease-out}
+.gbtoast b{color:#fff0c2;margin-right:8px}.gbtoast span{overflow-wrap:anywhere}
+@keyframes gbup{from{opacity:0;transform:translate(-50%,20px)}}
+@media (max-width:900px){.lab{display:flex;flex-direction:column;align-items:stretch}.lab>div,.lab>.rail{display:contents}.lab .toolbar,.lab .legend,.gbcard{margin-top:0}
+  .host{order:0}.mapbox,.toolbar,.legend,#soloCard{order:1}.gbcard{order:2}.rail>.card:not(#soloCard){order:3}
+  .gbcard .gb{max-height:none;overflow:visible}.gbcard .gb li:nth-child(n+4){display:none}}
+@media (min-width:901px){.gbmore{display:none}}
+@media (prefers-reduced-motion:reduce){.gb li.new,.gbtoast{animation:none}}
 </style>
 </head>
 <body>
@@ -333,6 +359,7 @@ body::before{left:0}body::after{right:0}
               <button class="btn" id="hOpenNow">지금 바로 문 열기</button>
               <button class="btn" id="hClose">문 닫기</button>
               <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
+              <button class="btn" id="hGbBig" type="button">📖 방명록 크게 보기</button>
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
@@ -398,10 +425,16 @@ body::before{left:0}body::after{right:0}
         <button class="emo" data-e="😂" aria-label="웃음">😂</button>
         <button class="emo" data-e="❤️" aria-label="하트">❤️</button>
         <button class="emo" data-e="🔥" aria-label="불꽃">🔥</button>
-        <form id="sayForm"><input type="text" id="sayInput" maxlength="40" placeholder="말풍선으로 한마디 (40자)" aria-label="말풍선">
-          <button class="btn small" type="submit">말하기</button></form>
+        <form id="sayForm"><input type="text" id="sayInput" maxlength="140" placeholder="한마디 남기기 (말풍선 + 방명록)" aria-label="한마디 남기기. 말풍선과 방명록에 함께 올라가요" autocomplete="off" enterkeyhint="send">
+          <button class="btn primary" type="submit" id="gbBtn">남기기</button></form>
+        <span class="status" id="gbStatus" role="status"></span>
       </div>
       <p class="legend">클릭(탭)한 곳으로 걸어가요 · 방향키/WASD로도 이동 · 방에 들어가면 오른쪽에 안내가 떠요</p>
+      <section class="card gbcard" id="gbCard" aria-labelledby="gbTitle">
+        <div class="gbhead"><h3 id="gbTitle">실시간 방명록</h3><span class="note" id="gbCount"></span><button class="btn small" id="gbBig" type="button">크게 보기</button></div>
+        <ul class="gb" id="gbList"></ul>
+        <button class="btn small gbmore" id="gbMore" type="button" hidden>방명록 모두 보기</button>
+      </section>
     </div>
     <aside class="rail">
       <div class="card" id="soloCard" hidden>
@@ -429,17 +462,9 @@ body::before{left:0}body::after{right:0}
       <div class="card">
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" aria-selected="true" data-t="sched" id="tabSched">편성표</button>
-          <button class="tab" role="tab" aria-selected="false" data-t="gb" id="tabGb">방명록</button>
           <button class="tab" role="tab" aria-selected="false" data-t="ppl" id="tabPpl">접속자</button>
         </div>
         <div id="pane-sched"><ul class="sched" id="schedList"></ul><p class="note" style="margin:4px 0 0">진행 중인 코너는 호스트가 표시해요.</p></div>
-        <div id="pane-gb" hidden>
-          <form id="gbForm" class="row" style="flex-direction:column;align-items:stretch">
-            <textarea id="gbText" maxlength="140" placeholder="올해 USDL에게 한마디 (140자)"></textarea>
-            <div class="row"><button class="btn small" type="submit" id="gbBtn">방명록 남기기</button><span class="status" id="gbStatus"></span></div>
-          </form>
-          <ul class="gb" id="gbList"></ul>
-        </div>
         <div id="pane-ppl" hidden><div class="people" id="pplList"></div></div>
       </div>
     </aside>
@@ -464,6 +489,13 @@ body::before{left:0}body::after{right:0}
   </div>
   <button class="btn" id="bigClose" type="button">닫기</button>
 </div>
+<div class="bigboard gbwall" id="gbBoard" hidden>
+  <h2>실시간 방명록</h2>
+  <p class="note">가상 연구실에서 한마디를 남기면 여기에 바로 떠요 · 지금까지 <b id="gbWallN">0</b>개</p>
+  <ul class="gb" id="gbWall"></ul>
+  <button class="btn" id="gbClose" type="button">닫기</button>
+</div>
+<button class="gbtoast" id="gbToast" type="button" hidden><b></b><span></span></button>
 <div class="bigboard" id="matchBoard" hidden>
   <h2>💕 나는 연구자 · 매칭 결과</h2>
   <div class="biglist" id="matchList"></div>
@@ -479,7 +511,7 @@ const W = 1000, H = 640;
 /* ---------- static data ---------- */
 const ZONES = [
   {id:"stage", name:"메인 스테이지 · 시상식", kicker:"AWARDS · 20:30", x:300,y:30,w:400,h:140, fill:"rgba(230,184,95,.22)",
-   desc:"20:00 사랑의 우체통, 20:30 선물교환에 이어 2026 USDL 방송대상 시상식. 특별상 7개, 정규상 7개, 그리고 대상!"},
+   desc:"20:30 선물교환에 이어 2026 USDL 방송대상 시상식. 특별상 7개, 정규상 7개, 그리고 대상!"},
   {id:"year", name:"2026 올해의 우리", kicker:"R-101 · 18:30", x:30,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
    desc:"신년회, 졸업식, 개강, 답사, 운동회, 사은회, 교수님 생신 파티, 학회 발표와 수상 소식까지. 올해의 우리를 돌아봐요."},
   {id:"repo", name:"현장 르포 상영관", kicker:"R-102 · 18:30", x:30,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
@@ -488,22 +520,22 @@ const ZONES = [
    desc:"반려동물과 주인 매칭, 교수님 연구실 물건 사진의 위치 맞히기. 정답 1문제당 팀 +10점."},
   {id:"gift", name:"선물교환", kicker:"R-104 · 20:30", x:30,y:480,w:260,h:130, fill:"rgba(150,104,34,.22)",
    desc:"선물에 붙은 번호표를 확인하고 교환해요. 끝나면 바로 시상식!"},
-  {id:"xres", name:"환승연구", kicker:"R-201 카페 · 19:20", x:710,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
-   desc:"과거의 연구를 떠나 새로운 연구를 만난 연구자들. 이름을 가린 X-연구의 주인을 맞히면 팀 +15점."},
+  {id:"post", name:"사랑의 우체통", kicker:"R-201 · 20:00", x:710,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
+   desc:"고마웠던 사람에게 익명으로 쓴 편지를 모아 두었다가 20:00에 다 함께 열어 봐요. 위쪽 ‘편지 쓰러 가기’에서 지금 쓸 수 있어요."},
   {id:"solo", name:"나는 연구자", kicker:"R-202 미팅룸 · 19:40", x:710,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
    desc:"연구를 찾고 싶은 솔로 연구자들의 극사실주의 연구 프로그램. 오른쪽 ‘나는 연구자’ 카드에서 내 성향과 원하는 성향을 고르면 가장 잘 맞는 사람끼리 매칭돼요."},
   {id:"photo", name:"단체사진 포토존", kicker:"R-203 · 21:00", x:710,y:330,w:260,h:140, fill:"rgba(163,38,31,.22)",
    desc:"21:00 단체사진! 2027년에도 USDL은 계속됩니다."},
   {id:"geum", name:"금쪽상담소", kicker:"R-204 상담실 · 20:00", x:710,y:480,w:260,h:130, fill:"rgba(230,184,95,.14)",
-   desc:"우리 연구자에게는 어떤 고민이 있을까요? 익명 고민을 공개하고 모두가 해결책을, 교수님이 금쪽 처방을 내려요. 방명록은 오른쪽 방명록 탭에서 쓸 수 있어요."},
+   desc:"우리 연구자에게는 어떤 고민이 있을까요? 익명 고민을 공개하고 모두가 해결책을, 교수님이 금쪽 처방을 내려요."},
   {id:"hall", name:"중정 홀", kicker:"DINNER · 18:00", x:300,y:180,w:400,h:430, fill:"rgba(255,255,255,.02)",
    desc:"17:30 입장, 18:00부터 저녁식사와 인사, 자유시간. 다과 테이블 근처에서 수다를 나눠요."},
 ];
 const PROGRAM = [
   // [시각, 코너, 키(진행 중 표시용), 모일 방]
   ["17:30","입장","enter","hall"],["18:00","저녁식사 & 인사 · 자유시간","dinner","hall"],["18:30","2026 올해의 우리 & 현장 르포","year","year"],
-  ["18:40","유(에스디엘) 퀴즈","quiz","quiz"],["19:20","환승연구","xres","xres"],["19:40","나는 연구자","solo","solo"],
-  ["20:00","금쪽상담소","geum","geum"],["20:00","사랑의 우체통","letter","stage"],
+  ["18:40","유(에스디엘) 퀴즈","quiz","quiz"],["19:40","나는 연구자","solo","solo"],
+  ["20:00","금쪽상담소","geum","geum"],["20:00","사랑의 우체통","letter","post"],
   ["20:30","선물교환 & 2026 USDL 방송대상","awards","stage"],["21:00","단체사진","photo","photo"]];
 const BADGES = ["교수님","박사과정","석사과정","졸업생"];
 const LABS = [
@@ -580,8 +612,9 @@ el("rect",{x:462,y:170,width:76,height:442,fill:"#8b1f1a",opacity:.8}); for(cons
   // R-104 선물교환: gift boxes
   for(let i=0;i<3;i++){const gx=60+i*62,gy=560;el("rect",{x:gx,y:gy,width:34,height:28,fill:"rgba(230,184,95,.25)",stroke:"#e6b85f"});
     el("path",{d:`M${gx+17} ${gy} V${gy+28} M${gx} ${gy+10} H${gx+34}`,stroke:"#a3261f","stroke-width":3});}
-  // R-201 환승연구: cafe tables
-  for(let i=0;i<3;i++)el("circle",{cx:760+i*70,cy:130,r:15,fill:"none",stroke:"#8f6a2c"});
+  // R-201 사랑의 우체통: 편지 봉투
+  el("rect",{x:805,y:96,width:70,height:46,rx:4,fill:"rgba(230,184,95,.18)",stroke:"#e6b85f"});el("path",{d:"M805 99 L840 124 L875 99",fill:"none",stroke:"#e6b85f"});
+  el("path",{d:"M840 135 l-8 -7 a4.4 4.4 0 0 1 8 -5 a4.4 4.4 0 0 1 8 5 z",fill:"#d8392b"});
   // R-202 나는 연구자: heart
   el("path",{d:"M840 300 l-20 -18 a11 11 0 0 1 20 -12 a11 11 0 0 1 20 12 z",fill:"#e0577d"});
   // R-203 단체사진: camera on tripod
@@ -674,7 +707,7 @@ async function enterLab(prof){
   me = {...prof, x:SPAWN.x, y:SPAWN.y};
   ssSet("usdl-me3", JSON.stringify(prof));
   show("labView");
-  renderTeams(); renderPersonal(); renderSolo(); renderBuzz(); setTimeout(goTeam, 400);
+  renderTeams(); renderPersonal(); renderSolo(); renderBuzz(); renderGb(); setTimeout(goTeam, 400);
   armPresence();
   sendPresence(true);
   renderAll();
@@ -692,7 +725,7 @@ function sendPresence(force){
 }
 function say(text){
   if(!me) return; const t=text.trim().slice(0,40); if(!t) return;
-  me.say=t; me.sayAt=Date.now(); pres({say:t,sayAt:me.sayAt}); renderAll();
+  avEls.get("me")?.querySelector(".bubble")?.remove(); me.say=t; me.sayAt=Date.now(); pres({say:t,sayAt:me.sayAt}); renderAll();
 }
 function emote(e){
   if(!me) return; me.emote=e; me.emoteAt=Date.now(); pres({emote:e,emoteAt:me.emoteAt}); popEmote("me",e);
@@ -760,7 +793,6 @@ function renderMe(){
   if(!me) return; const a=avatarEl("me"); placeAv(a,me,me.name+" (나)");
   const z=zoneAt(me.x,me.y);
   if(z.id!==lastZone){ lastZone=z.id; $("zoneKicker").textContent=z.kicker; $("zoneName").textContent=z.name; $("zoneDesc").textContent=z.desc;
-    if(z.id==="geum") selectTab("gb");
     if(z.id==="solo" && !$("soloCard").hidden) $("soloCard").scrollIntoView({block:"nearest",behavior:"smooth"}); }
 }
 function renderAll(){ renderMe(); renderPeers(); if(me && me.say && Date.now()-me.sayAt<8000){ const a=avEls.get("me"); if(a && !a.querySelector(".bubble")) showBubble(a,me.say); } }
@@ -797,26 +829,54 @@ function startGuestbook(){
   if(!fx){ $("gbStatus").textContent="방명록을 불러올 수 없어요."; $("gbBtn").disabled=true; return; }
   const timer=setTimeout(()=>{$("gbStatus").textContent="방명록을 아직 불러오지 못했어요.";},10000);
   gbUnsub=fx.onValue(fx.query(R("guestbook"),fx.orderByChild("at"),fx.limitToLast(200)),raw=>{
-    const docs=[]; raw.forEach(c=>{const v=c.val(); docs.push({id:c.key,data:()=>v});}); docs.reverse();
-    const snap={docs,empty:!docs.length};
+    const docs=[]; raw.forEach(c=>{const v=c.val(); if(v&&v.text) docs.push({id:c.key,...v});}); docs.reverse();
     clearTimeout(timer); if($("gbStatus").textContent.startsWith("방명록을 아직"))$("gbStatus").textContent="";
-    const ul=$("gbList"); ul.textContent="";
-    if(snap.empty){const li=document.createElement("li");li.textContent="첫 번째 한마디를 남겨 주세요.";ul.appendChild(li);}
-    for(const d of snap.docs){const v=d.data()||{};const li=document.createElement("li");const w=document.createElement("div");w.className="who";const i=document.createElement("i");
-      i.style.background=/^#[0-9a-f]{6}$/i.test(v.color||"")?v.color:"#777";const nm=document.createElement("span");const GL=labOf(v.lab); nm.textContent=String(v.alias||"익명").slice(0,12)+(v.badge?" · "+String(v.badge).slice(0,8):"")+(GL&&v.badge!=="교수님"?" · "+GL.prof.replace(" 교수님","")+"랩":"");
-      w.append(i,nm);const p=document.createElement("div");p.textContent=String(v.text||"").slice(0,140);li.append(w,p);ul.appendChild(li);
-      if(d.id===uid && !$("gbText").value && document.activeElement!==$("gbText")){$("gbText").value=String(v.text||"");$("gbBtn").textContent="방명록 고치기";}}
+    // 처음 불러온 글이 아니라 그 뒤에 올라온 글만 반짝이고 알려요
+    const fresh=gbSeen?docs.filter(d=>gbSeen.get(d.id)!==d.at):[]; gbSeen=new Map(docs.map(d=>[d.id,d.at]));
+    for(const d of fresh) gbNew.set(d.id,Date.now());
+    gbDocs=docs; renderGb(); const t=fresh.find(d=>!gbMine(d)); if(t) gbToast(t);
   },err=>{clearTimeout(timer);$("gbStatus").textContent="방명록 연결이 끊겼어요. 새로고침해 주세요.";});
 }
-async function saveGuestbook(ev){
-  ev.preventDefault(); const text=$("gbText").value.trim().slice(0,140);
-  if(!text){$("gbStatus").textContent="내용을 적어 주세요.";return;}
+const gbMine=d=>d.uid===uid||d.id===uid;
+let gbDocs=[], gbSeen=null, gbToastTimer=0; const gbNew=new Map();
+function gbItem(d,wall){
+  const li=document.createElement("li"), wh=document.createElement("div"), b=document.createElement("b"); wh.className="who";
+  const T=teamOf(d.team||(checkins[d.id]||{}).team), L=labOf(d.lab);
+  li.style.setProperty("--c", T?T.color:/^#[0-9a-f]{6}$/i.test(d.color||"")?d.color:"#8f6a2c");
+  b.textContent=String(d.alias||"익명").slice(0,12); wh.append(b);
+  const tag=T?T.name:d.badge==="교수님"?"교수님":L?L.prof.replace(" 교수님","")+"랩":""; if(tag){const g=document.createElement("span");g.textContent=tag;wh.append(g);}
+  const at=new Date(d.at); if(!isNaN(at)){const tm=document.createElement("time");tm.textContent=at.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});wh.append(tm);}
+  const p=document.createElement("div"); p.textContent=String(d.text||"").slice(0,140); li.append(wh,p);
+  if(!wall&&(canEdit||gbMine(d))){ const x=document.createElement("button"); x.type="button"; x.className="gbx"; x.textContent="지우기"; x.setAttribute("aria-label",b.textContent+"님의 글 지우기"); x.onclick=()=>dropWord(d); wh.append(x); }
+  const age=Date.now()-(gbNew.get(d.id)||0); if(age<6000){ li.className="new"; li.style.animationDelay=-age+"ms"; }
+  return li;
+}
+function renderGb(){
+  for(const [id,on] of [["gbList",!!me],["gbWall",!$("gbBoard").hidden]]){ const ul=$(id); if(!on) continue; const y=ul.scrollTop; ul.textContent="";
+    if(!gbDocs.length){const li=document.createElement("li");li.className="none";li.textContent="첫 번째 한마디를 남겨 주세요.";ul.appendChild(li);}
+    for(const d of gbDocs) ul.appendChild(gbItem(d,id==="gbWall")); ul.scrollTop=y; }
+  $("gbCount").textContent=gbDocs.length?gbDocs.length+"개":""; $("gbWallN").textContent=gbDocs.length; $("gbMore").hidden=gbDocs.length<=3;
+}
+function openGbWall(){ $("gbBoard").hidden=false; $("gbToast").hidden=true; renderGb(); $("gbBoard").scrollTop=0; $("gbClose").focus({preventScroll:true}); }
+function gbToast(d){
+  if(!me||document.querySelector(".bigboard:not([hidden])")) return; const r=$("gbList").getBoundingClientRect(); if(r.top<innerHeight-80&&r.bottom>0) return; // 방명록이 보이는 중이면 알림 생략
+  const t=$("gbToast"); clearTimeout(gbToastTimer);
+  t.children[0].textContent=String(d.alias||"익명").slice(0,12); t.children[1].textContent=String(d.text||"").slice(0,80);
+  t.hidden=true; void t.offsetWidth; t.hidden=false; gbToastTimer=setTimeout(()=>{t.hidden=true;},5000);
+}
+// 한 번 적으면 말풍선으로 뜨고 방명록에도 쌓여요
+async function leaveWord(ev){
+  ev.preventDefault(); const text=$("sayInput").value.trim().slice(0,140); if(!text||!me) return;
   if(!fx||!uid){$("gbStatus").textContent="아직 연결되지 않았어요. 잠시 후 다시 눌러 주세요.";return;}
-  $("gbBtn").disabled=true; $("gbStatus").textContent="저장 중…";
-  try{ await fx.set(R("guestbook/"+uid),{alias:me?me.name:"익명",color:me?me.color:"#777",badge:me?me.badge:"",lab:me?me.lab||null:null,text,at:new Date().toISOString()});
-    $("gbStatus").textContent="남겼어요."; $("gbBtn").textContent="방명록 고치기"; }
-  catch(e){ $("gbStatus").textContent = "저장하지 못했어요. 잠시 후 다시 눌러 주세요."; }
+  $("gbBtn").disabled=true; $("sayInput").value=""; $("gbStatus").textContent="";
+  say(text.length>40?text.slice(0,39)+"…":text);
+  try{ await fx.set(fx.push(R("guestbook")),{uid,alias:me.name.slice(0,12),color:me.color||"#777777",badge:me.badge||"",lab:me.lab||null,team:me.team||null,text,at:new Date(Date.now()+serverOffset).toISOString()}); }
+  catch(e){ if(!$("sayInput").value) $("sayInput").value=text; $("gbStatus").textContent="방명록에 올리지 못했어요. 다시 눌러 주세요."; }
   $("gbBtn").disabled=false;
+}
+async function dropWord(d){
+  if(!confirm("이 글을 방명록에서 지울까요?\n"+String(d.text).slice(0,60))) return;
+  try{ await fx.remove(R("guestbook/"+d.id)); }catch(e){ $("gbStatus").textContent="지우지 못했어요."; }
 }
 
 /* ---------- host ---------- */
@@ -1099,7 +1159,7 @@ async function hostSolo(patch,msg){
 }
 
 /* ---------- wiring ---------- */
-function selectTab(t){ for(const b of document.querySelectorAll(".tab")){b.setAttribute("aria-selected",String(b.dataset.t===t));} for(const p of ["sched","gb","ppl"]) $("pane-"+p).hidden=p!==t; }
+function selectTab(t){ for(const b of document.querySelectorAll(".tab")){b.setAttribute("aria-selected",String(b.dataset.t===t));} for(const p of ["sched","ppl"]) $("pane-"+p).hidden=p!==t; }
 function wire(){
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
   $("nick").oninput=()=>{ const k=nameKey($("nick").value), L=k.length>2&&LABS.find(l=>nameKey(l.prof)===k||(l.id==="lim"&&k==="임저스틴")); if(L){ if(!pick.was) pick.was={badge:pick.badge,lab:pick.lab}; pick.badge="교수님"; pick.lab=L.id; } else if(pick.was){ pick.badge=pick.was.badge; pick.lab=pick.was.lab; pick.was=null; } renderEntry(); };
@@ -1112,8 +1172,7 @@ function wire(){
   $("map").addEventListener("keyup",e=>{ const k=e.key.length===1?e.key.toLowerCase():e.key; keys.delete(k); sendPresence(true); });
   $("map").addEventListener("blur",()=>keys.clear());
   document.querySelectorAll(".emo").forEach(b=>b.onclick=()=>emote(b.dataset.e));
-  $("sayForm").onsubmit=e=>{e.preventDefault(); say($("sayInput").value); $("sayInput").value="";};
-  $("gbForm").onsubmit=saveGuestbook;
+  $("sayForm").onsubmit=leaveWord;
   $("hSave").onclick=()=>{ const v=$("hOpen").value; saveConfig({openAt:v?new Date(v).toISOString():null,place:$("hPlace").value.trim().slice(0,40),nowOn:$("hNow").value||null}); };
   $("hOpenNow").onclick=()=>saveConfig({forceOpen:true,closed:false},"문을 열었어요. 대기 중인 사람들도 바로 입장할 수 있어요.");
   $("hClose").onclick=()=>saveConfig({forceOpen:false,closed:true},"문을 닫았어요. 이미 들어온 사람은 그대로 있어요.");
@@ -1127,6 +1186,9 @@ function wire(){
     if(ok){ $("hostKey").value=""; $("hostLoginStatus").textContent=""; becomeHost(); }
     else { $("hostLoginStatus").textContent="비밀번호가 맞지 않아요. Firebase 데이터 탭의 secret › hostKey 값과 같은지 확인해 주세요."; } };
   $("bigBoardBtn").onclick=()=>{ $("bigBoard").hidden=false; $("bigClose").focus(); };
+  $("gbBig").onclick=$("gbMore").onclick=$("hGbBig").onclick=()=>openGbWall();
+  $("gbClose").onclick=()=>{ $("gbBoard").hidden=true; };
+  $("gbToast").onclick=()=>{ $("gbToast").hidden=true; $("gbCard").scrollIntoView({behavior:"smooth",block:"start"}); };
   $("bigClose").onclick=()=>{ $("bigBoard").hidden=true; };
   $("matchClose").onclick=()=>{ $("matchBoard").hidden=true; };
   $("buzzBtn").onclick=()=>pressBuzz();
@@ -1148,7 +1210,7 @@ function wire(){
   $("hSoloReset").onclick=async()=>{ if(!confirm("매칭 결과와 모든 성향 답변을 지울까요?")) return;
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
