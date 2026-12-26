@@ -183,6 +183,45 @@ textarea{resize:vertical;min-height:70px}
 .mrow .rk{font-family:var(--mono);color:var(--muted);text-align:right}
 .mrow .pt{font-family:var(--mono);color:#ff8fb3}
 .letterbar{border-color:#f3a6b8;background:rgba(243,166,184,.12)}
+/* 진행 패널: 시상식 무대 (초대장의 검정·금색·커튼·월계관) */
+.host{--g1:#fff0c2;--g2:#e6b85f;--g3:#8f6421;--hm:#c9b78f;grid-column:1/-1;position:relative;overflow:hidden;border:1px solid var(--g3);border-radius:14px;color:#f8efd9;
+  background:radial-gradient(60% 150px at 50% 0,rgba(230,170,70,.34),transparent),radial-gradient(38% 260px at 22% 0,rgba(230,170,70,.16),transparent),radial-gradient(38% 260px at 78% 0,rgba(230,170,70,.16),transparent),#0d0905}
+.host>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 22px}
+.host summary::-webkit-details-marker{display:none}
+.htitle{grid-column:2;display:flex;align-items:center;gap:12px;text-align:center}
+.htitle small{display:block;font-size:13px;color:var(--hm)}
+.htitle b{display:block;font:400 34px/1.15 var(--display);background:linear-gradient(180deg,var(--g1),var(--g2) 60%,#b9842f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.laurel{height:54px;width:36px;color:var(--g2)}.laurel.r{transform:scaleX(-1)}
+.onair{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:7px;background:#c8171d;color:#fff;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;min-width:0}
+.onair i{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}.onair em{font-style:normal;font-weight:500}
+.onair.off{background:#3a3024;color:var(--hm)}.onair.off i{background:var(--hm)}
+.fold{grid-column:3;justify-self:end;font-size:14px;color:var(--hm)}.fold::after{content:"펼치기 ▾"}.host[open] .fold::after{content:"접기 ▴"}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 22px 22px}
+.hcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hsec{border:1px solid rgba(230,184,95,.3);border-radius:10px;background:rgba(5,3,1,.66);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.hsec h4{margin:0;font:400 20px/1.2 var(--display);color:var(--g2)}
+.hsec .note,.hsec .status,.hsec label.f{color:var(--hm);margin:0}.hsec .status:empty{display:none}
+.host .btn{min-height:42px;border-color:rgba(230,184,95,.55);color:var(--g1);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:normal}
+.host .btn:hover{background:rgba(230,184,95,.16)}
+.host .btn.primary{background:linear-gradient(180deg,#ffe7a8,#dca94a);border-color:#dca94a;color:#241703}
+.host .btn.big{flex:1 1 200px;font-size:18px;min-height:52px}
+.host .btn.warn{border-color:#c8574c;color:#ffb9b0}
+.host input,.host select{background:#1a130a;border-color:rgba(230,184,95,.45);color:#fff}
+.host :focus-visible{outline-color:var(--g1)}
+.host .hrow{border-color:rgba(230,184,95,.2);padding:8px 0}
+.host .hrow:first-child{border-top:0}
+.tname{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700}.tname i{width:11px;height:11px;border-radius:50%;flex:none}
+.tname b{font-family:var(--mono);font-size:19px;color:var(--g1);font-variant-numeric:tabular-nums}
+.host .hrow .btns .btn{min-width:46px;padding:4px 10px}
+#hBuzzList .hrow:first-child .who{font-size:21px;font-weight:700;color:var(--g1)}
+.prep>summary{cursor:pointer;font-size:14px;color:var(--hm);padding:4px 0;list-style:none}.prep>summary::before{content:"＋ "}.prep[open]>summary::before{content:"－ "}
+.prep[open]{display:flex;flex-direction:column;gap:10px}.prep[open]>*+*{margin-top:10px}
+@media (min-width:901px){.host{padding:0 44px}
+  .host::before,.host::after{content:"";position:absolute;top:0;bottom:0;width:44px;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#5d1210 0,#a3261f 7px,#7a1a16 12px,#4a0d0c 17px)}
+  .host::before{left:0;border-radius:0 0 40px 0}.host::after{right:0;border-radius:0 0 0 40px}}
+@media (max-width:480px){.host .btn.big{flex-basis:100%}}
+@media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);padding:0 12px 14px}.host>summary{grid-template-columns:1fr auto;padding:14px}
+  .htitle{grid-column:1/-1;justify-self:center}.onair{grid-row:2}.fold{grid-column:2;grid-row:2}}
 .bump{animation:bump .6s ease-out}
 @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.35);color:var(--line)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bump{animation:none}.srow .bar,.brow .bar{transition:none}}
@@ -255,6 +294,75 @@ textarea{resize:vertical;min-height:70px}
 
   <!-- lab -->
   <section class="lab" id="labView" hidden>
+    <details class="host" id="hostCard" open hidden>
+      <summary>
+        <span class="htitle"><svg class="laurel" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg><span><small>2026 USDL 방송대상</small><b>진행 패널</b></span><svg class="laurel r" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg></span>
+        <span class="onair" id="hAir"><i></i>ON AIR <em id="hAirText"></em></span>
+        <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="hgrid">
+        <div class="hcol">
+          <section class="hsec">
+            <h4>진행 순서</h4>
+            <label class="f" for="hNow">지금 진행 중인 코너<select id="hNow"></select></label>
+            <div class="row">
+              <button class="btn" id="hOpenNow">지금 바로 문 열기</button>
+              <button class="btn" id="hClose">문 닫기</button>
+              <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
+            </div>
+            <details class="prep"><summary>입장 시각 · 장소 설정</summary>
+              <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
+              <label class="f" for="hPlace">현장 장소<input type="text" id="hPlace" maxlength="40" placeholder="예) 39동 중정"></label>
+              <div class="row"><button class="btn primary" id="hSave">저장</button></div>
+            </details>
+            <span class="status" id="hStatus" role="status"></span>
+          </section>
+          <section class="hsec">
+            <h4>손들기</h4>
+            <div class="row">
+              <button class="btn primary big" id="hBuzzOpen" type="button">✋ 새 손들기 시작</button>
+              <button class="btn" id="hBuzzClose" type="button">마감</button>
+              <button class="btn" id="hBuzzClear" type="button">끄기</button>
+            </div>
+            <span class="status" id="hBuzzStatus" role="status"></span>
+            <div id="hBuzzList"></div>
+          </section>
+        </div>
+        <div class="hcol">
+          <section class="hsec">
+            <h4>팀 점수</h4>
+            <div id="hScore"></div>
+            <span class="status" id="hTeamStatus" role="status"></span>
+            <details class="prep" id="hTeamPrep"><summary>팀 이름 설정 · 점수 초기화</summary>
+              <label class="f" for="hTeamN">팀 수<select id="hTeamN">
+                <option value="0">팀전 안 함</option><option value="2">2팀</option><option value="3">3팀</option>
+                <option value="4">4팀</option><option value="5">5팀</option><option value="6">6팀</option></select></label>
+              <div id="hTeamNames" class="scorelist"></div>
+              <div class="row"><button class="btn primary" id="hTeamSave" type="button">팀 저장</button>
+                <button class="btn warn" id="hScoreReset" type="button">팀 점수 0으로</button></div>
+            </details>
+          </section>
+          <section class="hsec">
+            <h4>나는 연구자</h4>
+            <p class="note" id="hSoloInfo">참여 0명</p>
+            <div class="row steps">
+              <button class="btn" id="hSoloOpen" type="button">성향 받기 시작</button>
+              <button class="btn primary" id="hSoloRun" type="button">매칭 계산</button>
+              <button class="btn" id="hSoloReveal" type="button">결과 공개</button>
+              <button class="btn" id="hSoloBig" type="button">크게 보기</button>
+            </div>
+            <div id="hSoloPreview"></div>
+            <div class="row">
+              <button class="btn" id="hSoloBest" type="button">궁합 1위 커플 팀에 +20씩</button>
+              <button class="btn" id="hSoloWorst" type="button">궁합 꼴찌 커플 팀에 −5씩</button>
+            </div>
+            <span class="status" id="hSoloStatus" role="status"></span>
+            <details class="prep"><summary>리허설 기록 지우기</summary>
+              <div class="row"><button class="btn warn" id="hSoloReset" type="button">매칭 초기화</button></div></details>
+          </section>
+        </div>
+      </div>
+    </details>
     <div>
       <div class="mapbox" id="map" tabindex="0" aria-label="연구실 평면도. 클릭하거나 방향키로 이동">
         <svg id="plan" viewBox="0 0 1000 640" role="img" aria-label="USDL 가상 연구실 평면도"></svg>
@@ -308,52 +416,6 @@ textarea{resize:vertical;min-height:70px}
           <ul class="gb" id="gbList"></ul>
         </div>
         <div id="pane-ppl" hidden><div class="people" id="pplList"></div></div>
-      </div>
-      <div class="card host" id="hostCard" hidden>
-        <div class="kicker">호스트 전용</div>
-        <h3>진행 패널</h3>
-        <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
-        <label class="f" for="hPlace">현장 장소<input type="text" id="hPlace" maxlength="40" placeholder="예) 39동 중정"></label>
-        <label class="f" for="hNow">지금 진행 중인 코너<select id="hNow"></select></label>
-        <div class="row">
-          <button class="btn small primary" id="hSave">저장</button>
-          <button class="btn small" id="hOpenNow">지금 바로 문 열기</button>
-          <button class="btn small" id="hClose">문 닫기</button>
-        </div>
-        <span class="status" id="hStatus"></span>
-        <div class="kicker" style="margin-top:10px">팀 대항전</div>
-        <label class="f" for="hTeamN">팀 수<select id="hTeamN">
-          <option value="0">팀전 안 함</option><option value="2">2팀</option><option value="3">3팀</option>
-          <option value="4">4팀</option><option value="5">5팀</option><option value="6">6팀</option></select></label>
-        <div id="hTeamNames" class="scorelist"></div>
-        <div class="row"><button class="btn small primary" id="hTeamSave" type="button">팀 저장</button>
-          <button class="btn small" id="hScoreReset" type="button">팀 점수 0으로</button></div>
-        <div id="hScore"></div>
-        <span class="status" id="hTeamStatus"></span>
-        <div class="kicker" style="margin-top:12px">✋ 손들기</div>
-        <p class="note" style="margin:4px 0">‘새 손들기’를 누르면 모두의 화면에 손들기 버튼이 떠요. 가장 먼저 든 사람에게 기회를 주세요.</p>
-        <div class="row">
-          <button class="btn small primary" id="hBuzzOpen" type="button">새 손들기 시작</button>
-          <button class="btn small" id="hBuzzClose" type="button">마감</button>
-          <button class="btn small" id="hBuzzClear" type="button">손들기 끄기</button>
-        </div>
-        <div id="hBuzzList" class="scorelist"></div>
-        <span class="status" id="hBuzzStatus"></span>
-        <div class="kicker" style="margin-top:12px">💕 나는 연구자 매칭</div>
-        <p class="note" style="margin:4px 0" id="hSoloInfo">참여 0명</p>
-        <div class="row">
-          <button class="btn small" id="hSoloOpen" type="button">성향 받기 시작</button>
-          <button class="btn small primary" id="hSoloRun" type="button">매칭 계산</button>
-          <button class="btn small" id="hSoloReveal" type="button">결과 공개</button>
-        </div>
-        <div class="row">
-          <button class="btn small" id="hSoloBig" type="button">매칭 결과 크게 보기</button>
-          <button class="btn small" id="hSoloBest" type="button">궁합 1위 커플 팀에 +20씩</button>
-          <button class="btn small" id="hSoloWorst" type="button">궁합 꼴찌 커플 팀에 −5씩</button>
-          <button class="btn small" id="hSoloReset" type="button">매칭 초기화</button>
-        </div>
-        <div id="hSoloPreview" class="scorelist"></div>
-        <span class="status" id="hSoloStatus"></span>
       </div>
     </aside>
   </section>
@@ -736,6 +798,7 @@ function fillHost(){
   if(document.activeElement!==$("hOpen")) $("hOpen").value=toLocalInput(config.openAt);
   if(document.activeElement!==$("hPlace")) $("hPlace").value=config.place||"";
   sel.value=config.nowOn||"";
+  const on=PROGRAM.find(p=>p[2]===config.nowOn); $("hAir").classList.toggle("off",!on); $("hAirText").textContent=on?on[1]:"대기 중";
 }
 async function saveConfig(patch,msg){
   if(!fx) return; $("hStatus").textContent="저장 중…";
@@ -819,12 +882,13 @@ function fillTeamHost(){
   renderHostScores();
 }
 function renderHostScores(){
-  const box=$("hScore"); box.textContent="";
+  const box=$("hScore"); box.textContent=""; const topScore=Math.max(0,...teamList().map(t=>t.score));
+  if(!teamList().length){ const p=document.createElement("p"); p.className="note"; p.textContent="아직 팀이 없어요. 아래에서 팀 수를 고르고 저장해 주세요."; box.appendChild(p); }
   for(const t of teamList()){
     const r=document.createElement("div"); r.className="hrow";
-    const l=document.createElement("span"); l.innerHTML=""; const dot=document.createElement("i");
-    dot.style.cssText="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:"+t.color;
-    l.append(dot,document.createTextNode(t.name+" · "+t.score+"점"));
+    const l=document.createElement("span"); l.className="tname"; const dot=document.createElement("i"); dot.style.background=t.color;
+    const pt=document.createElement("b"); pt.textContent=t.score+"점";
+    l.append(dot,document.createTextNode(t.name),pt); if(t.score>0 && t.score===topScore) l.append(document.createTextNode("🏆"));
     const bs=document.createElement("div"); bs.className="btns";
     for(const d of [-1,1,5,10]){ const b=document.createElement("button"); b.type="button"; b.className="btn small"; b.textContent=(d>0?"+":"")+d;
       b.setAttribute("aria-label",t.name+" "+(d>0?"+":"")+d+"점"); b.onclick=()=>addScore(t.id,d); bs.appendChild(b); }
@@ -1059,7 +1123,7 @@ function wire(){
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
   $("hTeamSave").onclick=()=>saveTeams();
-  $("hScoreReset").onclick=()=>resetScores();
+  $("hScoreReset").onclick=()=>{ if(confirm("모든 팀 점수를 0으로 바꿀까요? 되돌릴 수 없어요.")) resetScores(); };
   $("hNow").onchange=()=>saveConfig({nowOn:$("hNow").value||null},"진행 중 코너를 바꿨어요.");
 }
 
