@@ -138,9 +138,6 @@ textarea{resize:vertical;min-height:70px}
 .host{border-color:var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .status{font-size:13px;color:var(--muted);min-height:1.2em}
-.teamboard{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.tchip b{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .scorelist{display:flex;flex-direction:column;gap:6px}
 .srow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:14px}
 .srow .rk{font-family:var(--mono);color:var(--muted);text-align:right}
@@ -281,6 +278,11 @@ body::before{left:0}body::after{right:0}
 .av .disc{width:clamp(15px,4cqw,46px);height:clamp(18px,4.8cqw,55px)}
 .av .nm{font-size:clamp(10px,1.3cqw,14px)}
 @container (max-width:560px){.av:not(.me) .nm{display:none}.av.me .nm{margin-top:1px;padding:0 5px}.av .bubble{font-size:11px;padding:3px 7px;max-width:140px;z-index:5}.av .emote{font-size:18px}}
+/* 반짝이 */
+#glitter{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+.glit{height:38px;border-radius:8px;border:1px solid #dca94a;background:var(--goldbtn);color:#241703;font-weight:700;font-size:14px;padding:0 14px;white-space:nowrap}
+.glit:active{transform:scale(.95)}
+@media (max-width:900px){.glit{flex:1 1 100%;height:46px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -294,8 +296,6 @@ body::before{left:0}body::after{right:0}
     <span class="chip" id="checkChip" hidden>입장 <b id="checkN">0</b>명</span>
   </header>
 
-  <div class="banner" id="teamStrip" hidden><span>🏆 팀 점수</span><div class="teamboard" id="teamStripList"></div>
-    <button class="btn small" id="bigBoardBtn" type="button">점수판 크게 보기</button></div>
   <div class="banner buzzbar" id="buzzBar" hidden>
     <div class="order"><b>✋ 손들기</b><span class="note" id="buzzNote"></span><span id="buzzOrder" class="order"></span></div>
     <button class="buzzbtn" id="buzzBtn" type="button">✋ 손들기!</button>
@@ -365,6 +365,7 @@ body::before{left:0}body::after{right:0}
               <button class="btn" id="hClose">문 닫기</button>
               <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
               <button class="btn" id="hGbBig" type="button">📖 방명록 크게 보기</button>
+              <button class="btn" id="hGlit" type="button">🎊 모두에게 반짝이</button>
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
@@ -425,6 +426,7 @@ body::before{left:0}body::after{right:0}
         <div class="layer" id="avLayer"></div>
       </div>
       <div class="toolbar">
+        <button class="glit" id="glitBtn" type="button">✦ 반짝이 뿌리기</button>
         <button class="emo" data-e="👏" aria-label="박수">👏</button>
         <button class="emo" data-e="🎉" aria-label="축하">🎉</button>
         <button class="emo" data-e="😂" aria-label="웃음">😂</button>
@@ -455,6 +457,7 @@ body::before{left:0}body::after{right:0}
         <div class="scorelist" id="scoreList"></div>
         <div class="row">
           <button class="btn small" id="goTeamBtn" type="button">우리 팀 테이블로</button>
+          <button class="btn small" id="bigBoardBtn" type="button">점수판 크게 보기</button>
           <button class="btn small" id="changeTeamBtn" type="button">팀 바꾸기</button>
         </div>
         <div class="badges" id="teamChange" hidden></div>
@@ -495,6 +498,7 @@ body::before{left:0}body::after{right:0}
   <ul class="gb" id="gbWall"></ul>
   <button class="btn" id="gbClose" type="button">닫기</button>
 </div>
+<canvas id="glitter" aria-hidden="true" hidden></canvas>
 <button class="gbtoast" id="gbToast" type="button" hidden><b></b><span></span></button>
 <div class="bigboard" id="matchBoard" hidden>
   <h2>💕 나는 연구자 · 매칭 결과</h2>
@@ -514,7 +518,7 @@ const PROGRAM = [
   ["17:30","입장","enter"],["18:00","저녁식사 & 인사 · 자유시간","dinner"],["18:30","2026 올해의 우리 & 현장 르포","year"],
   ["18:40","유(에스디엘) 퀴즈","quiz"],["19:20","나는 연구자","solo"],
   ["19:40","금쪽상담소","geum"],["19:40","사랑의 우체통","letter"],
-  ["20:10","선물교환","gift"],["20:25","2026 USDL 방송대상 시상식","awards"],["20:40","단체사진","photo"]];
+  ["20:00","선물교환","gift"],["20:15","2026 USDL 방송대상 시상식","awards"],["20:40","단체사진","photo"]];
 const BADGES = ["교수님","박사과정","석사과정","졸업생"];
 const LABS = [
   {id:"kim", prof:"김세훈 교수님", short:"김세훈 교수님 연구실", color:"#c0392b"},
@@ -687,6 +691,38 @@ function say(text){
   if(!me) return; const t=text.trim().slice(0,40); if(!t) return;
   avEls.get("me")?.querySelector(".bubble")?.remove(); me.say=t; me.sayAt=Date.now(); pres({say:t,sayAt:me.sayAt}); renderAll();
 }
+// ---------- 반짝이: 누른 사람의 캐릭터에서 터지고, 모두의 화면에 보여요
+const Glit={p:[],on:false,last:0};
+function glitter(origin,big){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const vw=innerWidth, vh=innerHeight, n=big?320:46, C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b","#ffffff","#ff9d8a"];
+  for(let i=0;i<n&&Glit.p.length<1100;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*2.3, v=(origin?4+Math.random()*9:1+Math.random()*2);
+    Glit.p.push(origin?{x:origin.x,y:origin.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.2,d:0}:{x:Math.random()*vw,y:-20-Math.random()*vh*(big?1.5:.6),vx:(Math.random()-.5)*1.6,vy:v+Math.random()*3,g:.03+Math.random()*.045,d:0});
+    Object.assign(Glit.p[Glit.p.length-1],{r:2+Math.random()*(big?5:4),c:C[i%C.length],s:i%3===0,t:Math.random()*6,w:.12+Math.random()*.2,life:origin?95+Math.random()*45:big?420:280});
+  }
+  if(!Glit.on){ Glit.on=true; Glit.last=performance.now(); $("glitter").hidden=false; requestAnimationFrame(glitFrame); }
+}
+function glitFrame(now){
+  const c=$("glitter"), k=Math.min(2,devicePixelRatio||1), vw=innerWidth, vh=innerHeight, dt=Math.min(3,(now-Glit.last)/16.7); Glit.last=now;
+  if(c.width!==Math.round(vw*k)||c.height!==Math.round(vh*k)){ c.width=Math.round(vw*k); c.height=Math.round(vh*k); }
+  const g=c.getContext("2d"); g.setTransform(k,0,0,k,0,0); g.clearRect(0,0,vw,vh);
+  Glit.p=Glit.p.filter(p=>{
+    p.d+=dt; p.t+=p.w*dt; p.vy+=p.g*dt; p.vx*=Math.pow(.985,dt); p.vy*=Math.pow(.985,dt); p.x+=(p.vx+Math.sin(p.t)*.5)*dt; p.y+=p.vy*dt;
+    if(p.d>p.life||p.y>vh+20) return false;
+    g.globalAlpha=Math.min(1,(p.life-p.d)/30)*(.55+.45*Math.abs(Math.sin(p.t*1.3))); g.fillStyle=p.c;
+    if(p.s){ const R=p.r*1.9,q=R*.26; g.beginPath(); g.moveTo(p.x,p.y-R); g.quadraticCurveTo(p.x+q*.3,p.y-q*.3,p.x+R,p.y); g.quadraticCurveTo(p.x+q*.3,p.y+q*.3,p.x,p.y+R); g.quadraticCurveTo(p.x-q*.3,p.y+q*.3,p.x-R,p.y); g.quadraticCurveTo(p.x-q*.3,p.y-q*.3,p.x,p.y-R); g.fill(); }
+    else { g.save(); g.translate(p.x,p.y); g.rotate(p.t); g.fillRect(-p.r/2,-p.r*Math.abs(Math.cos(p.t))/2,p.r,Math.max(.8,p.r*Math.abs(Math.cos(p.t)))); g.restore(); }
+    return true; });
+  if(Glit.p.length) requestAnimationFrame(glitFrame); else { g.clearRect(0,0,vw,vh); c.hidden=true; Glit.on=false; }
+}
+// 캐릭터가 화면에 보이면 그 자리에서, 점수판 등을 띄워 두었거나 안 보이면 위에서 내려요
+function glitFrom(key,big){
+  if(big) return glitter(null,true); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
+  glitter(!cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null,false);
+}
+let glitAt=0;
+function throwGlitter(big){ if(!me) return; const n=Date.now(); if(n-glitAt<350) return; glitAt=n; glitFrom("me",big); pres({glitAt:n,glitBig:!!big}); }
 function emote(e){
   if(!me) return; me.emote=e; me.emoteAt=Date.now(); pres({emote:e,emoteAt:me.emoteAt}); popEmote("me",e);
 }
@@ -730,9 +766,10 @@ function renderPeers(){
     const a=avatarEl(p.peer);
     placeAv(a,{x,y,color:pr.color,name:pr.name,badge:pr.badge,lab:pr.lab,team:pr.team},String(pr.name||"참가자").slice(0,12)+(p.guest?" · 게스트":""));
     a.style.opacity = (Date.now()-p.updatedAt>120000)?.5:1;
-    const seen=peerSeen.get(p.peer)||{};
+    const first=!peerSeen.has(p.peer), seen=peerSeen.get(p.peer)||{};
     if(pr.sayAt && pr.sayAt!==seen.sayAt && typeof pr.say==="string"){ if(seen.sayAt!==undefined||Date.now()-p.updatedAt<8000) showBubble(a,pr.say.slice(0,40)); seen.sayAt=pr.sayAt; }
-    if(pr.emoteAt && pr.emoteAt!==seen.emoteAt && typeof pr.emote==="string"){ if(seen.emoteAt!==undefined) popEmote(p.peer,pr.emote); seen.emoteAt=pr.emoteAt; }
+    if(pr.emoteAt && pr.emoteAt!==seen.emoteAt && typeof pr.emote==="string"){ if(!first) popEmote(p.peer,pr.emote); seen.emoteAt=pr.emoteAt; }
+    if(pr.glitAt && pr.glitAt!==seen.glitAt){ if(!first) glitFrom(p.peer,!!pr.glitBig); seen.glitAt=pr.glitAt; }
     peerSeen.set(p.peer,seen);
   }
   for(const [k,a] of avEls){ if(!live.has(k)){a.remove();avEls.delete(k);peerSeen.delete(k);} }
@@ -883,12 +920,7 @@ function drawTeamBases(){
 function renderTeams(){
   const tl=teamList(); const ranked=[...tl].sort((a,b)=>b.score-a.score); const max=Math.max(0,...tl.map(t=>t.score));
   const on=tl.length>0;
-  $("teamStrip").hidden=!on || !me; $("teamCard").hidden=!on || !me;
-  const strip=$("teamStripList"); strip.textContent="";
-  for(const t of ranked){ const c=document.createElement("span"); c.className="tchip"; c.style.background=t.color;
-    const n=document.createElement("span"); n.textContent=t.name; const b=document.createElement("b"); b.textContent=t.score;
-    const prev=lastScores.get("chip"+t.id); if(prev!==undefined&&prev!==t.score) b.classList.add("bump"); lastScores.set("chip"+t.id,t.score);
-    c.append(n,b); strip.appendChild(c); }
+  $("teamCard").hidden=!on || !me;
   const mine=me&&teamOf(me.team);
   $("myTeamName").textContent = mine ? mine.name : "팀을 골라 주세요";
   $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
@@ -1168,6 +1200,7 @@ function wire(){
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
+  $("glitBtn").onclick=()=>throwGlitter(false); $("hGlit").onclick=()=>throwGlitter(true);
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
