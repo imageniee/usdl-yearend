@@ -283,7 +283,7 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 #glitter{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .glit{height:38px;border-radius:8px;border:1px solid #dca94a;background:var(--goldbtn);color:#241703;font-weight:700;font-size:14px;padding:0 14px;white-space:nowrap}
 .glit:active{transform:scale(.95)}
-@media (max-width:900px){.glit{flex:1 1 100%;height:46px;font-size:17px}}
+@media (max-width:900px){.glit{flex:1 1 46%;padding:0 8px;height:46px;font-size:17px}}
 /* 투표 */
 .votebar{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:radial-gradient(70% 160px at 50% 0,rgba(236,178,80,.3),transparent),#1a1209;box-shadow:0 0 0 5px rgba(230,184,95,.12);display:flex;flex-direction:column;gap:12px}
 .vhead small{display:block;color:var(--muted);font-size:14px}.vhead b{font:400 26px/1.25 var(--display);color:#fff0c2}
@@ -479,7 +479,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
       </div>
       <div class="toolbar">
         <button class="glit" id="glitBtn" type="button">✦ 반짝이 뿌리기</button>
-        <button class="emo" data-e="👏" aria-label="박수">👏</button>
+        <button class="glit" id="clapBtn" type="button">👏 박수치기</button>
         <button class="emo" data-e="🎉" aria-label="축하">🎉</button>
         <button class="emo" data-e="😂" aria-label="웃음">😂</button>
         <button class="emo" data-e="❤️" aria-label="하트">❤️</button>
@@ -769,6 +769,13 @@ function glitter(origin){
 function glitRun(){
   if(!Glit.on){ Glit.on=true; Glit.last=performance.now(); $("glitter").hidden=false; requestAnimationFrame(glitFrame); }
 }
+const clapSprite=(()=>{ let c=null; return ()=>{ if(!c){ c=document.createElement("canvas"); c.width=c.height=96; const g=c.getContext("2d"); g.font="72px sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("👏",48,52); } return c; }; })();
+function clapBurst(origin,n=12){ // 박수: 반짝이처럼 캐릭터에서 👏가 터져요
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; const vw=innerWidth, vh=innerHeight;
+  for(let i=0;i<n*2&&Glit.p.length<1100;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.3, v=4+Math.random()*9, em=i<n;
+    Glit.p.push({...(origin?{x:origin.x,y:origin.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.2}:{x:Math.random()*vw,y:-20-Math.random()*vh*.6,vx:(Math.random()-.5)*1.6,vy:2+Math.random()*3,g:.05}),d:0,em,r:em?9+Math.random()*8:2+Math.random()*3,c:i%2?"#ffe7a8":"#ffffff",s:true,t:Math.random()*6,w:em?.16:.2,life:origin?90+Math.random()*40:280}); }
+  glitRun();
+}
 function glitFrame(now){
   const c=$("glitter"), k=Math.min(2,devicePixelRatio||1), vw=innerWidth, vh=innerHeight, dt=Math.min(3,(now-Glit.last)/16.7); Glit.last=now;
   if(c.width!==Math.round(vw*k)||c.height!==Math.round(vh*k)){ c.width=Math.round(vw*k); c.height=Math.round(vh*k); }
@@ -786,6 +793,7 @@ function glitFrame(now){
     p.d+=dt; p.t+=p.w*dt; p.vy+=p.g*dt; p.vx*=Math.pow(.985,dt); p.vy*=Math.pow(.985,dt); p.x+=(p.vx+Math.sin(p.t)*.5)*dt; p.y+=p.vy*dt;
     if(p.d>p.life||p.y>vh+20) return false;
     g.globalAlpha=Math.min(1,(p.life-p.d)/30)*(.55+.45*Math.abs(Math.sin(p.t*1.3))); g.fillStyle=p.c;
+    if(p.em){ const k=p.r*2.4*(1+.14*Math.sin(p.t*3)); g.globalAlpha=Math.min(1,(p.life-p.d)/30); g.save(); g.translate(p.x,p.y); g.rotate(Math.sin(p.t)*.45); g.drawImage(clapSprite(),-k/2,-k/2,k,k); g.restore(); return true; }
     if(p.s){ const R=p.r*1.9,q=R*.26; g.beginPath(); g.moveTo(p.x,p.y-R); g.quadraticCurveTo(p.x+q*.3,p.y-q*.3,p.x+R,p.y); g.quadraticCurveTo(p.x+q*.3,p.y+q*.3,p.x,p.y+R); g.quadraticCurveTo(p.x-q*.3,p.y+q*.3,p.x-R,p.y); g.quadraticCurveTo(p.x-q*.3,p.y-q*.3,p.x,p.y-R); g.fill(); }
     else { g.save(); g.translate(p.x,p.y); g.rotate(p.t); g.fillRect(-p.r/2,-p.r*Math.abs(Math.cos(p.t))/2,p.r,Math.max(.8,p.r*Math.abs(Math.cos(p.t)))); g.restore(); }
     return true; });
@@ -842,9 +850,9 @@ function startCurtains(){
   });
 })();
 // 캐릭터가 화면에 보이면 그 자리에서, 점수판 등을 띄워 두었거나 안 보이면 위에서 내려요
+function glitOrigin(key){ const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])"); return !cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null; }
 function glitFrom(key,big){
-  if(big==="clap") return clapAll(); if(big) return fireworks(); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
-  glitter(!cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null);
+  if(big==="clap") return clapAll(); if(big) return fireworks(); glitter(glitOrigin(key));
 }
 let glitAt=0;
 function throwGlitter(big){ if(!me) return; const n=Date.now(); if(n-glitAt<350) return; glitAt=n; glitFrom("me",big); pres({glitAt:n,glitBig:big||false}); }
@@ -878,11 +886,11 @@ function clapOne(key,ms){ // 캐릭터가 손뼉을 쳐요
   a.classList.add("clapping"); clearTimeout(a._ct); a._ct=setTimeout(()=>{ a.classList.remove("clapping"); a.querySelector(".hands")?.remove(); },ms);
 }
 function clapAll(skip=[]){ // 모두 박수. 큰 화면을 띄워 두었으면 아래에서 박수가 올라와요
-  for(const k of avEls.keys()){ const p=k==="me"?me:presData[k]; if(p&&skip.includes(voteKey(p.name||""))) continue; clapOne(k,6000); if(Math.random()<.35) setTimeout(()=>popEmote(k,"👏"),Math.random()*3500); }
+  for(const k of avEls.keys()){ const p=k==="me"?me:presData[k]; if(p&&skip.includes(voteKey(p.name||""))) continue; clapOne(k,6000); if(Math.random()<.5) setTimeout(()=>{ const o=glitOrigin(k); if(o) clapBurst(o,5); },Math.random()*4000); }
   if(document.querySelector(".bigboard:not([hidden])")) for(let i=0;i<16;i++) setTimeout(()=>{ const s=document.createElement("div"); s.className="applause"; s.textContent="👏"; s.style.left=(3+Math.random()*91)+"vw"; document.body.append(s); setTimeout(()=>s.remove(),3100); },i*190);
 }
 function popEmote(key,e){
-  if(e==="👏") clapOne(key,2600);
+  if(e==="👏"){ clapOne(key,2600); return clapBurst(glitOrigin(key)); }
   const a=avEls.get(key); if(!a) return; const s=document.createElement("div"); s.className="emote"; s.textContent=String(e).slice(0,4);
   a.appendChild(s); setTimeout(()=>s.remove(),1900);
 }
@@ -1490,7 +1498,7 @@ function wire(){
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
-  $("glitBtn").onclick=()=>throwGlitter(false); $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
+  $("glitBtn").onclick=()=>throwGlitter(false); let clapT=0; $("clapBtn").onclick=()=>{ const n=Date.now(); if(n-clapT<350) return; clapT=n; emote("👏"); }; $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
