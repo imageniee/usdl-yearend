@@ -6,7 +6,7 @@
 <meta name="description" content="2026 USDL 방송대상 송년회 가상 연구실. 입장 시간이 되면 캐릭터로 들어와 함께 돌아다녀요.">
 <meta property="og:title" content="USDL 가상 연구실 · 2026 USDL 방송대상">
 <meta property="og:description" content="송년회 당일, 링크를 열고 캐릭터로 입장하세요.">
-<meta name="theme-color" content="#0c1712">
+<meta name="theme-color" content="#0d0905">
 <title>USDL 가상 연구실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -20,10 +20,10 @@ img{max-width:100%}
 .hostfoot{margin-top:6px;font-size:13px;color:var(--muted)}
 .hostfoot summary{cursor:pointer;width:max-content}
 .hostfoot form{margin-top:8px}
-/* Layout: a night-shift architectural floor plan of the lab — gold linework on deep green, rooms tinted Christmas red/green, live avatars on top; side rail for room info, guestbook and host controls. */
+/* 시상식 무대: 검정·금색 조명, 붉은 커튼, 레드카펫이 깔린 평면도. 초대장·진행 패널·사랑의 우체통과 같은 톤 */
 :root{
-  --bg:#0c1712; --paper:#112119; --paper2:#16291f; --line:#d8b56a; --line-dim:#7d6a40;
-  --red:#a8352b; --green:#3c7451; --ink:#f2ecdf; --muted:#9db0a3; --danger:#e0675c;
+  --bg:#0d0905; --paper:#15100a; --paper2:#20170c; --line:#e6b85f; --line-dim:#8f6a2c;
+  --red:#a3261f; --green:#3c7451; --ink:#f8efd9; --muted:#c9b78f; --danger:#e0675c;
   --display:"Black Han Sans","Malgun Gothic",sans-serif;
   --body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -46,7 +46,7 @@ header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--danger)}
 .chip.live .dot{background:#5fd38a}
 .btn{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 14px;font-weight:500}
-.btn:hover{background:rgba(216,181,106,.12)}
+.btn:hover{background:rgba(230,184,95,.12)}
 .btn.primary{background:var(--line);color:#1c1608;border-color:var(--line);font-weight:700}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.small{padding:5px 10px;font-size:13px}
@@ -101,13 +101,13 @@ textarea{resize:vertical;min-height:70px}
 .av{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:left .22s linear,top .22s linear}
 .av.me{transition:none;z-index:3}
 .av .disc{width:34px;height:41px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
-.av.me .disc{filter:drop-shadow(0 0 4px rgba(216,181,106,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.av.me .disc{filter:drop-shadow(0 0 4px rgba(230,184,95,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .charrow{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line-dim);border-radius:12px;padding:12px 14px}
 .pvbig{width:64px;height:77px;flex:none;display:block}
 .chb{border:1px solid var(--line-dim);background:var(--bg);border-radius:10px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
 .chb .pv{width:40px;height:48px;display:block}
-.chb[aria-pressed=true]{border-color:var(--line);background:rgba(216,181,106,.14);color:var(--ink)}
-.av .nm{margin-top:3px;font-size:11px;line-height:1.2;background:rgba(12,23,18,.82);padding:1px 6px;border-radius:6px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.chb[aria-pressed=true]{border-color:var(--line);background:rgba(230,184,95,.14);color:var(--ink)}
+.av .nm{margin-top:3px;font-size:11px;line-height:1.2;background:rgba(13,9,5,.88);padding:1px 6px;border-radius:6px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
 .av .bubble{position:absolute;bottom:calc(100% + 4px);background:var(--ink);color:#1b1b1b;font-size:12px;padding:4px 8px;border-radius:10px;max-width:180px;width:max-content;white-space:normal;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .av .emote{position:absolute;bottom:100%;font-size:22px;animation:floatup 1.8s ease-out forwards}
 @keyframes floatup{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{transform:translateY(-46px) scale(1);opacity:0}}
@@ -126,7 +126,7 @@ textarea{resize:vertical;min-height:70px}
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .sched li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 8px;border-radius:8px;font-size:14px}
 .sched li time{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.sched li.on{background:rgba(216,181,106,.14)}
+.sched li.on{background:rgba(230,184,95,.14)}
 .sched li.on time{color:var(--line)}
 .gb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
 .gb li{background:var(--bg);border:1px solid var(--line-dim);border-radius:10px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}
@@ -148,10 +148,10 @@ textarea{resize:vertical;min-height:70px}
 .srow .bar{height:7px;border-radius:4px;transition:width .4s}
 .srow .pt{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
 .srow.mine .nm2 span{text-decoration:underline;text-underline-offset:3px}
-.hrow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(216,181,106,.15)}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(230,184,95,.15)}
 .hrow .btns{display:flex;gap:4px}
 .hrow .btns button{min-width:38px}
-.bigboard{position:fixed;inset:0;z-index:50;background:rgba(6,12,9,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+.bigboard{position:fixed;inset:0;z-index:50;background:#0a0703;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
   padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
 .bigboard h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,56px);color:var(--line);margin:0}
 .biglist{width:min(900px,100%);display:flex;flex-direction:column;gap:14px}
@@ -170,7 +170,7 @@ textarea{resize:vertical;min-height:70px}
 .hrow.p{grid-template-columns:1fr}
 .hrow.p .btns{justify-content:flex-start}
 .mypts{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.solo-dim{display:grid;gap:4px;padding:8px 0;border-top:1px solid rgba(216,181,106,.15)}
+.solo-dim{display:grid;gap:4px;padding:8px 0;border-top:1px solid rgba(230,184,95,.15)}
 .solo-dim b{font-size:13px}
 .solo-dim .sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .solo-dim .sub small{min-width:64px;color:var(--muted);font-size:12px}
@@ -216,9 +216,6 @@ textarea{resize:vertical;min-height:70px}
 #hBuzzList .hrow:first-child .who{font-size:21px;font-weight:700;color:var(--g1)}
 .prep>summary{cursor:pointer;font-size:14px;color:var(--hm);padding:4px 0;list-style:none}.prep>summary::before{content:"＋ "}.prep[open]>summary::before{content:"－ "}
 .prep[open]{display:flex;flex-direction:column;gap:10px}.prep[open]>*+*{margin-top:10px}
-@media (min-width:901px){.host{padding:0 44px}
-  .host::before,.host::after{content:"";position:absolute;top:0;bottom:0;width:44px;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#5d1210 0,#a3261f 7px,#7a1a16 12px,#4a0d0c 17px)}
-  .host::before{left:0;border-radius:0 0 40px 0}.host::after{right:0;border-radius:0 0 0 40px}}
 @media (max-width:480px){.host .btn.big{flex-basis:100%}}
 @media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);padding:0 12px 14px}.host>summary{grid-template-columns:1fr auto;padding:14px}
   .htitle{grid-column:1/-1;justify-self:center}.onair{grid-row:2}.fold{grid-column:2;grid-row:2}}
@@ -226,6 +223,33 @@ textarea{resize:vertical;min-height:70px}
 @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.35);color:var(--line)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bump{animation:none}.srow .bar,.brow .bar{transition:none}}
 .legend{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- 시상식 톤 ---------- */
+:root{--gold:linear-gradient(180deg,#fff0c2,#e6b85f 62%,#b9842f);--goldbtn:linear-gradient(180deg,#ffe7a8,#dca94a)}
+html{background:var(--bg)}
+body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transparent),radial-gradient(30% 760px at 16% 0,rgba(236,178,80,.12),transparent),radial-gradient(30% 760px at 84% 0,rgba(236,178,80,.12),transparent),var(--bg);background-repeat:no-repeat}
+body::before,body::after{content:"";position:fixed;z-index:4;top:0;bottom:0;width:clamp(0px,calc(50vw - 612px),120px);pointer-events:none;box-shadow:0 0 30px rgba(0,0,0,.7);
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#5d1210 0,#a3261f 9px,#7a1a16 16px,#4a0d0c 23px)}
+body::before{left:0}body::after{right:0}
+.brand{align-items:center}.brand .laurel{height:46px;width:31px;color:var(--line);flex:none}.brand .laurel.r{transform:scaleX(-1)}
+.brand h1,.bigboard h2,.ticket h2 em,.entry h2{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand h1{font-size:32px;line-height:1.2}.brand small{display:block;font-family:var(--body);letter-spacing:0;font-size:13px}
+.btn.primary{background:var(--goldbtn);border-color:#dca94a;color:#241703}
+.pill[aria-pressed=true],.tab[aria-selected=true]{background:var(--goldbtn);border-color:#dca94a;color:#241703}
+.ticket,.entry{border-color:var(--line);background:radial-gradient(90% 200px at 40% 0,rgba(236,178,80,.2),transparent),var(--paper);box-shadow:0 0 0 6px rgba(230,184,95,.12),0 0 90px rgba(236,178,80,.16),0 18px 50px rgba(0,0,0,.6)}
+.ticket h2{font-size:clamp(38px,8vw,58px)}
+.ticket .stub{background:linear-gradient(180deg,#a3261f,#6c1613);color:#ffe7c4;border-left-color:rgba(255,231,168,.55)}
+.mapbox{border-color:var(--line);box-shadow:0 0 0 5px rgba(230,184,95,.1),0 0 70px rgba(236,178,80,.1)}
+.letterbar{border-color:rgba(230,184,95,.55);background:linear-gradient(90deg,rgba(163,38,31,.45),rgba(163,38,31,.12))}
+.buzzbar{border-color:var(--line);background:rgba(230,184,95,.14)}
+.myteam{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:rgba(230,184,95,.1)}
+.myteam i{width:16px;height:44px;border-radius:4px;flex:none}.myteam b{display:block;font:400 26px/1.2 var(--display);color:#fff0c2}.myteam span{color:var(--ink)}
+.slogan{margin:-4px 0 4px;color:var(--ink);font-weight:500}
+.bigboard{overflow:auto;justify-content:safe center;background:radial-gradient(60% 46vh at 50% 0,rgba(236,178,80,.4),transparent),radial-gradient(28% 90vh at 14% 0,rgba(236,178,80,.16),transparent),radial-gradient(28% 90vh at 86% 0,rgba(236,178,80,.16),transparent),#0a0703;gap:min(24px,2.6vh)}
+.bigboard h2{font-size:min(clamp(30px,5.4vw,72px),9vh)}
+.biglist{gap:min(14px,1.5vh)}.brow{font-size:min(clamp(19px,3.2vw,40px),4.1vh);line-height:1.25}.brow .nm3{gap:min(8px,.7vh)}.brow .bar{height:min(clamp(8px,1.4vw,16px),1.4vh)}
+.bigcols{grid-template-columns:minmax(0,1fr)}.bigcol{width:min(1040px,100%);margin:0 auto}.bigboard .biglist{width:100%}
+.brow:first-child .nm3 span,.brow:first-child .pt{color:#fff0c2}
 </style>
 </head>
 <body>
@@ -233,7 +257,7 @@ textarea{resize:vertical;min-height:70px}
 
 <div class="wrap">
   <header class="top">
-    <div class="brand"><h1>USDL 가상 연구실</h1><small>2026 USDL 방송대상 · 송년회</small></div>
+    <div class="brand"><svg class="laurel" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg><div><small>2026 USDL 방송대상</small><h1>USDL 가상 연구실</h1></div><svg class="laurel r" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg></div>
     <div class="spacer"></div>
     <span class="chip" id="liveChip"><span class="dot"></span><span id="liveText">연결 중…</span></span>
     <span class="chip" id="checkChip" hidden>입장 <b id="checkN">0</b>명</span>
@@ -286,7 +310,7 @@ textarea{resize:vertical;min-height:70px}
       <div class="charrow"><span class="pvbig" id="pvBig"></span><div style="min-width:0"><div class="eyebrow">내 캐릭터</div><div id="pvText" style="font-weight:700"></div><p class="note" style="margin:2px 0 0">소속에 따라 소품이, 연구실에 따라 옷 색이 정해져요.</p></div></div>
       <div class="f"><span class="note">소속</span><div class="badges" id="badges"></div></div>
       <div class="f"><span class="note" id="labLabel">지도교수님</span><div class="badges" id="labs"></div></div>
-      <div class="f" id="teamField" hidden><span class="note">팀 (진행자가 알려준 팀을 골라 주세요)</span><div class="badges" id="teamsPick"></div></div>
+      <div class="f" id="teamField" hidden><span class="note" id="teamNote"></span><div class="myteam" id="myTeamBox" hidden><i></i><div><b></b><span></span></div></div><div class="badges" id="teamsPick"></div></div>
       <div class="row"><button class="btn primary" type="submit" id="goBtn">연구실로 들어가기</button>
         <span class="note">본명, 소속, 연구실은 이번 접속에서만 쓰여요.</span></div>
     </form>
@@ -336,7 +360,7 @@ textarea{resize:vertical;min-height:70px}
             <details class="prep" id="hTeamPrep"><summary>팀 이름 설정 · 점수 초기화</summary>
               <label class="f" for="hTeamN">팀 수<select id="hTeamN">
                 <option value="0">팀전 안 함</option><option value="2">2팀</option><option value="3">3팀</option>
-                <option value="4">4팀</option><option value="5">5팀</option><option value="6">6팀</option></select></label>
+                <option value="4">4팀</option><option value="5">5팀</option><option value="6">6팀</option><option value="7">7팀</option><option value="8">8팀</option></select></label>
               <div id="hTeamNames" class="scorelist"></div>
               <div class="row"><button class="btn primary" id="hTeamSave" type="button">팀 저장</button>
                 <button class="btn warn" id="hScoreReset" type="button">팀 점수 0으로</button></div>
@@ -389,6 +413,7 @@ textarea{resize:vertical;min-height:70px}
       <div class="card" id="teamCard" hidden>
         <div class="kicker">팀 대항전</div>
         <h3 id="myTeamName">우리 팀</h3>
+        <p class="slogan" id="mySlogan"></p>
         <div class="scorelist" id="scoreList"></div>
         <div class="row">
           <button class="btn small" id="goTeamBtn" type="button">우리 팀 자리로</button>
@@ -407,7 +432,7 @@ textarea{resize:vertical;min-height:70px}
           <button class="tab" role="tab" aria-selected="false" data-t="gb" id="tabGb">방명록</button>
           <button class="tab" role="tab" aria-selected="false" data-t="ppl" id="tabPpl">접속자</button>
         </div>
-        <div id="pane-sched"><ul class="sched" id="schedList"></ul><p class="note" style="margin:4px 0 0">시간은 예시예요. 진행 중인 코너는 호스트가 표시해요.</p></div>
+        <div id="pane-sched"><ul class="sched" id="schedList"></ul><p class="note" style="margin:4px 0 0">진행 중인 코너는 호스트가 표시해요.</p></div>
         <div id="pane-gb" hidden>
           <form id="gbForm" class="row" style="flex-direction:column;align-items:stretch">
             <textarea id="gbText" maxlength="140" placeholder="올해 USDL에게 한마디 (140자)"></textarea>
@@ -453,34 +478,33 @@ const W = 1000, H = 640;
 
 /* ---------- static data ---------- */
 const ZONES = [
-  {id:"stage", name:"메인 스테이지 · 시상식", kicker:"AWARDS · 21:20", x:300,y:30,w:400,h:140, fill:"rgba(216,181,106,.22)",
-   desc:"21:05 사랑의 우체통, 이어서 21:20 2026 USDL 방송대상 시상식. 특별상 7개, 정규상 7개, 그리고 대상!"},
-  {id:"year", name:"2026 올해의 우리", kicker:"R-101 · 19:00", x:30,y:30,w:260,h:140, fill:"rgba(168,53,43,.30)",
+  {id:"stage", name:"메인 스테이지 · 시상식", kicker:"AWARDS · 20:30", x:300,y:30,w:400,h:140, fill:"rgba(230,184,95,.22)",
+   desc:"20:00 사랑의 우체통, 20:30 선물교환에 이어 2026 USDL 방송대상 시상식. 특별상 7개, 정규상 7개, 그리고 대상!"},
+  {id:"year", name:"2026 올해의 우리", kicker:"R-101 · 18:30", x:30,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
    desc:"신년회, 졸업식, 개강, 답사, 운동회, 사은회, 교수님 생신 파티, 학회 발표와 수상 소식까지. 올해의 우리를 돌아봐요."},
-  {id:"repo", name:"현장 르포 상영관", kicker:"R-102 · 19:10", x:30,y:180,w:260,h:140, fill:"rgba(60,116,81,.30)",
+  {id:"repo", name:"현장 르포 상영관", kicker:"R-102 · 18:30", x:30,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
    desc:"카메라가 따라간 USDL의 평소 모습. 수업, 출근길, 퀵보드, 미팅 직전 첫 표정."},
-  {id:"quiz", name:"유(에스디엘) 퀴즈", kicker:"R-103 · 19:20", x:30,y:330,w:260,h:140, fill:"rgba(168,53,43,.30)",
+  {id:"quiz", name:"유(에스디엘) 퀴즈", kicker:"R-103 · 18:40", x:30,y:330,w:260,h:140, fill:"rgba(163,38,31,.30)",
    desc:"반려동물과 주인 매칭, 교수님 연구실 물건 사진의 위치 맞히기. 정답 1문제당 팀 +10점."},
-  {id:"gift", name:"선물교환", kicker:"R-104 · 20:50", x:30,y:480,w:260,h:130, fill:"rgba(60,116,81,.22)",
-   desc:"선물에 붙은 번호표를 확인하고 교환해요. 끝나면 바로 사랑의 우체통!"},
-  {id:"xres", name:"환승연구", kicker:"R-201 카페 · 19:40", x:710,y:30,w:260,h:140, fill:"rgba(168,53,43,.30)",
+  {id:"gift", name:"선물교환", kicker:"R-104 · 20:30", x:30,y:480,w:260,h:130, fill:"rgba(150,104,34,.22)",
+   desc:"선물에 붙은 번호표를 확인하고 교환해요. 끝나면 바로 시상식!"},
+  {id:"xres", name:"환승연구", kicker:"R-201 카페 · 19:20", x:710,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
    desc:"과거의 연구를 떠나 새로운 연구를 만난 연구자들. 이름을 가린 X-연구의 주인을 맞히면 팀 +15점."},
-  {id:"solo", name:"나는 연구자", kicker:"R-202 미팅룸 · 20:00", x:710,y:180,w:260,h:140, fill:"rgba(60,116,81,.30)",
+  {id:"solo", name:"나는 연구자", kicker:"R-202 미팅룸 · 19:40", x:710,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
    desc:"연구를 찾고 싶은 솔로 연구자들의 극사실주의 연구 프로그램. 오른쪽 ‘나는 연구자’ 카드에서 내 성향과 원하는 성향을 고르면 가장 잘 맞는 사람끼리 매칭돼요."},
-  {id:"photo", name:"단체사진 포토존", kicker:"R-203 · 21:40", x:710,y:330,w:260,h:140, fill:"rgba(168,53,43,.22)",
-   desc:"21:40 단체사진! 2027년에도 USDL은 계속됩니다."},
-  {id:"geum", name:"금쪽상담소", kicker:"R-204 상담실 · 20:30", x:710,y:480,w:260,h:130, fill:"rgba(216,181,106,.14)",
+  {id:"photo", name:"단체사진 포토존", kicker:"R-203 · 21:00", x:710,y:330,w:260,h:140, fill:"rgba(163,38,31,.22)",
+   desc:"21:00 단체사진! 2027년에도 USDL은 계속됩니다."},
+  {id:"geum", name:"금쪽상담소", kicker:"R-204 상담실 · 20:00", x:710,y:480,w:260,h:130, fill:"rgba(230,184,95,.14)",
    desc:"우리 연구자에게는 어떤 고민이 있을까요? 익명 고민을 공개하고 모두가 해결책을, 교수님이 금쪽 처방을 내려요. 방명록은 오른쪽 방명록 탭에서 쓸 수 있어요."},
   {id:"hall", name:"중정 홀", kicker:"DINNER · 18:00", x:300,y:180,w:400,h:430, fill:"rgba(255,255,255,.02)",
    desc:"17:30 입장, 18:00부터 저녁식사와 인사, 자유시간. 다과 테이블 근처에서 수다를 나눠요."},
 ];
 const PROGRAM = [
   // [시각, 코너, 키(진행 중 표시용), 모일 방]
-  ["17:30","입장","enter","hall"],["18:00","저녁식사 & 인사 · 자유시간","dinner","hall"],["19:00","2026 올해의 우리","year","year"],
-  ["19:10","현장 르포: USDL 평소 모습","repo","repo"],["19:20","유(에스디엘) 퀴즈","quiz","quiz"],["19:40","환승연구","xres","xres"],
-  ["20:00","나는 연구자","solo","solo"],["20:30","금쪽상담소","geum","geum"],
-  ["20:50","선물교환","gift","gift"],["21:05","사랑의 우체통","letter","stage"],
-  ["21:20","2026 USDL 방송대상 시상식","awards","stage"],["21:40","단체사진","photo","photo"],["21:50","정리","end","hall"]];
+  ["17:30","입장","enter","hall"],["18:00","저녁식사 & 인사 · 자유시간","dinner","hall"],["18:30","2026 올해의 우리 & 현장 르포","year","year"],
+  ["18:40","유(에스디엘) 퀴즈","quiz","quiz"],["19:20","환승연구","xres","xres"],["19:40","나는 연구자","solo","solo"],
+  ["20:00","금쪽상담소","geum","geum"],["20:00","사랑의 우체통","letter","stage"],
+  ["20:30","선물교환 & 2026 USDL 방송대상","awards","stage"],["21:00","단체사진","photo","photo"]];
 const BADGES = ["교수님","박사과정","석사과정","졸업생"];
 const LABS = [
   {id:"kim", prof:"김세훈 교수님", short:"김세훈 교수님 연구실", color:"#c0392b"},
@@ -496,19 +520,23 @@ function charSVG(role,col){
     body=`<path d="M14.5 33.5 L20 41 L25.5 33.5Z" fill="#fff"/><path d="M19 35.5 L21 35.5 L21.7 42.5 L20 44.5 L18.3 42.5Z" fill="#1d1d1d"/>`;
     front=`<g fill="none" stroke="#1d1d1d" stroke-width="1.4"><circle cx="15.5" cy="21.5" r="3.4"/><circle cx="24.5" cy="21.5" r="3.4"/><path d="M18.9 21.5h2.2"/></g>`;
   } else if(role==="박사과정"){
-    front=`<path d="M8.5 17 Q9 6 20 6 Q31 6 31.5 17Z" fill="#2f2f33"/><rect x="8" y="15" width="24" height="4" rx="2" fill="${col}"/><circle cx="20" cy="5" r="2.6" fill="#f2ecdf"/><path d="M13.5 24 Q15.5 25 17.5 24 M22.5 24 Q24.5 25 26.5 24" stroke="#b9869b" stroke-width=".9" fill="none"/>`;
+    front=`<path d="M8.5 17 Q9 6 20 6 Q31 6 31.5 17Z" fill="#2f2f33"/><rect x="8" y="15" width="24" height="4" rx="2" fill="${col}"/><circle cx="20" cy="5" r="2.6" fill="#f8efd9"/><path d="M13.5 24 Q15.5 25 17.5 24 M22.5 24 Q24.5 25 26.5 24" stroke="#b9869b" stroke-width=".9" fill="none"/>`;
   } else if(role==="졸업생"){
-    front=`<path d="M6 10 L20 5 L34 10 L20 15Z" fill="#1d1d1d"/><rect x="13" y="11" width="14" height="4" fill="#1d1d1d"/><path d="M33 10 L33 17" stroke="#d8b56a" stroke-width="1.4"/><circle cx="33" cy="17.5" r="1.4" fill="#d8b56a"/>`;
+    front=`<path d="M6 10 L20 5 L34 10 L20 15Z" fill="#1d1d1d"/><rect x="13" y="11" width="14" height="4" fill="#1d1d1d"/><path d="M33 10 L33 17" stroke="#e6b85f" stroke-width="1.4"/><circle cx="33" cy="17.5" r="1.4" fill="#e6b85f"/>`;
   } else {
     front=`<path d="M8 21 Q8 7 20 7 Q32 7 32 21" fill="none" stroke="#2b2b2b" stroke-width="2.4"/><rect x="5.5" y="18" width="5" height="8" rx="2" fill="${col}" stroke="#2b2b2b"/><rect x="29.5" y="18" width="5" height="8" rx="2" fill="${col}" stroke="#2b2b2b"/>`;
   }
   return `<svg viewBox="0 0 40 48" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="41" rx="12" ry="8" fill="${col}"/>${body}<rect x="17" y="30" width="6" height="4" fill="${skin}"/><circle cx="20" cy="21" r="11" fill="${skin}"/>${hairP}<circle cx="15.5" cy="21.5" r="1.5" fill="#222"/><circle cx="24.5" cy="21.5" r="1.5" fill="#222"/><path d="M17.5 26 Q20 28 22.5 26" fill="none" stroke="#8a4b3a" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/><circle cx="27" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/>${front}</svg>`;
 }
 const SPAWN = {x:500,y:590};
-const TEAM_DEFAULTS = [["산타팀","#e74c3c"],["루돌프팀","#b5651d"],["트리팀","#27ae60"],["눈사람팀","#2f80ed"],["선물팀","#9b51e0"],["별팀","#e0b100"]];
-const TEAM_SLOTS = [[370,455],[500,455],[630,455],[370,528],[500,528],[630,528]];
+const TEAM_DEFAULTS = [["예능국","#d8392b"],["드라마국","#c93f86"],["보도국","#2f6fd6"],["라디오국","#c46a12"],["가요국","#7d4fd0"],["스포츠국","#1f8a4f"],["교양국","#14808a"],["홈쇼핑국","#8a6d1c"]];
+const TEAM_SLOTS = [[348,455],[424,455],[576,455],[652,455],[348,530],[424,530],[576,530],[652,530]];
+// 이름 → 팀 명단은 Firebase(roster)에만 있어요. 공개 저장소에 이름을 넣지 마세요.
+let roster = null;
+const nameKey = n=>String(n||"").replace(/\s+/g,"").replace(/(교수님|교수|선배님|선배|박사님|님)$/,"").replace(/[.#$\[\]\/]/g,"_");
+const rosterTeam = n=>{ const t=roster&&roster[nameKey(n)]; return t&&teamOf(t)?t:null; };
 let teams = {};
-const teamList = ()=>Object.entries(teams).filter(([id,t])=>t&&typeof t==="object").map(([id,t])=>({id,name:String(t.name||id).slice(0,10),
+const teamList = ()=>Object.entries(teams).filter(([id,t])=>t&&typeof t==="object").map(([id,t])=>({id,name:String(t.name||id).slice(0,10),slogan:String(t.slogan||"").slice(0,30),
   color:/^#[0-9a-f]{6}$/i.test(t.color||"")?t.color:"#777777",score:Number(t.score)||0,order:Number(t.order)||0})).sort((a,b)=>a.order-b.order);
 const teamOf = (id)=>teamList().find(t=>t.id===id)||null;
 
@@ -518,60 +546,55 @@ function drawPlan(){
   const el = (t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
   const defs = el("defs",{});
   const pat = el("pattern",{id:"grid",width:20,height:20,patternUnits:"userSpaceOnUse"},defs);
-  el("path",{d:"M20 0H0V20",fill:"none",stroke:"rgba(216,181,106,.07)","stroke-width":1},pat);
+  el("path",{d:"M20 0H0V20",fill:"none",stroke:"rgba(230,184,95,.07)","stroke-width":1},pat);
   el("rect",{x:0,y:0,width:W,height:H,fill:"url(#grid)"});
-  el("rect",{x:20,y:20,width:960,height:600,fill:"none",stroke:"#d8b56a","stroke-width":4});
+  el("rect",{x:20,y:20,width:960,height:600,fill:"none",stroke:"#e6b85f","stroke-width":4});
   for(const z of ZONES){
-    el("rect",{x:z.x,y:z.y,width:z.w,height:z.h,fill:z.fill,stroke:"#d8b56a","stroke-width":z.id==="hall"?1:2,"stroke-dasharray":z.id==="hall"?"4 6":"none"});
+    el("rect",{x:z.x,y:z.y,width:z.w,height:z.h,fill:z.fill,stroke:"#e6b85f","stroke-width":z.id==="hall"?1:2,"stroke-dasharray":z.id==="hall"?"4 6":"none"});
     if(z.id!=="hall"){
-      const t=el("text",{x:z.x+12,y:z.y+22,fill:"#9db0a3","font-family":"IBM Plex Mono, monospace","font-size":11});t.textContent=z.kicker;
-      const n=el("text",{x:z.x+12,y:z.y+48,fill:"#f2ecdf","font-family":"Black Han Sans, sans-serif","font-size":z.id==="stage"?26:19});n.textContent=z.name;
+      const t=el("text",{x:z.x+12,y:z.y+22,fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});t.textContent=z.kicker;
+      const n=el("text",{x:z.x+12,y:z.y+48,fill:"#f8efd9","font-family":"Black Han Sans, sans-serif","font-size":z.id==="stage"?26:19});n.textContent=z.name;
     }
   }
   // doors (gaps in walls drawn as gold door swings)
   const doors=[[290,100],[290,250],[290,400],[290,545],[710,100],[710,250],[710,400],[710,545]];
-  for(const [x,y] of doors){el("rect",{x:x-3,y:y-18,width:16,height:36,fill:"#112119"});el("path",{d:`M${x+5} ${y-18} A36 36 0 0 ${x<500?1:0} ${x<500?x+41:x-31} ${y+18}`,fill:"none",stroke:"#7d6a40","stroke-width":1});}
-  el("rect",{x:470,y:166,width:60,height:8,fill:"#112119"});
+  for(const [x,y] of doors){el("rect",{x:x-3,y:y-18,width:16,height:36,fill:"#15100a"});el("path",{d:`M${x+5} ${y-18} A36 36 0 0 ${x<500?1:0} ${x<500?x+41:x-31} ${y+18}`,fill:"none",stroke:"#8f6a2c","stroke-width":1});}
+  el("rect",{x:470,y:166,width:60,height:8,fill:"#15100a"});
   // stage furniture
-  el("rect",{x:420,y:60,width:160,height:46,rx:6,fill:"rgba(216,181,106,.25)",stroke:"#d8b56a"});
-  const st=el("text",{x:500,y:89,"text-anchor":"middle",fill:"#d8b56a","font-family":"IBM Plex Mono, monospace","font-size":12});st.textContent="PODIUM · 트로피";
+el("rect",{x:462,y:170,width:76,height:442,fill:"#8b1f1a",opacity:.8}); for(const x of [467,533]) el("path",{d:`M${x} 170V612`,stroke:"#e6b85f","stroke-width":1.5,opacity:.8});
+  for(const [x,t] of [[340,470],[660,530],[500,500]]) el("path",{d:`M${x-7} 32 L${t-52} 168 H${t+52} L${x+7} 32Z`,fill:"#ffe7a8",opacity:.1});
+  for(const [x,y,h,n] of [[428,136,30,"2"],[476,120,46,"1"],[524,142,24,"3"]]){ el("rect",{x,y,width:48,height:h,fill:"rgba(230,184,95,.3)",stroke:"#e6b85f"}); const p=el("text",{x:x+24,y:y+18,"text-anchor":"middle",fill:"#fff0c2","font-family":"Black Han Sans, sans-serif","font-size":14}); p.textContent=n; }
+  const st=el("text",{x:500,y:115,"text-anchor":"middle","font-size":24}); st.textContent="🏆";
   // hall furniture: snack table + seats
-  el("circle",{cx:500,cy:330,r:46,fill:"rgba(216,181,106,.10)",stroke:"#7d6a40","stroke-dasharray":"3 4"});
-  const sn=el("text",{x:500,y:334,"text-anchor":"middle",fill:"#9db0a3","font-family":"IBM Plex Mono, monospace","font-size":11});sn.textContent="다과 테이블";
-  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;el("circle",{cx:500+Math.cos(a)*66,cy:330+Math.sin(a)*66,r:6,fill:"none",stroke:"#7d6a40"});}
-  const hl=el("text",{x:320,y:205,fill:"#f2ecdf","font-family":"Black Han Sans, sans-serif","font-size":19});hl.textContent="중정 홀";
-  const hk=el("text",{x:320,y:224,fill:"#9db0a3","font-family":"IBM Plex Mono, monospace","font-size":11});hk.textContent="DINNER · 18:00";
+  el("circle",{cx:500,cy:330,r:46,fill:"#15100a",stroke:"#8f6a2c","stroke-dasharray":"3 4"});
+  const sn=el("text",{x:500,y:334,"text-anchor":"middle",fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});sn.textContent="다과 테이블";
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;el("circle",{cx:500+Math.cos(a)*66,cy:330+Math.sin(a)*66,r:6,fill:"none",stroke:"#8f6a2c"});}
+  const hl=el("text",{x:320,y:205,fill:"#f8efd9","font-family":"Black Han Sans, sans-serif","font-size":19});hl.textContent="중정 홀";
+  const hk=el("text",{x:320,y:224,fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});hk.textContent="DINNER · 18:00";
   // R-101 올해의 우리: photo gallery frames
-  for(let i=0;i<4;i++)el("rect",{x:52+i*58,y:110,width:46,height:36,fill:"none",stroke:"#d8b56a","stroke-dasharray":"2 3"});
+  for(let i=0;i<4;i++)el("rect",{x:52+i*58,y:110,width:46,height:36,fill:"none",stroke:"#e6b85f","stroke-dasharray":"2 3"});
   // R-102 르포: screen
-  el("rect",{x:60,y:300,width:150,height:8,fill:"#f2ecdf",opacity:.6});
+  el("rect",{x:60,y:300,width:150,height:8,fill:"#f8efd9",opacity:.6});
   // R-103 퀴즈: buzzers
-  for(let i=0;i<3;i++)el("circle",{cx:80+i*60,cy:430,r:12,fill:"#a8352b",stroke:"#f2ecdf"});
+  for(let i=0;i<3;i++)el("circle",{cx:80+i*60,cy:430,r:12,fill:"#a3261f",stroke:"#f8efd9"});
   // R-104 선물교환: gift boxes
-  for(let i=0;i<3;i++){const gx=60+i*62,gy=560;el("rect",{x:gx,y:gy,width:34,height:28,fill:"rgba(216,181,106,.25)",stroke:"#d8b56a"});
-    el("path",{d:`M${gx+17} ${gy} V${gy+28} M${gx} ${gy+10} H${gx+34}`,stroke:"#a8352b","stroke-width":3});}
+  for(let i=0;i<3;i++){const gx=60+i*62,gy=560;el("rect",{x:gx,y:gy,width:34,height:28,fill:"rgba(230,184,95,.25)",stroke:"#e6b85f"});
+    el("path",{d:`M${gx+17} ${gy} V${gy+28} M${gx} ${gy+10} H${gx+34}`,stroke:"#a3261f","stroke-width":3});}
   // R-201 환승연구: cafe tables
-  for(let i=0;i<3;i++)el("circle",{cx:760+i*70,cy:130,r:15,fill:"none",stroke:"#7d6a40"});
+  for(let i=0;i<3;i++)el("circle",{cx:760+i*70,cy:130,r:15,fill:"none",stroke:"#8f6a2c"});
   // R-202 나는 연구자: heart
   el("path",{d:"M840 300 l-20 -18 a11 11 0 0 1 20 -12 a11 11 0 0 1 20 12 z",fill:"#e0577d"});
   // R-203 단체사진: camera on tripod
-  el("rect",{x:820,y:405,width:46,height:30,rx:5,fill:"none",stroke:"#f2ecdf"});el("circle",{cx:843,cy:420,r:8,fill:"none",stroke:"#f2ecdf"});
-  el("path",{d:"M843 435 L828 462 M843 435 L858 462 M843 435 V462",stroke:"#7d6a40"});
+  el("rect",{x:820,y:405,width:46,height:30,rx:5,fill:"none",stroke:"#f8efd9"});el("circle",{cx:843,cy:420,r:8,fill:"none",stroke:"#f8efd9"});
+  el("path",{d:"M843 435 L828 462 M843 435 L858 462 M843 435 V462",stroke:"#8f6a2c"});
   // R-204 금쪽상담소: two armchairs facing + side table + speech bubble
-  el("rect",{x:760,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#7d6a40"});el("rect",{x:880,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#7d6a40"});
-  el("circle",{cx:840,cy:566,r:11,fill:"none",stroke:"#7d6a40","stroke-dasharray":"2 3"});
-  el("path",{d:"M818 528 h44 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-26 l-8 8 v-8 h-10 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z",fill:"none",stroke:"#d8b56a"});
+  el("rect",{x:760,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#8f6a2c"});el("rect",{x:880,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#8f6a2c"});
+  el("circle",{cx:840,cy:566,r:11,fill:"none",stroke:"#8f6a2c","stroke-dasharray":"2 3"});
+  el("path",{d:"M818 528 h44 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-26 l-8 8 v-8 h-10 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z",fill:"none",stroke:"#e6b85f"});
   // entrance
-  el("rect",{x:455,y:612,width:90,height:12,fill:"#0c1712"});
-  const en=el("text",{x:500,y:603,"text-anchor":"middle",fill:"#d8b56a","font-family":"IBM Plex Mono, monospace","font-size":11});en.textContent="ENTRANCE ▲";
-  // north arrow + scale bar (plan conventions)
-  const g=el("g",{transform:"translate(660 560)"});
-  el("path",{d:"M0 -22 L8 6 L0 0 L-8 6 Z",fill:"#d8b56a"},g);
-  const nt=el("text",{x:0,y:-26,"text-anchor":"middle",fill:"#d8b56a","font-family":"IBM Plex Mono, monospace","font-size":11},g);nt.textContent="N";
-  const sb=el("g",{transform:"translate(320 588)"});
-  [0,1,2].forEach(i=>el("rect",{x:i*40,y:0,width:40,height:6,fill:i%2?"none":"#d8b56a",stroke:"#d8b56a"},sb));
-  [["0",0],["5",80],["10m",120]].forEach(([t,x])=>{const e=el("text",{x,y:20,"text-anchor":"middle",fill:"#9db0a3","font-family":"IBM Plex Mono, monospace","font-size":10},sb);e.textContent=t;});
-  const ttl=el("text",{x:968,y:612,"text-anchor":"end",fill:"#9db0a3","font-family":"IBM Plex Mono, monospace","font-size":10});ttl.textContent="USDL LAB · 1F PLAN · 1:100";
+  el("rect",{x:455,y:612,width:90,height:12,fill:"#0d0905"});
+  const en=el("text",{x:500,y:603,"text-anchor":"middle",fill:"#e6b85f","font-family":"IBM Plex Mono, monospace","font-size":11});en.textContent="ENTRANCE ▲";
+  const ttl=el("text",{x:968,y:612,"text-anchor":"end",fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":10});ttl.textContent="2026 USDL BROADCAST AWARDS";
 }
 
 /* ---------- state ---------- */
@@ -634,14 +657,20 @@ function renderEntry(){
   $("pvBig").innerHTML = charSVG(pick.badge, lab.color);
   $("pvText").textContent = pick.badge==="교수님" ? lab.prof : `${pick.badge} · ${lab.short}`;
   const tl=teamList(); $("teamField").hidden=!tl.length;
-  if(tl.length){ if(!teamOf(pick.team)) pick.team=null;
+  if(tl.length){ const auto=rosterTeam($("nick").value), typed=!!$("nick").value.trim(), box=$("myTeamBox"); if(auto) pick.team=auto; else if(pick.auto) pick.team=null; pick.auto=!!auto;
+    if(!teamOf(pick.team)) pick.team=null;
+    box.hidden=!auto; $("teamsPick").hidden=!!auto||(!!roster&&!typed);
+    if(auto){ const t=teamOf(auto); box.querySelector("i").style.background=t.color; box.querySelector("b").textContent=t.name; box.querySelector("span").textContent=t.slogan?"“"+t.slogan+"”":""; }
+    $("teamNote").textContent = auto?"우리 팀":!roster?"팀을 골라 주세요":typed?"명단에서 이름을 찾지 못했어요. 이름을 확인하거나 팀을 직접 골라 주세요.":"본명을 적으면 팀이 자동으로 정해져요.";
     pillRow($("teamsPick"), tl.map(t=>({id:t.id,label:t.name,color:t.color})), pick.team, id=>{pick.team=id; renderEntry();}); }
 }
 function buildEntry(defaultName){
   renderEntry();
   if(defaultName && !$("nick").value) $("nick").value = defaultName.slice(0,12);
 }
+function applyRoster(){ if(!me) return; const t=rosterTeam(me.name); if(t&&t!==me.team) setMyTeam(t); }
 async function enterLab(prof){
+  prof={...prof, team:rosterTeam(prof.name)||prof.team||null};
   me = {...prof, x:SPAWN.x, y:SPAWN.y};
   ssSet("usdl-me3", JSON.stringify(prof));
   show("labView");
@@ -826,14 +855,14 @@ function drawTeamBases(){
   const svg=$("plan"); let g=svg.querySelector("#teamBases");
   if(!g){ g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("id","teamBases"); svg.appendChild(g); }
   g.textContent="";
-  teamList().slice(0,6).forEach((t,i)=>{
+  teamList().slice(0,8).forEach((t,i)=>{
     const [x,y]=TEAM_SLOTS[i]; const NS="http://www.w3.org/2000/svg";
     const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",30);
-    c.setAttribute("fill",t.color); c.setAttribute("fill-opacity",".22"); c.setAttribute("stroke",t.color); c.setAttribute("stroke-width",2); g.appendChild(c);
+    c.setAttribute("fill",t.color); c.setAttribute("fill-opacity",".5"); c.setAttribute("stroke",t.color); c.setAttribute("stroke-width",2); g.appendChild(c);
     const tx=document.createElementNS(NS,"text"); tx.setAttribute("x",x); tx.setAttribute("y",y-3); tx.setAttribute("text-anchor","middle");
-    tx.setAttribute("fill","#f2ecdf"); tx.setAttribute("font-size",11); tx.setAttribute("font-weight",700); tx.textContent=t.name; g.appendChild(tx);
+    tx.setAttribute("fill","#f8efd9"); tx.setAttribute("font-size",11); tx.setAttribute("font-weight",700); tx.textContent=t.name; g.appendChild(tx);
     const sc=document.createElementNS(NS,"text"); sc.setAttribute("x",x); sc.setAttribute("y",y+13); sc.setAttribute("text-anchor","middle");
-    sc.setAttribute("fill",t.color); sc.setAttribute("font-size",12); sc.setAttribute("font-family","IBM Plex Mono, monospace"); sc.textContent=t.score+"점"; g.appendChild(sc);
+    sc.setAttribute("fill","#ffe7a8"); sc.setAttribute("font-size",12); sc.setAttribute("font-family","IBM Plex Mono, monospace"); sc.textContent=t.score+"점"; g.appendChild(sc);
   });
 }
 function renderTeams(){
@@ -847,7 +876,7 @@ function renderTeams(){
     c.append(n,b); strip.appendChild(c); }
   const mine=me&&teamOf(me.team);
   $("myTeamName").textContent = mine ? mine.name : "팀을 골라 주세요";
-  $("myTeamName").style.color = mine ? mine.color : "";
+  $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
   const sl=$("scoreList"); sl.textContent=""; ranked.forEach((t,i)=>sl.appendChild(rowEl("srow",t,i+1,max,mine&&mine.id===t.id)));
   const bl=$("bigList"); bl.textContent=""; ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
   const tc=$("teamChange"); if(!tc.hidden) pillRow(tc, tl.map(t=>({id:t.id,label:t.name,color:t.color})), me&&me.team, id=>setMyTeam(id));
@@ -864,7 +893,7 @@ function setMyTeam(id){
   renderTeams(); goTeam();
 }
 function goTeam(){
-  if(!me) return; const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>5) return;
+  if(!me) return; const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>7) return;
   const [x,y]=TEAM_SLOTS[i]; target={x:x+(Math.random()*30-15), y:y+(Math.random()*16-8)};
 }
 let hostTeamDraft=null;
@@ -905,7 +934,7 @@ async function saveTeams(){
   for(let i=0;i<n;i++){
     const old=tl[i]; const id=old?old.id:("t"+(i+1)+"_"+Date.now().toString(36));
     const name=(($("hTeamName"+i)||{}).value||TEAM_DEFAULTS[i][0]).trim().slice(0,10)||TEAM_DEFAULTS[i][0];
-    next[id]={name, color:old?old.color:TEAM_DEFAULTS[i][1], score:old?old.score:0, order:i};
+    next[id]={name, color:old?old.color:TEAM_DEFAULTS[i][1], score:old?old.score:0, order:i, slogan:old?old.slogan:""};
   }
   $("hTeamStatus").textContent="저장 중…";
   try{ await fx.set(R("teams"), n?next:null); hostTeamDraft=null; $("hTeamStatus").textContent = n ? n+"팀으로 저장했어요." : "팀전을 껐어요."; }
@@ -1073,6 +1102,7 @@ async function hostSolo(patch,msg){
 function selectTab(t){ for(const b of document.querySelectorAll(".tab")){b.setAttribute("aria-selected",String(b.dataset.t===t));} for(const p of ["sched","gb","ppl"]) $("pane-"+p).hidden=p!==t; }
 function wire(){
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
+  $("nick").oninput=()=>{ const k=nameKey($("nick").value), L=k.length>2&&LABS.find(l=>nameKey(l.prof)===k||(l.id==="lim"&&k==="임저스틴")); if(L){ if(!pick.was) pick.was={badge:pick.badge,lab:pick.lab}; pick.badge="교수님"; pick.lab=L.id; } else if(pick.was){ pick.badge=pick.was.badge; pick.lab=pick.was.lab; pick.was=null; } renderEntry(); };
   $("enterBtn").onclick=()=>{ show("entryView"); $("nick").focus(); };
   $("previewBtn").onclick=()=>{ show("entryView"); $("nick").focus(); };
   $("entryForm").onsubmit=(e)=>{ e.preventDefault(); const n=$("nick").value.trim().slice(0,12); if(!n){$("nick").focus();return;} if(teamList().length && !pick.team){ $("teamField").scrollIntoView({block:"center"}); $("teamsPick").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300}); return; }
@@ -1156,7 +1186,8 @@ async function boot(){
   fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); if(canEdit)fillHost();
       if(saved && !me && (isOpen()||canEdit)) enterLab(saved); },
     ()=>{ clearTimeout(timer); failGate("입장 정보를 읽을 수 없어요. 데이터베이스 규칙을 확인해 주세요."); });
-  fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); }, ()=>{});
+  fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); applyRoster(); }, ()=>{});
+  fx.onValue(R("roster"), s=>{ roster = s.val(); renderTeams(); applyRoster(); }, ()=>{});
   fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); }, ()=>{});
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); }, ()=>{});
