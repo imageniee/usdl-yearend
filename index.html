@@ -222,7 +222,7 @@ textarea{resize:vertical;min-height:70px}
 .bump{animation:bump .6s ease-out}
 @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.35);color:var(--line)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bump{animation:none}.srow .bar,.brow .bar{transition:none}}
-.legend{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 0}
 
 /* ---------- 시상식 톤 ---------- */
 :root{--gold:linear-gradient(180deg,#fff0c2,#e6b85f 62%,#b9842f);--goldbtn:linear-gradient(180deg,#ffe7a8,#dca94a)}
@@ -276,6 +276,11 @@ body::before{left:0}body::after{right:0}
   .gbcard .gb{max-height:none;overflow:visible}.gbcard .gb li:nth-child(n+4){display:none}}
 @media (min-width:901px){.gbmore{display:none}}
 @media (prefers-reduced-motion:reduce){.gb li.new,.gbtoast{animation:none}}
+/* 캐릭터는 시상식장 크기에 맞춰 커지고 작아져요 */
+.mapbox{container-type:inline-size}
+.av .disc{width:clamp(15px,4cqw,46px);height:clamp(18px,4.8cqw,55px)}
+.av .nm{font-size:clamp(10px,1.3cqw,14px)}
+@container (max-width:560px){.av:not(.me) .nm{display:none}.av.me .nm{margin-top:1px;padding:0 5px}.av .bubble{font-size:11px;padding:3px 7px;max-width:140px;z-index:5}.av .emote{font-size:18px}}
 </style>
 </head>
 <body>
@@ -297,7 +302,7 @@ body::before{left:0}body::after{right:0}
   </div>
   <div class="banner letterbar"><span>💌 <b>사랑의 우체통</b> 고마웠던 사람에게 익명으로 편지를 보내세요</span>
     <a class="btn small primary" href="letter.html" target="_blank" rel="noopener" style="text-decoration:none">편지 쓰러 가기</a></div>
-  <div class="banner" id="nowBanner" hidden><span>📺 지금 진행 중</span><b id="nowText"></b><span class="note" id="nowWhere"></span></div>
+  <div class="banner" id="nowBanner" hidden><span>📺 지금 진행 중</span><b id="nowText"></b></div>
 
   <!-- gate -->
   <section class="gate" id="gateView">
@@ -363,7 +368,7 @@ body::before{left:0}body::after{right:0}
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
-              <label class="f" for="hPlace">현장 장소<input type="text" id="hPlace" maxlength="40" placeholder="예) 39동 중정"></label>
+              <label class="f" for="hPlace">현장 장소<input type="text" id="hPlace" maxlength="40" placeholder="예) 306호 글로컬홀"></label>
               <div class="row"><button class="btn primary" id="hSave">저장</button></div>
             </details>
             <span class="status" id="hStatus" role="status"></span>
@@ -415,8 +420,8 @@ body::before{left:0}body::after{right:0}
       </div>
     </details>
     <div>
-      <div class="mapbox" id="map" tabindex="0" aria-label="연구실 평면도. 클릭하거나 방향키로 이동">
-        <svg id="plan" viewBox="0 0 1000 640" role="img" aria-label="USDL 가상 연구실 평면도"></svg>
+      <div class="mapbox" id="map" tabindex="0" aria-label="시상식장. 누르거나 방향키로 이동">
+        <svg id="plan" viewBox="0 0 1000 640" role="img" aria-label="무대와 팀별 테이블이 있는 시상식장"></svg>
         <div class="layer" id="avLayer"></div>
       </div>
       <div class="toolbar">
@@ -429,7 +434,7 @@ body::before{left:0}body::after{right:0}
           <button class="btn primary" type="submit" id="gbBtn">남기기</button></form>
         <span class="status" id="gbStatus" role="status"></span>
       </div>
-      <p class="legend">클릭(탭)한 곳으로 걸어가요 · 방향키/WASD로도 이동 · 방에 들어가면 오른쪽에 안내가 떠요</p>
+      <p class="legend">누른 곳으로 걸어가요. 무대 위로도 올라갈 수 있어요. 컴퓨터에서는 방향키로도 움직여요.</p>
       <section class="card gbcard" id="gbCard" aria-labelledby="gbTitle">
         <div class="gbhead"><h3 id="gbTitle">실시간 방명록</h3><span class="note" id="gbCount"></span><button class="btn small" id="gbBig" type="button">크게 보기</button></div>
         <ul class="gb" id="gbList"></ul>
@@ -438,7 +443,7 @@ body::before{left:0}body::after{right:0}
     </div>
     <aside class="rail">
       <div class="card" id="soloCard" hidden>
-        <div class="kicker">💕 나는 연구자 · R-202 미팅룸</div>
+        <div class="kicker">💕 나는 연구자</div>
         <h3 id="soloTitle">내 연구 성향 고르기</h3>
         <div id="soloBody"></div>
         <span class="status" id="soloStatus"></span>
@@ -449,15 +454,10 @@ body::before{left:0}body::after{right:0}
         <p class="slogan" id="mySlogan"></p>
         <div class="scorelist" id="scoreList"></div>
         <div class="row">
-          <button class="btn small" id="goTeamBtn" type="button">우리 팀 자리로</button>
+          <button class="btn small" id="goTeamBtn" type="button">우리 팀 테이블로</button>
           <button class="btn small" id="changeTeamBtn" type="button">팀 바꾸기</button>
         </div>
         <div class="badges" id="teamChange" hidden></div>
-      </div>
-      <div class="card" id="zoneCard">
-        <div class="kicker" id="zoneKicker">현재 위치</div>
-        <h3 id="zoneName">중정 홀</h3>
-        <p class="note" id="zoneDesc" style="margin:0"></p>
       </div>
       <div class="card">
         <div class="tabs" role="tablist">
@@ -509,34 +509,12 @@ const $ = (id) => document.getElementById(id);
 const W = 1000, H = 640;
 
 /* ---------- static data ---------- */
-const ZONES = [
-  {id:"stage", name:"메인 스테이지 · 시상식", kicker:"AWARDS · 20:10", x:300,y:30,w:400,h:140, fill:"rgba(230,184,95,.22)",
-   desc:"20:10 선물교환에 이어 2026 USDL 방송대상 시상식. 특별상 7개, 정규상 7개, 그리고 대상!"},
-  {id:"year", name:"2026 올해의 우리", kicker:"R-101 · 18:30", x:30,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
-   desc:"신년회, 졸업식, 개강, 답사, 운동회, 사은회, 교수님 생신 파티, 학회 발표와 수상 소식까지. 올해의 우리를 돌아봐요."},
-  {id:"repo", name:"현장 르포 상영관", kicker:"R-102 · 18:30", x:30,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
-   desc:"카메라가 따라간 USDL의 평소 모습. 수업, 출근길, 퀵보드, 미팅 직전 첫 표정."},
-  {id:"quiz", name:"유(에스디엘) 퀴즈", kicker:"R-103 · 18:40", x:30,y:330,w:260,h:140, fill:"rgba(163,38,31,.30)",
-   desc:"반려동물과 주인 매칭, 교수님 연구실 물건 사진의 위치 맞히기. 정답 1문제당 팀 +10점."},
-  {id:"gift", name:"선물교환", kicker:"R-104 · 20:10", x:30,y:480,w:260,h:130, fill:"rgba(150,104,34,.22)",
-   desc:"선물에 붙은 번호표를 확인하고 교환해요. 끝나면 바로 시상식!"},
-  {id:"post", name:"사랑의 우체통", kicker:"R-201 · 19:40", x:710,y:30,w:260,h:140, fill:"rgba(163,38,31,.30)",
-   desc:"고마웠던 사람에게 익명으로 쓴 편지를 모아 두었다가 19:40에 다 함께 열어 봐요. 위쪽 ‘편지 쓰러 가기’에서 지금 쓸 수 있어요."},
-  {id:"solo", name:"나는 연구자", kicker:"R-202 미팅룸 · 19:20", x:710,y:180,w:260,h:140, fill:"rgba(150,104,34,.30)",
-   desc:"연구를 찾고 싶은 솔로 연구자들의 극사실주의 연구 프로그램. 오른쪽 ‘나는 연구자’ 카드에서 내 성향과 원하는 성향을 고르면 가장 잘 맞는 사람끼리 매칭돼요."},
-  {id:"photo", name:"단체사진 포토존", kicker:"R-203 · 20:40", x:710,y:330,w:260,h:140, fill:"rgba(163,38,31,.22)",
-   desc:"20:40 단체사진! 2027년에도 USDL은 계속됩니다."},
-  {id:"geum", name:"금쪽상담소", kicker:"R-204 상담실 · 19:40", x:710,y:480,w:260,h:130, fill:"rgba(230,184,95,.14)",
-   desc:"우리 연구자에게는 어떤 고민이 있을까요? 익명 고민을 공개하고 모두가 해결책을, 교수님이 금쪽 처방을 내려요."},
-  {id:"hall", name:"중정 홀", kicker:"DINNER · 18:00", x:300,y:180,w:400,h:430, fill:"rgba(255,255,255,.02)",
-   desc:"17:30 입장, 18:00부터 저녁식사와 인사, 자유시간. 다과 테이블 근처에서 수다를 나눠요."},
-];
 const PROGRAM = [
-  // [시각, 코너, 키(진행 중 표시용), 모일 방]
-  ["17:30","입장","enter","hall"],["18:00","저녁식사 & 인사 · 자유시간","dinner","hall"],["18:30","2026 올해의 우리 & 현장 르포","year","year"],
-  ["18:40","유(에스디엘) 퀴즈","quiz","quiz"],["19:20","나는 연구자","solo","solo"],
-  ["19:40","금쪽상담소","geum","geum"],["19:40","사랑의 우체통","letter","post"],
-  ["20:10","선물교환 & 2026 USDL 방송대상","awards","stage"],["20:40","단체사진","photo","photo"]];
+  // [시각, 코너, 키(진행 중 표시용)]
+  ["17:30","입장","enter"],["18:00","저녁식사 & 인사 · 자유시간","dinner"],["18:30","2026 올해의 우리 & 현장 르포","year"],
+  ["18:40","유(에스디엘) 퀴즈","quiz"],["19:20","나는 연구자","solo"],
+  ["19:40","금쪽상담소","geum"],["19:40","사랑의 우체통","letter"],
+  ["20:10","선물교환 & 2026 USDL 방송대상","awards"],["20:40","단체사진","photo"]];
 const BADGES = ["교수님","박사과정","석사과정","졸업생"];
 const LABS = [
   {id:"kim", prof:"김세훈 교수님", short:"김세훈 교수님 연구실", color:"#c0392b"},
@@ -560,9 +538,10 @@ function charSVG(role,col){
   }
   return `<svg viewBox="0 0 40 48" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="41" rx="12" ry="8" fill="${col}"/>${body}<rect x="17" y="30" width="6" height="4" fill="${skin}"/><circle cx="20" cy="21" r="11" fill="${skin}"/>${hairP}<circle cx="15.5" cy="21.5" r="1.5" fill="#222"/><circle cx="24.5" cy="21.5" r="1.5" fill="#222"/><path d="M17.5 26 Q20 28 22.5 26" fill="none" stroke="#8a4b3a" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/><circle cx="27" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/>${front}</svg>`;
 }
-const SPAWN = {x:500,y:590};
+const SPAWN = {x:500,y:588};
 const TEAM_DEFAULTS = [["예능국","#d8392b"],["드라마국","#c93f86"],["보도국","#2f6fd6"],["라디오국","#c46a12"],["가요국","#7d4fd0"],["스포츠국","#1f8a4f"],["교양국","#14808a"],["홈쇼핑국","#8a6d1c"]];
-const TEAM_SLOTS = [[348,455],[424,455],[576,455],[652,455],[348,530],[424,530],[576,530],[652,530]];
+const TEAM_SLOTS = [[140,326],[330,326],[670,326],[860,326],[140,512],[330,512],[670,512],[860,512]];
+const SEATS = 7, seatAt = (i,k,r)=>{ const a=-Math.PI/2+k/SEATS*Math.PI*2; return [TEAM_SLOTS[i][0]+Math.cos(a)*r, TEAM_SLOTS[i][1]+Math.sin(a)*r]; };
 // 이름 → 팀 명단은 Firebase(roster)에만 있어요. 공개 저장소에 이름을 넣지 마세요.
 let roster = null;
 const nameKey = n=>String(n||"").replace(/\s+/g,"").replace(/(교수님|교수|선배님|선배|박사님|님)$/,"").replace(/[.#$\[\]\/]/g,"_");
@@ -573,61 +552,42 @@ const teamList = ()=>Object.entries(teams).filter(([id,t])=>t&&typeof t==="objec
 const teamOf = (id)=>teamList().find(t=>t.id===id)||null;
 
 /* ---------- floor plan ---------- */
+const SVGNS="http://www.w3.org/2000/svg";
+const svgEl=(t,a,p)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
 function drawPlan(){
-  const s = $("plan"), NS = "http://www.w3.org/2000/svg";
-  const el = (t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
-  const defs = el("defs",{});
-  const pat = el("pattern",{id:"grid",width:20,height:20,patternUnits:"userSpaceOnUse"},defs);
-  el("path",{d:"M20 0H0V20",fill:"none",stroke:"rgba(230,184,95,.07)","stroke-width":1},pat);
-  el("rect",{x:0,y:0,width:W,height:H,fill:"url(#grid)"});
-  el("rect",{x:20,y:20,width:960,height:600,fill:"none",stroke:"#e6b85f","stroke-width":4});
-  for(const z of ZONES){
-    el("rect",{x:z.x,y:z.y,width:z.w,height:z.h,fill:z.fill,stroke:"#e6b85f","stroke-width":z.id==="hall"?1:2,"stroke-dasharray":z.id==="hall"?"4 6":"none"});
-    if(z.id!=="hall"){
-      const t=el("text",{x:z.x+12,y:z.y+22,fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});t.textContent=z.kicker;
-      const n=el("text",{x:z.x+12,y:z.y+48,fill:"#f8efd9","font-family":"Black Han Sans, sans-serif","font-size":z.id==="stage"?26:19});n.textContent=z.name;
-    }
-  }
-  // doors (gaps in walls drawn as gold door swings)
-  const doors=[[290,100],[290,250],[290,400],[290,545],[710,100],[710,250],[710,400],[710,545]];
-  for(const [x,y] of doors){el("rect",{x:x-3,y:y-18,width:16,height:36,fill:"#15100a"});el("path",{d:`M${x+5} ${y-18} A36 36 0 0 ${x<500?1:0} ${x<500?x+41:x-31} ${y+18}`,fill:"none",stroke:"#8f6a2c","stroke-width":1});}
-  el("rect",{x:470,y:166,width:60,height:8,fill:"#15100a"});
-  // stage furniture
-el("rect",{x:462,y:170,width:76,height:442,fill:"#8b1f1a",opacity:.8}); for(const x of [467,533]) el("path",{d:`M${x} 170V612`,stroke:"#e6b85f","stroke-width":1.5,opacity:.8});
-  for(const [x,t] of [[340,470],[660,530],[500,500]]) el("path",{d:`M${x-7} 32 L${t-52} 168 H${t+52} L${x+7} 32Z`,fill:"#ffe7a8",opacity:.1});
-  for(const [x,y,h,n] of [[428,136,30,"2"],[476,120,46,"1"],[524,142,24,"3"]]){ el("rect",{x,y,width:48,height:h,fill:"rgba(230,184,95,.3)",stroke:"#e6b85f"}); const p=el("text",{x:x+24,y:y+18,"text-anchor":"middle",fill:"#fff0c2","font-family":"Black Han Sans, sans-serif","font-size":14}); p.textContent=n; }
-  const st=el("text",{x:500,y:115,"text-anchor":"middle","font-size":24}); st.textContent="🏆";
-  // hall furniture: snack table + seats
-  el("circle",{cx:500,cy:330,r:46,fill:"#15100a",stroke:"#8f6a2c","stroke-dasharray":"3 4"});
-  const sn=el("text",{x:500,y:334,"text-anchor":"middle",fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});sn.textContent="다과 테이블";
-  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;el("circle",{cx:500+Math.cos(a)*66,cy:330+Math.sin(a)*66,r:6,fill:"none",stroke:"#8f6a2c"});}
-  const hl=el("text",{x:320,y:205,fill:"#f8efd9","font-family":"Black Han Sans, sans-serif","font-size":19});hl.textContent="중정 홀";
-  const hk=el("text",{x:320,y:224,fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":11});hk.textContent="DINNER · 18:00";
-  // R-101 올해의 우리: photo gallery frames
-  for(let i=0;i<4;i++)el("rect",{x:52+i*58,y:110,width:46,height:36,fill:"none",stroke:"#e6b85f","stroke-dasharray":"2 3"});
-  // R-102 르포: screen
-  el("rect",{x:60,y:300,width:150,height:8,fill:"#f8efd9",opacity:.6});
-  // R-103 퀴즈: buzzers
-  for(let i=0;i<3;i++)el("circle",{cx:80+i*60,cy:430,r:12,fill:"#a3261f",stroke:"#f8efd9"});
-  // R-104 선물교환: gift boxes
-  for(let i=0;i<3;i++){const gx=60+i*62,gy=560;el("rect",{x:gx,y:gy,width:34,height:28,fill:"rgba(230,184,95,.25)",stroke:"#e6b85f"});
-    el("path",{d:`M${gx+17} ${gy} V${gy+28} M${gx} ${gy+10} H${gx+34}`,stroke:"#a3261f","stroke-width":3});}
-  // R-201 사랑의 우체통: 편지 봉투
-  el("rect",{x:805,y:96,width:70,height:46,rx:4,fill:"rgba(230,184,95,.18)",stroke:"#e6b85f"});el("path",{d:"M805 99 L840 124 L875 99",fill:"none",stroke:"#e6b85f"});
-  el("path",{d:"M840 135 l-8 -7 a4.4 4.4 0 0 1 8 -5 a4.4 4.4 0 0 1 8 5 z",fill:"#d8392b"});
-  // R-202 나는 연구자: heart
-  el("path",{d:"M840 300 l-20 -18 a11 11 0 0 1 20 -12 a11 11 0 0 1 20 12 z",fill:"#e0577d"});
-  // R-203 단체사진: camera on tripod
-  el("rect",{x:820,y:405,width:46,height:30,rx:5,fill:"none",stroke:"#f8efd9"});el("circle",{cx:843,cy:420,r:8,fill:"none",stroke:"#f8efd9"});
-  el("path",{d:"M843 435 L828 462 M843 435 L858 462 M843 435 V462",stroke:"#8f6a2c"});
-  // R-204 금쪽상담소: two armchairs facing + side table + speech bubble
-  el("rect",{x:760,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#8f6a2c"});el("rect",{x:880,y:548,width:40,height:36,rx:9,fill:"none",stroke:"#8f6a2c"});
-  el("circle",{cx:840,cy:566,r:11,fill:"none",stroke:"#8f6a2c","stroke-dasharray":"2 3"});
-  el("path",{d:"M818 528 h44 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-26 l-8 8 v-8 h-10 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z",fill:"none",stroke:"#e6b85f"});
-  // entrance
-  el("rect",{x:455,y:612,width:90,height:12,fill:"#0d0905"});
-  const en=el("text",{x:500,y:603,"text-anchor":"middle",fill:"#e6b85f","font-family":"IBM Plex Mono, monospace","font-size":11});en.textContent="ENTRANCE ▲";
-  const ttl=el("text",{x:968,y:612,"text-anchor":"end",fill:"#c9b78f","font-family":"IBM Plex Mono, monospace","font-size":10});ttl.textContent="2026 USDL BROADCAST AWARDS";
+  const s=$("plan"), el=(t,a,p=s)=>svgEl(t,a,p), defs=el("defs",{});
+  const grad=(id,stops,o={})=>{const g=el(o.r?"radialGradient":"linearGradient",{id,...(o.r?{}:{x1:0,y1:0,x2:o.h?1:0,y2:o.h?0:1})},defs);stops.forEach(([f,c,a=1])=>el("stop",{offset:f,"stop-color":c,"stop-opacity":a},g));};
+  grad("floor",[[0,"#2a1d0c"],[.5,"#150f08"],[1,"#0d0905"]]); grad("board",[[0,"#5a3c17"],[1,"#2b1c0a"]]); grad("beam",[[0,"#ffe7a8",.34],[1,"#ffe7a8",0]]);
+  grad("glow",[[0,"#ffe7a8",.3],[1,"#ffe7a8",0]],{r:1}); grad("carpet",[[0,"#7a1a16"],[.5,"#a3261f"],[1,"#7a1a16"]],{h:1});
+  const pt=el("pattern",{id:"drape",width:26,height:10,patternUnits:"userSpaceOnUse"},defs); [["#5d1210",0,8],["#8f211b",8,7],["#a3261f",15,5],["#6c1613",20,6]].forEach(([c,x,wd])=>el("rect",{x,y:0,width:wd,height:10,fill:c},pt));
+  el("rect",{x:0,y:0,width:W,height:H,fill:"url(#floor)"});
+  // 무대: 커튼 배경, 바닥, 앞 조명
+  el("rect",{x:14,y:14,width:972,height:140,fill:"url(#drape)"}); el("rect",{x:14,y:14,width:972,height:140,fill:"#000",opacity:.25});
+  el("path",{d:"M60 150 H940 L980 206 H20 Z",fill:"url(#board)",stroke:"#e6b85f","stroke-width":2}); el("rect",{x:20,y:206,width:960,height:12,fill:"#1d1308",stroke:"#e6b85f"});
+  for(let x=44;x<970;x+=38) el("circle",{cx:x,cy:212,r:3,fill:"#ffe7a8"});
+  // 위쪽 드리움
+  let d="M14 14 H986 V34"; for(let i=0;i<9;i++){const x=986-i*108; d+=` Q${x-54} 74 ${x-108} 34`;} el("path",{d:d+" Z",fill:"#8b1f1a",stroke:"#e6b85f","stroke-width":2});
+  // 무대 스크린
+  el("rect",{x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3}); el("g",{id:"screen"});
+  // 시상대와 트로피, 사회자 마이크
+  for(const [x,y,h,n] of [[772,160,24,"2"],[814,146,38,"1"],[856,166,18,"3"]]){ el("rect",{x,y,width:42,height:h,fill:"#e6b85f",stroke:"#fff0c2","stroke-width":.8}); el("text",{x:x+21,y:y+16,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":14}).textContent=n; }
+  el("text",{x:835,y:140,"text-anchor":"middle","font-size":30}).textContent="🏆";
+  el("path",{d:"M150 184 L158 142 H192 L200 184 Z",fill:"#6b4a1e",stroke:"#e6b85f"}); el("path",{d:"M175 142 V122",stroke:"#c9b78f","stroke-width":2}); el("circle",{cx:175,cy:119,r:5,fill:"#f8efd9"});
+  // 레드카펫
+  el("path",{d:"M452 218 H548 L562 626 H438 Z",fill:"url(#carpet)"}); el("path",{d:"M458 218 L445 626 M542 218 L555 626",fill:"none",stroke:"#e6b85f","stroke-width":2});
+  // 스포트라이트
+  for(const [x,t,r] of [[130,250,90],[870,750,90],[330,500,80],[670,500,80]]) el("path",{d:`M${x-6} 16 L${t-r} 206 H${t+r} L${x+6} 16Z`,fill:"url(#beam)",style:"pointer-events:none"});
+  el("g",{id:"teamBases"});
+  el("rect",{x:6,y:6,width:988,height:628,rx:6,fill:"none",stroke:"#e6b85f","stroke-width":3});
+  drawScreen("");
+}
+// 무대 스크린: 진행 중인 코너 이름
+function drawScreen(name){
+  const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent="";
+  const big=name||"2026 USDL 방송대상", units=[...big].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===" "?.28:.6),0), size=Math.min(44,412/units);
+  const put=(t,y,fs,fill,ff)=>{svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":fs,"font-family":ff},g).textContent=t;};
+  put(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다",70,15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
+  put(big,98+size*.34,size,"#ffe7a8","Black Han Sans, sans-serif");
 }
 
 /* ---------- state ---------- */
@@ -641,7 +601,7 @@ let target = null, keys = new Set(), lastSent = 0;
 const peerSeen = new Map(); // peer -> {sayAt, emoteAt}
 const ssGet=(k)=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
 const ssSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
-const zoneAt=(x,y)=>{for(const z of ZONES){if(z.id!=="hall"&&x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h)return z;}return ZONES.find(z=>z.id==="hall");};
+
 
 /* ---------- gate ---------- */
 function openTime(){ return config.openAt ? new Date(config.openAt) : null; }
@@ -721,7 +681,7 @@ async function enterLab(prof){
 function sendPresence(force){
   if(!fx||!me) return;
   const now=performance.now(); if(!force && now-lastSent<150) return; lastSent=now;
-  pres({name:me.name,color:me.color,badge:me.badge,lab:me.lab||null,team:me.team||null,x:Math.round(me.x),y:Math.round(me.y),zone:zoneAt(me.x,me.y).id});
+  pres({name:me.name,color:me.color,badge:me.badge,lab:me.lab||null,team:me.team||null,x:Math.round(me.x),y:Math.round(me.y)});
 }
 function say(text){
   if(!me) return; const t=text.trim().slice(0,40); if(!t) return;
@@ -788,19 +748,17 @@ function renderPeers(){
   if(!people.length){const s=document.createElement("span");s.textContent="아직 아무도 없어요";list.appendChild(s);}
   $("liveText").textContent = fx ? `지금 ${Math.max(people.length,1)}명 접속` : "혼자 보는 중";
 }
-let lastZone=null;
+
 function renderMe(){
   if(!me) return; const a=avatarEl("me"); placeAv(a,me,me.name+" (나)");
-  const z=zoneAt(me.x,me.y);
-  if(z.id!==lastZone){ lastZone=z.id; $("zoneKicker").textContent=z.kicker; $("zoneName").textContent=z.name; $("zoneDesc").textContent=z.desc;
-    if(z.id==="solo" && !$("soloCard").hidden) $("soloCard").scrollIntoView({block:"nearest",behavior:"smooth"}); }
 }
 function renderAll(){ renderMe(); renderPeers(); if(me && me.say && Date.now()-me.sayAt<8000){ const a=avEls.get("me"); if(a && !a.querySelector(".bubble")) showBubble(a,me.say); } }
 function renderSchedule(){
   const ul=$("schedList"); ul.textContent="";
   for(const [t,n,z] of PROGRAM){const li=document.createElement("li");if(config.nowOn===z)li.className="on";const tm=document.createElement("time");tm.textContent=t;const s=document.createElement("span");s.textContent=n;li.append(tm,s);ul.appendChild(li);}
   const now=PROGRAM.find(p=>p[2]===config.nowOn);
-  $("nowBanner").hidden=!now; if(now){$("nowText").textContent=now[1];$("nowWhere").textContent="· "+(ZONES.find(z=>z.id===now[3])||{}).name+"로 모여주세요";}
+  $("nowBanner").hidden=!now; if(now){$("nowText").textContent=now[1];}
+  drawScreen(now?now[1]:"");
 }
 
 /* ---------- movement ---------- */
@@ -912,17 +870,14 @@ function rowEl(cls, t, rank, max, mine, suffix=" (우리 팀)"){
   r.append(rk,nm,pt); return r;
 }
 function drawTeamBases(){
-  const svg=$("plan"); let g=svg.querySelector("#teamBases");
-  if(!g){ g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("id","teamBases"); svg.appendChild(g); }
-  g.textContent="";
+  const g=$("plan").querySelector("#teamBases"); if(!g) return; g.textContent=""; const el=(t,a)=>svgEl(t,a,g);
   teamList().slice(0,8).forEach((t,i)=>{
-    const [x,y]=TEAM_SLOTS[i]; const NS="http://www.w3.org/2000/svg";
-    const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",30);
-    c.setAttribute("fill",t.color); c.setAttribute("fill-opacity",".5"); c.setAttribute("stroke",t.color); c.setAttribute("stroke-width",2); g.appendChild(c);
-    const tx=document.createElementNS(NS,"text"); tx.setAttribute("x",x); tx.setAttribute("y",y-3); tx.setAttribute("text-anchor","middle");
-    tx.setAttribute("fill","#f8efd9"); tx.setAttribute("font-size",11); tx.setAttribute("font-weight",700); tx.textContent=t.name; g.appendChild(tx);
-    const sc=document.createElementNS(NS,"text"); sc.setAttribute("x",x); sc.setAttribute("y",y+13); sc.setAttribute("text-anchor","middle");
-    sc.setAttribute("fill","#ffe7a8"); sc.setAttribute("font-size",12); sc.setAttribute("font-family","IBM Plex Mono, monospace"); sc.textContent=t.score+"점"; g.appendChild(sc);
+    const [x,y]=TEAM_SLOTS[i], mine=me&&me.team===t.id;
+    el("circle",{cx:x,cy:y,r:92,fill:"url(#glow)",opacity:mine?1:.45});
+    for(let k=0;k<SEATS;k++){ const [sx,sy]=seatAt(i,k,66); el("circle",{cx:sx,cy:sy,r:9,fill:"#5d1210",stroke:"#8f6a2c"}); }
+    el("circle",{cx:x,cy:y,r:52,fill:"#17100a",stroke:t.color,"stroke-width":6}); el("circle",{cx:x,cy:y,r:46,fill:t.color,"fill-opacity":.32,stroke:mine?"#fff0c2":"#e6b85f","stroke-width":mine?2.5:1});
+    const tx=(txt,dy,fs,fill)=>{el("text",{x,y:y+dy,"text-anchor":"middle",fill,"font-size":fs,"font-family":"Black Han Sans, sans-serif"}).textContent=txt;};
+    tx(t.name,-3,t.name.length>4?16:19,"#fff8e6"); tx(t.score+"점",20,18,"#ffe7a8");
   });
 }
 function renderTeams(){
@@ -954,7 +909,9 @@ function setMyTeam(id){
 }
 function goTeam(){
   if(!me) return; const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>7) return;
-  const [x,y]=TEAM_SLOTS[i]; target={x:x+(Math.random()*30-15), y:y+(Math.random()*16-8)};
+  const others=Object.entries(presData).filter(([id,p])=>id!==uid&&p&&typeof p.x==="number").map(([,p])=>p);
+  const seats=[...Array(SEATS).keys()].map(k=>seatAt(i,k,74)), free=([x,y])=>Math.min(999,...others.map(p=>Math.hypot(p.x-x,p.y-y))), best=Math.max(...seats.map(q=>Math.min(40,free(q)))), open=seats.filter(q=>Math.min(40,free(q))>=best-1);
+  const [x,y]=open[Math.floor(Math.random()*open.length)]; target={x,y};
 }
 let hostTeamDraft=null;
 function fillTeamHost(){
