@@ -302,7 +302,6 @@ body::before{left:0}body::after{right:0}
   </div>
   <div class="banner letterbar"><span>💌 <b>사랑의 우체통</b> 고마웠던 사람에게 익명으로 편지를 보내세요</span>
     <a class="btn small primary" href="letter.html" target="_blank" rel="noopener" style="text-decoration:none">편지 쓰러 가기</a></div>
-  <div class="banner" id="nowBanner" hidden><span>📺 지금 진행 중</span><b id="nowText"></b></div>
 
   <!-- gate -->
   <section class="gate" id="gateView">
@@ -794,7 +793,7 @@ function renderSchedule(){
   const ul=$("schedList"); ul.textContent="";
   for(const [t,n,z] of PROGRAM){const li=document.createElement("li");if(config.nowOn===z)li.className="on";const tm=document.createElement("time");tm.textContent=t;const s=document.createElement("span");s.textContent=n;li.append(tm,s);ul.appendChild(li);}
   const now=PROGRAM.find(p=>p[2]===config.nowOn);
-  $("nowBanner").hidden=!now; if(now){$("nowText").textContent=now[1];}
+  
   drawScreen(now?now[1]:"");
 }
 
