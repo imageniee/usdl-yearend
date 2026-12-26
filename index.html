@@ -278,7 +278,8 @@ body::before{left:0}body::after{right:0}
 .av .disc{width:clamp(15px,4cqw,46px);height:clamp(18px,4.8cqw,55px)}
 .av .nm{font-size:clamp(10px,1.3cqw,14px)}
 @container (max-width:560px){.av:not(.me) .nm{display:none}.av.me .nm{margin-top:1px;padding:0 5px}.av .bubble{font-size:11px;padding:3px 7px;max-width:140px;z-index:5}.av .emote{font-size:18px}}
-/* 반짝이 */
+/* 반짝이 · 폭죽 */
+#ambient{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 #glitter{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .glit{height:38px;border-radius:8px;border:1px solid #dca94a;background:var(--goldbtn);color:#241703;font-weight:700;font-size:14px;padding:0 14px;white-space:nowrap}
 .glit:active{transform:scale(.95)}
@@ -292,6 +293,9 @@ body::before{left:0}body::after{right:0}
 .vo em{font-style:normal;font-variant-numeric:tabular-nums;color:#ffe7a8;white-space:nowrap}
 button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 .vo.sel{border:2px solid #ffe7a8;background:#3a2a0f}.vo.win{border:2px solid #ffe7a8;background:linear-gradient(180deg,#ffe7a8,#dca94a);color:#241703}.vo.win em{color:#241703}.vo.win>i{background:rgba(255,255,255,.35)}
+#voteAdd{display:flex;gap:8px;flex-wrap:wrap}#voteAdd input{flex:1 1 180px;min-width:0;font-size:17px}#voteAdd .btn{flex:0 1 auto}
+.vo.none{border-style:dashed;color:var(--muted);font-weight:500}.vx{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px}
+.voteboard .vopts.many{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.voteboard .vopts.many .vo{min-height:64px;font-size:clamp(18px,2vw,30px);padding:8px 20px}
 .votebar .note{margin:0;font-size:15px;color:var(--ink)}
 .voteboard .note{margin:0;font-size:clamp(18px,2vw,28px)}.voteboard h2{text-align:center}
 .voteboard .vopts{width:min(1300px,100%);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(12px,1.6vw,22px)}
@@ -312,8 +316,10 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   </header>
 
   <section class="votebar" id="voteBar" aria-labelledby="voteTitle" hidden>
-    <div class="vhead"><small id="voteKind"></small><b id="voteTitle"></b></div>
+    <div class="vhead"><small>현장 투표</small><b id="voteTitle"></b></div>
     <div class="vopts" id="voteOpts"></div>
+    <form id="voteAdd"><input type="text" id="voteName" maxlength="20" list="voteNames" placeholder="후보 직접 추가하기" aria-label="추가할 후보" autocomplete="off"><button class="btn primary" type="submit">추가하고 투표</button></form>
+    <datalist id="voteNames"></datalist>
     <p class="note" id="voteNote" role="status"></p>
   </section>
   <div class="banner buzzbar" id="buzzBar" hidden>
@@ -384,7 +390,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
               <button class="btn" id="hClose">문 닫기</button>
               <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
               <button class="btn" id="hGbBig" type="button">📖 방명록 크게 보기</button>
-              <button class="btn" id="hGlit" type="button">🎊 모두에게 반짝이</button>
+              <button class="btn" id="hFire" type="button">🎆 폭죽 터뜨리기</button>
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
@@ -408,12 +414,8 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
             <div id="hVoteNow"></div>
             <div id="hVoteSaved"></div>
             <span class="status" id="hVoteStatus" role="status"></span>
-            <details class="prep" id="hVoteForm"><summary>새 투표 만들기</summary>
-              <label class="f" for="hVoteTitle">제목<input type="text" id="hVoteTitle" maxlength="30" placeholder="예) 대상 수상자는?" autocomplete="off"></label>
-              <label class="f" for="hVoteOpts">후보 (한 줄에 하나, 2~6개)<textarea id="hVoteOpts" rows="4"></textarea></label>
-              <label class="f" for="hVoteMode">방식<select id="hVoteMode"><option value="guess">수상자 맞히기 (맞힌 팀 +5점)</option><option value="poll">현장 투표 (득표 1위)</option></select></label>
-              <div class="row"><button class="btn primary" id="hVoteKeep" type="button">저장해 두기</button><button class="btn" id="hVoteGo" type="button">바로 시작</button></div>
-            </details>
+            <label class="f" for="hVoteTitle">투표 제목<input type="text" id="hVoteTitle" maxlength="30" placeholder="예) 오늘의 분량왕은?" autocomplete="off"></label>
+            <div class="row"><button class="btn primary" id="hVoteGo" type="button">투표 시작</button><button class="btn" id="hVoteKeep" type="button">제목 저장해 두기</button></div>
           </section>
         </div>
         <div class="hcol">
@@ -529,10 +531,11 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   <ul class="gb" id="gbWall"></ul>
   <button class="btn" id="gbClose" type="button">닫기</button>
 </div>
+<canvas id="ambient" aria-hidden="true"></canvas>
 <canvas id="glitter" aria-hidden="true" hidden></canvas>
 <button class="gbtoast" id="gbToast" type="button" hidden><b></b><span></span></button>
 <div class="bigboard voteboard" id="voteBoard" hidden>
-  <p class="note" id="vbKind"></p>
+  <p class="note">현장 투표</p>
   <h2 id="vbTitle"></h2>
   <div class="vopts" id="vbOpts"></div>
   <p class="vbnote" id="vbNote"></p>
@@ -731,33 +734,73 @@ function say(text){
 }
 // ---------- 반짝이: 누른 사람의 캐릭터에서 터지고, 모두의 화면에 보여요
 const Glit={p:[],on:false,last:0};
-function glitter(origin,big){
+function glitter(origin){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const vw=innerWidth, vh=innerHeight, n=big?320:46, C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b","#ffffff","#ff9d8a"];
+  const vw=innerWidth, vh=innerHeight, n=46, C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b","#ffffff","#ff9d8a"];
   for(let i=0;i<n&&Glit.p.length<1100;i++){
     const a=-Math.PI/2+(Math.random()-.5)*2.3, v=(origin?4+Math.random()*9:1+Math.random()*2);
-    Glit.p.push(origin?{x:origin.x,y:origin.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.2,d:0}:{x:Math.random()*vw,y:-20-Math.random()*vh*(big?1.5:.6),vx:(Math.random()-.5)*1.6,vy:v+Math.random()*3,g:.03+Math.random()*.045,d:0});
-    Object.assign(Glit.p[Glit.p.length-1],{r:2+Math.random()*(big?5:4),c:C[i%C.length],s:i%3===0,t:Math.random()*6,w:.12+Math.random()*.2,life:origin?95+Math.random()*45:big?420:280});
+    Glit.p.push(origin?{x:origin.x,y:origin.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.2,d:0}:{x:Math.random()*vw,y:-20-Math.random()*vh*.6,vx:(Math.random()-.5)*1.6,vy:v+Math.random()*3,g:.03+Math.random()*.045,d:0});
+    Object.assign(Glit.p[Glit.p.length-1],{r:2+Math.random()*4,c:C[i%C.length],s:i%3===0,t:Math.random()*6,w:.12+Math.random()*.2,life:origin?95+Math.random()*45:280});
   }
+  glitRun();
+}
+function glitRun(){
   if(!Glit.on){ Glit.on=true; Glit.last=performance.now(); $("glitter").hidden=false; requestAnimationFrame(glitFrame); }
 }
 function glitFrame(now){
   const c=$("glitter"), k=Math.min(2,devicePixelRatio||1), vw=innerWidth, vh=innerHeight, dt=Math.min(3,(now-Glit.last)/16.7); Glit.last=now;
   if(c.width!==Math.round(vw*k)||c.height!==Math.round(vh*k)){ c.width=Math.round(vw*k); c.height=Math.round(vh*k); }
   const g=c.getContext("2d"); g.setTransform(k,0,0,k,0,0); g.clearRect(0,0,vw,vh);
+  const born=[];
   Glit.p=Glit.p.filter(p=>{
+    if(p.wait>0){ p.wait-=dt; return true; }
+    if(p.fw){ // 폭죽: 올라가다가 정점에서 터져요
+      p.d+=dt; p.vx*=Math.pow(p.drag,dt); p.vy=p.vy*Math.pow(p.drag,dt)+p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(p.fw===1&&(p.vy>-1.2||p.y<vh*.08)){ burst(p,born); return false; }
+      if(p.d>p.life) return false;
+      g.globalAlpha=Math.min(1,(p.life-p.d)/35)*(p.fw===2&&p.d>p.life*.6?.5+Math.random()*.5:1); g.strokeStyle=p.c; g.lineWidth=p.r; g.lineCap="round";
+      g.beginPath(); g.moveTo(p.x-p.vx*3.2,p.y-p.vy*3.2); g.lineTo(p.x,p.y); g.stroke(); return true;
+    }
     p.d+=dt; p.t+=p.w*dt; p.vy+=p.g*dt; p.vx*=Math.pow(.985,dt); p.vy*=Math.pow(.985,dt); p.x+=(p.vx+Math.sin(p.t)*.5)*dt; p.y+=p.vy*dt;
     if(p.d>p.life||p.y>vh+20) return false;
     g.globalAlpha=Math.min(1,(p.life-p.d)/30)*(.55+.45*Math.abs(Math.sin(p.t*1.3))); g.fillStyle=p.c;
     if(p.s){ const R=p.r*1.9,q=R*.26; g.beginPath(); g.moveTo(p.x,p.y-R); g.quadraticCurveTo(p.x+q*.3,p.y-q*.3,p.x+R,p.y); g.quadraticCurveTo(p.x+q*.3,p.y+q*.3,p.x,p.y+R); g.quadraticCurveTo(p.x-q*.3,p.y+q*.3,p.x-R,p.y); g.quadraticCurveTo(p.x-q*.3,p.y-q*.3,p.x,p.y-R); g.fill(); }
     else { g.save(); g.translate(p.x,p.y); g.rotate(p.t); g.fillRect(-p.r/2,-p.r*Math.abs(Math.cos(p.t))/2,p.r,Math.max(.8,p.r*Math.abs(Math.cos(p.t)))); g.restore(); }
     return true; });
+  Glit.p.push(...born);
   if(Glit.p.length) requestAnimationFrame(glitFrame); else { g.clearRect(0,0,vw,vh); c.hidden=true; Glit.on=false; }
 }
+// 폭죽: 진행자가 누르거나 투표 결과를 발표하면 모두의 화면에서 터져요
+const FW=[["#ffe7a8","#ffd36b","#ffffff"],["#ff8f7a","#ffd0c4","#ff5d4d"],["#8fd6ff","#ffffff","#5fa8ff"],["#d9a6ff","#ffd6fb","#b06bff"],["#9ff0b6","#fff6d6","#4fd58a"]];
+function fireworks(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||Glit.p.length>900) return;
+  const vw=innerWidth, vh=innerHeight, o=Math.floor(Math.random()*5);
+  for(let i=0;i<8;i++){ const h=vh*(.55+Math.random()*.3), g=.16; // 원하는 높이까지 올라갈 속도
+    Glit.p.push({fw:1,wait:i<2?i*8:i*17+Math.random()*10,x:vw*(.12+.76*((i*3%8)+Math.random())/8),y:vh+8,vx:(Math.random()-.5)*1.4,vy:-Math.sqrt(2*g*h),g,drag:1,r:3,c:"#ffe7a8",cs:FW[(o+i)%5],d:0,life:400}); }
+  glitRun();
+}
+function burst(p,out){
+  const n=innerWidth<700?54:84, pow=Math.min(innerWidth,innerHeight)/(innerWidth<700?75:95)*(.85+Math.random()*.35);
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+Math.random()*.1, v=pow*(i%3===0?.5:1)*(.86+Math.random()*.2);
+    out.push({fw:2,x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.035,drag:.965,r:i%4?2:2.8,c:p.cs[i%3],d:0,life:75+Math.random()*45}); }
+}
+// 늘 내리는 반짝이: 누르지 않아도 모두의 화면에 은은하게 (배터리를 아끼려고 초당 24번만 그려요)
+(function ambient(){
+  const c=$("ambient"), g=c.getContext("2d"), calm=matchMedia("(prefers-reduced-motion:reduce)"), C=["#fff6d6","#ffe7a8","#e6b85f","#ffd36b"], P=[]; let last=0;
+  const seed=(p,top)=>Object.assign(p,{x:Math.random()*innerWidth,y:top?-10:Math.random()*innerHeight,v:.35+Math.random()*.65,r:2+Math.random()*3.6,t:Math.random()*6,w:.02+Math.random()*.035,c:C[Math.floor(Math.random()*4)]});
+  requestAnimationFrame(function f(now){
+    requestAnimationFrame(f); if(now-last<40) return; const dt=Math.min(4,(now-last)/16.7), vw=innerWidth, vh=innerHeight; last=now;
+    if(c.width!==vw||c.height!==vh){ c.width=vw; c.height=vh; } g.clearRect(0,0,vw,vh); if(calm.matches) return;
+    const n=Math.round(Math.min(80,Math.max(26,vw*vh/14000))); while(P.length<n) P.push(seed({})); P.length=n;
+    for(const p of P){ p.t+=p.w*dt; p.y+=p.v*dt; p.x+=Math.sin(p.t*.7)*.3*dt; if(p.y>vh+10||p.x>vw+20) seed(p,true);
+      const b=Math.max(0,Math.sin(p.t*2)), R=p.r*(.7+b*.8), q=R*.09; g.globalAlpha=.12+.68*b*b; g.fillStyle=p.c;
+      g.beginPath(); g.moveTo(p.x,p.y-R); g.quadraticCurveTo(p.x+q,p.y-q,p.x+R,p.y); g.quadraticCurveTo(p.x+q,p.y+q,p.x,p.y+R); g.quadraticCurveTo(p.x-q,p.y+q,p.x-R,p.y); g.quadraticCurveTo(p.x-q,p.y-q,p.x,p.y-R); g.fill(); }
+  });
+})();
 // 캐릭터가 화면에 보이면 그 자리에서, 점수판 등을 띄워 두었거나 안 보이면 위에서 내려요
 function glitFrom(key,big){
-  if(big) return glitter(null,true); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
-  glitter(!cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null,false);
+  if(big) return fireworks(); const a=avEls.get(key), r=a&&a.getBoundingClientRect(), cover=document.querySelector(".bigboard:not([hidden])");
+  glitter(!cover&&r&&r.width&&r.bottom>0&&r.top<innerHeight?{x:r.left+r.width/2,y:r.top+r.height*.3}:null);
 }
 let glitAt=0;
 function throwGlitter(big){ if(!me) return; const n=Date.now(); if(n-glitAt<350) return; glitAt=n; glitFrom("me",big); pres({glitAt:n,glitBig:!!big}); }
@@ -1044,98 +1087,91 @@ async function addScoreFor(id,d){
   await addScore(t.id,d); return true;
 }
 
-/* ---------- 투표 ---------- */
-// vote/round: {id,title,options,mode:guess|poll,state:open|closed|shown,answer,wins}  vote/ballots/{uid}: {r,c,team}
-const VOTE_PTS=5; let voteR=null, voteB={}, votePrep={}, voteSub=null, voteSeen=null, votePick=null;
-const voteValid=()=>voteR?Object.values(voteB||{}).filter(b=>b&&b.r===voteR.id&&Number.isInteger(b.c)&&voteR.options[b.c]!==undefined):[];
+/* ---------- 현장 투표: 후보도 참가자가 추가해요 ---------- */
+// vote/round {id,title,state:open|closed|shown}, vote/options/{이름키} {name,r,at}, vote/ballots/{uid} {r,c:이름키}
+let voteR=null, voteO={}, voteB={}, votePrep={}, voteSub=null, voteSeen=null, votePick=null, voteAdds=0;
+const voteKey=n=>nameKey(n)===nameKey(labOf("lim").prof)?nameKey(n).slice(0,4):nameKey(n)||String(n).replace(/\s+/g,"").replace(/[.#$\[\]\/]/g,"_");
+const voteOpts=()=>voteR?Object.entries(voteO||{}).filter(([,o])=>o&&o.r===voteR.id&&o.name).map(([k,o])=>({k,name:String(o.name).slice(0,20),at:Number(o.at)||0})).sort((a,b)=>a.at-b.at||a.k.localeCompare(b.k)):[];
+const voteValid=()=>{ const ks=new Set(voteOpts().map(o=>o.k)); return Object.values(voteB||{}).filter(b=>b&&b.r===voteR.id&&ks.has(b.c)); };
 function voteWatch(){ // 마감 전에는 진행자만 표를 읽을 수 있어요
   const want=!voteR?"":canEdit?"host":voteR.state==="open"?"":"all"+voteR.id; if(want===voteSub) return; voteSub=want;
   if(voteWatch.off){voteWatch.off();voteWatch.off=null;} voteB={};
   if(want) voteWatch.off=fx.onValue(R("vote/ballots"),s=>{voteB=s.val()||{};renderVote();},()=>{voteSub=null;});
 }
-const voteCounts=()=>{ const n=voteR.options.map(()=>0); voteValid().forEach(b=>n[b.c]++); return n; };
-function voteTeams(ans){ // 팀에서 가장 많이 고른 후보가 팀의 답 (동점이면 그 안에 정답이 있으면 인정)
-  return teamList().filter(t=>{ const n=voteR.options.map(()=>0); voteValid().forEach(b=>{if(b.team===t.id)n[b.c]++;}); return n[ans]>0&&n[ans]===Math.max(...n); }).map(t=>t.id);
-}
 function onVoteRound(v){
-  const prev=voteSeen; voteR=v&&Array.isArray(v.options)?v:null; const key=voteR?voteR.id+voteR.state:"";
-  if(!voteR||!votePick||votePick.r!==voteR.id) votePick=null;
+  const prev=voteSeen; voteR=v&&v.id&&v.title?v:null; const key=voteR?voteR.id+voteR.state:"";
+  if(!voteR||!votePick||votePick.r!==voteR.id){ votePick=null; voteAdds=0; $("voteName").value=""; }
   voteWatch(); renderVote();
   if(prev!==null&&key!==prev&&voteR&&me){
     if(voteR.state==="open"&&$("voteBoard").hidden&&!canEdit&&!["INPUT","TEXTAREA"].includes((document.activeElement||{}).tagName)) $("voteBar").scrollIntoView({block:"center",behavior:"smooth"});
-    if(voteR.state==="shown") glitter(null,true);
+    if(voteR.state==="shown") fireworks();
   }
   voteSeen=key;
 }
-const voteKind=()=>voteR.mode==="guess"?"수상자 맞히기 · 맞힌 팀 +"+VOTE_PTS+"점":"현장 투표";
-function voteTops(){ if(voteR.mode==="guess") return [voteR.answer]; const n=voteCounts(), m=Math.max(...n); return m?n.map((x,i)=>x===m?i:-1).filter(i=>i>=0):[]; }
+function voteRank(){ const n={}; voteValid().forEach(b=>n[b.c]=(n[b.c]||0)+1); const L=voteOpts().map(o=>({...o,n:n[o.k]||0})), m=Math.max(0,...L.map(o=>o.n)); return L.map(o=>({...o,win:m>0&&o.n===m,w:m?o.n/m*100:0})).sort((a,b)=>b.n-a.n||a.at-b.at); }
 function voteNote(big){
-  if(voteR.state==="open") return big?(canEdit?voteValid().length+"명 투표했어요 · ":"")+"휴대폰에서 골라 주세요":votePick?"투표했어요. 마감 전까지 바꿀 수 있어요.":voteR.mode==="guess"?"팀에서 가장 많이 고른 후보가 우리 팀의 답이에요.":"한 명을 골라 주세요.";
+  if(voteR.state==="open") return big?(canEdit?voteValid().length+"명 투표했어요 · ":"")+"휴대폰에서 고르거나 새 후보를 추가해 주세요":votePick&&voteOpts().some(o=>o.k===votePick.c)?"투표했어요. 마감 전까지 바꿀 수 있어요.":"후보를 누르거나 직접 추가해 주세요.";
   if(voteR.state==="closed") return "투표 마감! 결과를 기다려 주세요.";
-  if(voteR.mode==="poll"){ const w=voteTops().map(i=>voteR.options[i]); return w.length?"1위 "+w.join(", ")+(w.length>1?" (공동)":""):"투표가 없었어요."; }
-  const ids=Array.isArray(voteR.wins)?voteR.wins:[], nm=ids.map(id=>(teamOf(id)||{}).name).filter(Boolean);
-  if(!big&&me&&me.team&&ids.includes(me.team)) return "정답! 우리 팀 +"+VOTE_PTS+"점"; return nm.length?"맞힌 팀: "+nm.join(", ")+" +"+VOTE_PTS+"점":"맞힌 팀이 없어요!";
+  const w=voteRank().filter(o=>o.win).map(o=>o.name); return w.length?(w.length>1?"공동 1위 ":"1위 ")+w.join(", "):"투표가 없었어요.";
 }
-function voteOptions(box,big){
-  const shown=voteR.state==="shown", n=shown?voteCounts():[], max=Math.max(1,...n), tops=shown?voteTops():[], pickable=big&&canEdit&&voteR.mode==="guess"&&voteR.state==="closed";
-  const old=[...box.children].map(e=>e.querySelector("i")?.style.width||"0%"); box.textContent="";
-  voteR.options.forEach((o,i)=>{
-    const live=big?pickable:voteR.state==="open", e=document.createElement(live?"button":"div"); e.className="vo"+(tops.includes(i)?" win":"")+(!big&&votePick&&votePick.c===i&&!shown?" sel":"");
-    if(live){ e.type="button"; if(!big) e.setAttribute("aria-pressed",String(!!votePick&&votePick.c===i)); e.onclick=()=>big?voteReveal(i):castVote(i); }
-    const bar=document.createElement("i"), t=document.createElement("span"); t.textContent=(tops.includes(i)?"🏆 ":"")+o; bar.style.width=old[i]||"0%"; e.append(bar,t);
-    if(shown){ const c=document.createElement("em"); c.textContent=n[i]+"표"; e.append(c); requestAnimationFrame(()=>{bar.style.width=n[i]/max*100+"%";}); }
-    else if(!big&&votePick&&votePick.c===i){ const c=document.createElement("em"); c.textContent="내 선택"; e.append(c); }
-    box.append(e); });
+function voteList(box,big){
+  const shown=voteR.state==="shown", live=!big&&voteR.state==="open", L=shown?voteRank().slice(0,big?9:12):voteOpts(); box.textContent=""; box.classList.toggle("many",L.length>9);
+  if(!L.length){ const d=document.createElement("div"); d.className="vo none"; d.textContent=voteR.state==="open"?"아직 후보가 없어요. 첫 후보를 추가해 주세요!":"후보가 없었어요."; box.append(d); }
+  for(const o of L){
+    const mine=!big&&votePick&&votePick.c===o.k, e=document.createElement(live?"button":"div"); e.className="vo"+(o.win?" win":"")+(mine&&!shown?" sel":"");
+    if(live){ e.type="button"; e.setAttribute("aria-pressed",String(!!mine)); e.onclick=()=>castVote(o.k); }
+    const bar=document.createElement("i"), t=document.createElement("span"); t.textContent=(o.win?"🏆 ":"")+o.name; bar.style.width="0%"; e.append(bar,t);
+    if(shown||mine){ const c=document.createElement("em"); c.textContent=shown?o.n+"표":"내 선택"; e.append(c); }
+    if(shown){ if(voteList.done===voteR.id) bar.style.width=o.w+"%"; else requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=o.w+"%";})); }
+    box.append(e);
+  }
 }
 function renderVote(){
   $("voteBar").hidden=!voteR||!me;
   if(voteR){
-    $("voteKind").textContent=$("vbKind").textContent=voteKind(); $("voteTitle").textContent=$("vbTitle").textContent=voteR.title;
-    voteOptions($("voteOpts"),false); $("voteNote").textContent=voteNote(false);
-    voteOptions($("vbOpts"),true); $("vbNote").textContent=voteNote(true);
+    $("voteTitle").textContent=$("vbTitle").textContent=voteR.title; $("voteAdd").hidden=voteR.state!=="open";
+    voteList($("voteOpts"),false); voteList($("vbOpts"),true); $("voteNote").textContent=voteNote(false); $("vbNote").textContent=voteNote(true);
+    if(voteR.state==="shown"&&voteList.done!==voteR.id){ const id=voteR.id; setTimeout(()=>{voteList.done=id;},1500); }
+    const dl=$("voteNames"); if(roster&&!dl.childElementCount) for(const n of Object.keys(roster).filter(n=>voteKey(n)===n).sort((a,b)=>a.localeCompare(b,"ko"))) dl.append(new Option(n));
   } else $("voteBoard").hidden=true;
   if(canEdit) renderHostVote();
 }
-async function castVote(i){
-  if(!fx||!me||!voteR||voteR.state!=="open") return; const old=votePick, r=voteR.id; votePick={r,c:i}; renderVote();
-  try{ await fx.set(R("vote/ballots/"+uid),{r,c:i,team:me.team||null}); }
-  catch(e){ if(voteR&&voteR.id===r&&votePick&&votePick.c===i) votePick=old; renderVote(); if(voteR) $("voteNote").textContent=voteR.state==="open"?"투표하지 못했어요. 다시 눌러 주세요.":voteNote(false); }
+async function castVote(k){
+  if(!fx||!me||!voteR||voteR.state!=="open") return false; const old=votePick, r=voteR.id; votePick={r,c:k}; renderVote();
+  try{ await fx.set(R("vote/ballots/"+uid),{r,c:k}); return true; }
+  catch(e){ if(voteR&&voteR.id===r&&votePick&&votePick.c===k) votePick=old; renderVote(); if(voteR&&voteR.state==="open") $("voteNote").textContent="투표하지 못했어요. 다시 눌러 주세요."; return false; }
+}
+async function addVoteOption(ev){
+  ev.preventDefault(); const name=$("voteName").value.trim().slice(0,20), k=name&&voteKey(name); if(!k||!me||!voteR||voteR.state!=="open") return; const r=voteR.id;
+  if(!voteOpts().some(o=>o.k===k)){
+    if(voteAdds>=5){ $("voteNote").textContent="후보는 한 투표에 5개까지 추가할 수 있어요. 있는 후보를 눌러 주세요."; return; }
+    try{ await fx.set(R("vote/options/"+k),{name,r,at:fx.serverTimestamp()}); voteAdds++; }
+    catch(e){ if(!voteOpts().some(o=>o.k===k)){ if(voteR&&voteR.state==="open") $("voteNote").textContent="추가하지 못했어요. 다시 눌러 주세요."; return; } } // 방금 다른 사람이 같은 후보를 넣었으면 그 후보에 투표
+  }
+  if(voteR&&voteR.id===r&&await castVote(k)){ $("voteName").value=""; $("voteName").blur(); }
 }
 const vbtn=(t,f,c="")=>{const b=document.createElement("button");b.type="button";b.className="btn "+c;b.textContent=t;b.onclick=f;return b;};
 const voteTry=async(f,ok="")=>{ try{ await f(); $("hVoteStatus").textContent=ok; return true; }catch(e){ $("hVoteStatus").textContent="바꾸지 못했어요. 진행자 로그인을 확인해 주세요."; return false; } };
-function voteStart(v){ if(voteR&&voteR.state!=="shown"&&!confirm("진행 중인 투표를 끝내고 새로 시작할까요?")) return;
-  voteTry(()=>fx.set(R("vote"),{round:{id:Date.now(),title:v.title,options:v.options,mode:v.mode,state:"open"}}),"투표를 시작했어요."); }
-async function voteReveal(ans){
-  if(!voteR||voteR.state!=="closed") return; const guess=voteR.mode==="guess"; if(guess&&!confirm("이 후보로 발표할까요? 맞힌 팀에 점수가 바로 들어가요.")) return;
-  const id=voteR.id, wins=guess?voteTeams(ans):[];
-  await voteTry(async()=>{ const r=await fx.runTransaction(R("vote/round"),c=>!c?c:c.id===id&&c.state==="closed"?{...c,state:"shown",...(guess?{answer:ans,wins}:{})}:undefined);
-    if(r.committed&&r.snapshot.val()&&r.snapshot.val().state==="shown") for(const t of wins) await addScore(t,VOTE_PTS); }); // 한 번만 점수를 줘요
-}
+function voteStart(title){ if(voteR&&voteR.state!=="shown"&&!confirm("진행 중인 투표를 끝내고 새로 시작할까요?")) return Promise.resolve(false);
+  return voteTry(()=>fx.set(R("vote"),{round:{id:Date.now(),title,state:"open"}}),"투표를 시작했어요."); }
 function voteControls(box,big){
-  box.textContent=""; if(!voteR||!canEdit) return;
-  if(voteR.state==="open") box.append(vbtn("투표 마감",()=>voteTry(()=>fx.update(R("vote/round"),{state:"closed"})),"primary"));
-  else if(voteR.state==="closed"){
-    if(voteR.mode==="poll") box.append(vbtn("결과 발표",()=>voteReveal(),"primary"));
-    else if(big){ const t=document.createElement("span"); t.className="note"; t.textContent="수상자를 누르면 발표돼요"; box.append(t); }
-    else voteR.options.forEach((o,i)=>box.append(vbtn("🏆 "+o,()=>voteReveal(i))));
-    box.append(vbtn("다시 열기",()=>voteTry(()=>fx.update(R("vote/round"),{state:"open"}))));
-  }
+  box.textContent=""; if(!voteR||!canEdit) return; const go=(st)=>()=>voteTry(()=>fx.update(R("vote/round"),{state:st}));
+  if(voteR.state==="open") box.append(vbtn("투표 마감",go("closed"),"primary"));
+  if(voteR.state==="closed") box.append(vbtn("결과 발표",go("shown"),"primary"),vbtn("다시 열기",go("open")));
   if(!big) box.append(vbtn("크게 보기",openVoteBoard),vbtn("끝내기",()=>{ if(voteR.state==="shown"||confirm("결과를 발표하지 않고 끝낼까요?")) voteTry(()=>fx.set(R("vote"),null),"투표를 끝냈어요."); }));
 }
 function openVoteBoard(){ if(!voteR) return; $("voteBoard").hidden=false; renderVote(); $("vbClose").focus(); }
 function renderHostVote(){
   voteControls($("vbCtl"),true); const now=$("hVoteNow"); now.textContent="";
-  if(voteR){ const t=document.createElement("b"), n=document.createElement("span"), r=document.createElement("div"); t.textContent=voteR.title; n.className="note";
-    n.textContent=(voteR.state==="open"?"투표 받는 중 · ":voteR.state==="closed"?"마감 · ":"발표함 · ")+voteValid().length+"명 투표"+(voteR.state==="closed"&&voteR.mode==="guess"?" · 수상자를 눌러 발표하세요":""); r.className="row"; voteControls(r,false); now.append(t,n,r); }
+  if(voteR){ const t=document.createElement("b"), n=document.createElement("span"), r=document.createElement("div"); t.textContent=voteR.title; n.className="note"; r.className="row";
+    n.textContent={open:"투표 받는 중",closed:"마감",shown:"발표함"}[voteR.state]+" · 후보 "+voteOpts().length+"명 · "+voteValid().length+"명 투표"; voteControls(r,false); now.append(t,n,r);
+    if(voteR.state!=="shown") for(const o of voteOpts()){ const d=document.createElement("div"), x=document.createElement("span"), b=document.createElement("button"); d.className="vrow"; x.textContent=o.name; b.type="button"; b.className="vx"; b.textContent="후보 지우기"; b.setAttribute("aria-label",o.name+" 후보 지우기");
+      b.onclick=()=>{ if(confirm("‘"+o.name+"’ 후보를 지울까요? 이 후보에게 간 표도 빠져요.")) voteTry(()=>fx.set(R("vote/options/"+o.k),null),"후보를 지웠어요."); }; d.append(x,b); now.append(d); } }
   const box=$("hVoteSaved"); box.textContent="";
-  Object.entries(votePrep||{}).filter(([,v])=>v&&Array.isArray(v.options)).forEach(([id,v])=>{ const d=document.createElement("div"), t=document.createElement("span"), m=document.createElement("small"); d.className="vrow"; t.textContent=v.title; m.textContent=(v.mode==="guess"?"수상자 맞히기":"현장 투표")+" · "+v.options.join(", "); t.append(m);
-    d.append(t,vbtn("시작",()=>voteStart(v),"primary"),vbtn("지우기",()=>{if(confirm("저장한 투표를 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); });
+  Object.entries(votePrep||{}).filter(([,v])=>v&&v.title).forEach(([id,v])=>{ const d=document.createElement("div"), t=document.createElement("span"); d.className="vrow"; t.textContent=v.title;
+    d.append(t,vbtn("시작",()=>voteStart(String(v.title)),"primary"),vbtn("지우기",()=>{if(confirm("저장한 제목을 지울까요?"))voteTry(()=>fx.set(R("votePrep/"+id),null));})); box.append(d); });
 }
-function voteForm(){
-  const title=$("hVoteTitle").value.trim().slice(0,30), options=[...new Set($("hVoteOpts").value.split("\n").map(x=>x.trim().slice(0,24)).filter(Boolean))], st=$("hVoteStatus");
-  if(!title){st.textContent="제목을 적어 주세요.";return null;} if(options.length<2||options.length>6){st.textContent="후보를 2~6개 적어 주세요. 같은 이름은 하나로 세요.";return null;}
-  return {title,options,mode:$("hVoteMode").value};
-}
+function voteTitleInput(){ const t=$("hVoteTitle").value.trim().slice(0,30); if(!t) $("hVoteStatus").textContent="투표 제목을 적어 주세요."; return t; }
 function voteHostWatch(){ fx.onValue(R("votePrep"),s=>{votePrep=s.val()||{};renderHostVote();},()=>{}); voteWatch(); renderVote(); }
 
 /* ---------- ✋ 손들기 ---------- */
@@ -1309,8 +1345,9 @@ function wire(){
   $("bigBoardBtn").onclick=()=>{ $("bigBoard").hidden=false; $("bigClose").focus(); };
   $("gbBig").onclick=$("gbMore").onclick=$("hGbBig").onclick=()=>openGbWall();
   $("vbClose").onclick=()=>{ $("voteBoard").hidden=true; };
-  $("hVoteGo").onclick=()=>{ const v=voteForm(); if(v) voteStart(v); };
-  $("hVoteKeep").onclick=async()=>{ const v=voteForm(); if(v&&await voteTry(()=>fx.set(fx.push(R("votePrep")),v),"저장했어요. 당일에 ‘시작’만 누르면 돼요.")){ $("hVoteTitle").value=""; $("hVoteOpts").value=""; } };
+  $("voteAdd").onsubmit=addVoteOption;
+  $("hVoteGo").onclick=async()=>{ const t=voteTitleInput(); if(t&&await voteStart(t)) $("hVoteTitle").value=""; };
+  $("hVoteKeep").onclick=async()=>{ const title=voteTitleInput(); if(title&&await voteTry(()=>fx.set(fx.push(R("votePrep")),{title}),"저장했어요. 당일에 ‘시작’만 누르면 돼요.")) $("hVoteTitle").value=""; };
   $("gbClose").onclick=()=>{ $("gbBoard").hidden=true; };
   $("gbToast").onclick=()=>{ $("gbToast").hidden=true; $("gbCard").scrollIntoView({behavior:"smooth",block:"start"}); };
   $("bigClose").onclick=()=>{ $("bigBoard").hidden=true; };
@@ -1335,7 +1372,7 @@ function wire(){
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
-  $("glitBtn").onclick=()=>throwGlitter(false); $("hGlit").onclick=()=>throwGlitter(true);
+  $("glitBtn").onclick=()=>throwGlitter(false); $("hFire").onclick=()=>throwGlitter(true);
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
@@ -1380,6 +1417,7 @@ async function boot(){
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); }, ()=>{});
   fx.onValue(R("buzz"), s=>{ buzz=s.val()||{}; renderBuzz(); }, ()=>{});
   fx.onValue(R("vote/round"), s=>onVoteRound(s.val()), ()=>{});
+  fx.onValue(R("vote/options"), s=>{ voteO=s.val()||{}; renderVote(); }, ()=>{});
   fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); }, ()=>{});
   fx.onValue(R("hostClaims/"+uid), s=>{ if(s.exists() && !claiming) becomeHost(); }, ()=>{});
   startGuestbook();
