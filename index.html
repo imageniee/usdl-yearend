@@ -212,6 +212,7 @@ textarea{resize:vertical;min-height:70px}
 .host .hrow .btns .btn{min-width:46px;padding:4px 10px}
 #hBuzzList .hrow:first-child .who{font-size:21px;font-weight:700;color:var(--g1)}
 .prep>summary{cursor:pointer;font-size:14px;color:var(--hm);padding:4px 0;list-style:none}.prep>summary::before{content:"＋ "}.prep[open]>summary::before{content:"－ "}
+.elog{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.elog li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(230,184,95,.18);font-size:14px;color:var(--hm)}.elog b{color:var(--g2);font-size:15px}.elog time{margin-left:auto;font-variant-numeric:tabular-nums}
 .prep[open]{display:flex;flex-direction:column;gap:10px}.prep[open]>*+*{margin-top:10px}
 @media (max-width:480px){.host .btn.big{flex-basis:100%}}
 @media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);padding:0 12px 14px}.host>summary{grid-template-columns:1fr auto;padding:14px}
@@ -424,7 +425,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
       <div class="f"><span class="note" id="labLabel">지도교수님</span><div class="badges" id="labs"></div></div>
       <div class="f" id="teamField" hidden><span class="note" id="teamNote"></span><div class="myteam" id="myTeamBox" hidden><i></i><div><b></b><span></span></div></div><div class="badges" id="teamsPick"></div></div>
       <div class="row"><button class="btn primary" type="submit" id="goBtn">연구실로 들어가기</button>
-        <span class="note">본명, 소속, 연구실은 이번 접속에서만 쓰여요.</span></div>
+        <span class="note">본명, 소속, 팀과 입장 시각이 입장 기록으로 남아요.</span></div>
     </form>
   </section>
 
@@ -491,6 +492,15 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
             <p class="note" id="hTsInfo"></p>
             <div class="row" id="hTsCtl"></div>
             <span class="status" id="hTsStatus" role="status"></span>
+          </section>
+          <section class="hsec">
+            <h4>입장 기록</h4>
+            <label class="f" for="hLogDay">날짜<select id="hLogDay"></select></label>
+            <p class="note" id="hLogInfo"></p>
+            <details class="prep"><summary>들어온 사람 보기</summary><ul class="elog" id="hLogList"></ul></details>
+            <details class="prep"><summary>아직 안 들어온 사람 보기</summary><p class="note" id="hLogMiss"></p></details>
+            <div class="row"><button class="btn" id="hLogCopy" type="button">명단 복사</button><button class="btn" id="hLogSave" type="button">엑셀용 파일 저장</button></div>
+            <span class="status" id="hLogStatus" role="status"></span>
           </section>
           <section class="hsec">
             <h4>팀 설정</h4>
@@ -828,7 +838,10 @@ async function enterLab(prof){
   renderAll();
   $("map").focus({preventScroll:true});
   if (fx && uid){
-    try { await fx.set(R("checkin/"+uid),{alias:prof.name, color:prof.color, badge:prof.badge, lab:prof.lab||null, team:prof.team||null, at:new Date().toISOString()}); } catch(e){}
+    try { const now=Date.now()+(serverOffset||0), old=checkins[uid], up={alias:prof.name, color:prof.color, badge:prof.badge, lab:prof.lab||null, team:prof.team||null, at:new Date(now).toISOString()};
+      up["log/"+Math.round(now)]={n:prof.name,b:prof.badge||null,t:prof.team||null};
+      if(old&&!old.log&&old.alias&&Date.parse(old.at)) up["log/"+Date.parse(old.at)]={n:old.alias,b:old.badge||null,t:old.team||null}; // 예전 방식 기록도 남겨요
+      await fx.update(R("checkin/"+uid),up); } catch(e){}
   }
 }
 
@@ -1249,6 +1262,34 @@ async function addScoreFor(id,d){
   if(!t){ $("hSoloStatus").textContent=nm+"님은 팀이 없어요."; return false; }
   await addScore(t.id,d); return true;
 }
+
+/* ---------- 입장 기록 (진행자용) ---------- */
+// checkin/{uid}/log/{입장 시각 ms} {n:이름,b:소속,t:팀}. 입장할 때마다 쌓이고, 화면에서는 이름으로 합쳐요.
+let logDay="", logSig="";
+const dayOf=t=>new Date(t).toLocaleDateString("sv-SE"), hm=t=>new Date(t).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});
+function logAll(){ const L=[]; for(const c of Object.values(checkins||{})){ if(!c||typeof c!=="object") continue;
+  if(c.log) for(const [t,x] of Object.entries(c.log)){ if(x&&x.n&&+t) L.push({at:+t,n:String(x.n),b:x.b,t:x.t}); }
+  else if(c.alias&&Date.parse(c.at)) L.push({at:Date.parse(c.at),n:String(c.alias),b:c.badge,t:c.team}); }
+  return L.sort((a,b)=>a.at-b.at); }
+function logPeople(day){ const M=new Map(); for(const x of logAll()){ if(day!=="all"&&dayOf(x.at)!==day) continue; const k=voteKey(x.n), p=M.get(k); if(p){ p.last=x.at; p.b=x.b; p.t=x.t; } else M.set(k,{...x,k,last:x.at}); }
+  return [...M.values()].map(p=>({...p,team:(teamOf(rosterTeam(p.n)||p.t)||{}).name||""})); }
+function logMissing(P){ const K=new Set(P.map(p=>p.k)); return Object.keys(roster||{}).filter(n=>voteKey(n)===n&&!K.has(n)).sort((a,b)=>a.localeCompare(b,"ko")); }
+function logTime(t){ return (logDay==="all"?dayOf(t).slice(5).replace("-","/")+" ":"")+hm(t); }
+function renderLog(){
+  if(!canEdit) return; const today=dayOf(Date.now()); if(!logDay) logDay=today;
+  const on=new Set(Object.values(presData||{}).filter(p=>p&&p.name).map(p=>voteKey(p.name)));
+  const sig=JSON.stringify([logDay,today,checkins,[...on].sort(),roster,teams]); if(sig===logSig) return; logSig=sig;
+  const days=[...new Set([today,logDay,...logAll().map(x=>dayOf(x.at))])].filter(d=>d!=="all").sort().reverse(), sel=$("hLogDay");
+  sel.replaceChildren(...days.map(d=>new Option(d===today?"오늘 ("+d.slice(5).replace("-","/")+")":d,d)),new Option("전체 기간","all")); sel.value=logDay;
+  const P=logPeople(logDay), miss=logMissing(P);
+  $("hLogInfo").textContent="들어온 사람 "+P.length+"명 · 지금 접속 "+on.size+"명"+(roster?" · 명단에서 아직 "+miss.length+"명":"");
+  $("hLogList").replaceChildren(...P.map(p=>{ const li=document.createElement("li"), b=document.createElement("b"), i=document.createElement("span"), t=document.createElement("time"); b.textContent=p.n; i.textContent=[p.team,p.b,on.has(p.k)?"접속 중":""].filter(Boolean).join(" · "); t.textContent=logTime(p.at)+(p.last-p.at>=60000?" (마지막 "+logTime(p.last)+")":""); li.append(b,i,t); return li; }));
+  $("hLogMiss").textContent=!roster?"명단을 불러오지 못했어요.":miss.length?miss.join(", "):"명단의 모두가 들어왔어요.";
+}
+async function logCopy(){ const P=logPeople(logDay); try{ await navigator.clipboard.writeText(P.map(p=>[p.n,p.team,p.b||"",logTime(p.at)].join("\t")).join("\n")); $("hLogStatus").textContent=P.length+"명을 복사했어요."; }catch(e){ $("hLogStatus").textContent="복사하지 못했어요. 파일로 저장해 주세요."; } }
+function logSave(){ const q=v=>{ v=String(v??""); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }, f=t=>dayOf(t)+" "+hm(t), P=logPeople(logDay);
+  const csv="\ufeff"+[["이름","팀","소속","처음 입장","마지막 입장"],...P.map(p=>[p.n,p.team,p.b,f(p.at),f(p.last)])].map(r=>r.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="입장기록_"+(logDay==="all"?"전체":logDay)+".csv"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); $("hLogStatus").textContent=P.length+"명을 파일로 저장했어요."; }
 
 /* ---------- 현장 투표: 여러 개를 동시에 열 수 있고, 후보도 참가자가 추가해요 ---------- */
 // vote/rounds/{id} {title,desc,prep,state:open|closed|shown,at}, vote/options/{id}/{이름키} {name,at}, vote/ballots/{id}/{uid} {c:이름키}
@@ -1688,6 +1729,7 @@ function wire(){
   for(const b of document.querySelectorAll("[data-scr]")) b.onclick=()=>setScreen(b.dataset.scr);
   $("spane").onpointerdown=e=>e.stopPropagation(); $("spane").onclick=e=>{ e.stopPropagation(); const k=scrNow(); if(k==="score"){ $("bigBoard").hidden=false; $("bigClose").focus(); } else if(k==="gb") openGbWall(); else if(k==="match"&&soloMatch.revealed) openMatchBoard(); };
   $("thBtn").onclick=()=>theater(!$("stageWrap").classList.contains("theater"));
+  $("hLogDay").onchange=e=>{ logDay=e.target.value; $("hLogStatus").textContent=""; renderLog(); }; $("hLogCopy").onclick=logCopy; $("hLogSave").onclick=logSave;
   $("vbClose").onclick=()=>{ $("voteBoard").hidden=true; };
   $("voteAdd").onsubmit=addVoteOption;
   $("hVoteGo").onclick=async()=>{ const t=voteTitleInput(); if(t&&await voteStart([{title:t}])) $("hVoteTitle").value=""; };
@@ -1726,7 +1768,7 @@ function wire(){
 }
 
 /* ---------- boot ---------- */
-function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); }
+function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); renderLog(); }
 function failGate(msg){ $("gateNote").dataset.err=msg; $("gateNote").textContent=msg; $("liveText").textContent="연결 안 됨"; }
 async function boot(){
   drawPlan(); startCurtains(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
@@ -1755,14 +1797,14 @@ async function boot(){
       if(saved && !me && (isOpen()||canEdit)) enterLab(saved); },
     ()=>{ clearTimeout(timer); failGate("입장 정보를 읽을 수 없어요. 데이터베이스 규칙을 확인해 주세요."); });
   fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); applyRoster(); }, ()=>{});
-  fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); }, ()=>{});
-  fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); }, ()=>{});
+  fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); renderLog(); }, ()=>{});
+  fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); renderLog(); }, ()=>{});
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); renderScreen(); }, ()=>{});
   fx.onValue(R("buzz"), s=>{ buzz=s.val()||{}; renderBuzz(); }, ()=>{});
   fx.onValue(R("vote/rounds"), s=>onVoteRounds(s.val()), ()=>{});
   fx.onValue(R("vote/options"), s=>{ voteO=s.val()||{}; renderVote(); }, ()=>{});
-  fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); }, ()=>{});
+  fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); renderLog(); }, ()=>{});
   fx.onValue(R("hostClaims/"+uid), s=>{ if(s.exists() && !claiming) becomeHost(); }, ()=>{});
   startGuestbook();
   renderGate();
