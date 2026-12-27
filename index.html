@@ -605,10 +605,12 @@ function charSVG(role,col){
   }
   return `<svg viewBox="0 0 40 48" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="41" rx="12" ry="8" fill="${col}"/>${body}<rect x="17" y="30" width="6" height="4" fill="${skin}"/><circle cx="20" cy="21" r="11" fill="${skin}"/>${hairP}<circle cx="15.5" cy="21.5" r="1.5" fill="#222"/><circle cx="24.5" cy="21.5" r="1.5" fill="#222"/><path d="M17.5 26 Q20 28 22.5 26" fill="none" stroke="#8a4b3a" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/><circle cx="27" cy="25" r="1.6" fill="#f1a9a0" opacity=".7"/>${front}</svg>`;
 }
-const SPAWN = {x:500,y:588};
-const TEAM_DEFAULTS = [["예능국","#d8392b"],["드라마국","#c93f86"],["보도국","#2f6fd6"],["라디오국","#c46a12"],["가요국","#7d4fd0"],["스포츠국","#1f8a4f"],["교양국","#14808a"],["홈쇼핑국","#8a6d1c"]];
-const TEAM_SLOTS = [[140,326],[330,326],[670,326],[860,326],[140,512],[330,512],[670,512],[860,512]];
-const SEATS = 7, seatAt = (i,k,r)=>{ const a=-Math.PI/2+k/SEATS*Math.PI*2; return [TEAM_SLOTS[i][0]+Math.cos(a)*r, TEAM_SLOTS[i][1]+Math.sin(a)*r]; };
+const SPAWN = {x:332,y:596};
+const TEAM_DEFAULTS = [["홈쇼핑국","#c8322b"],["보도국","#3a5bb0"],["가요국","#b07a14"],["예능국","#6f9468"],["드라마국","#1f7a55"],["스포츠국","#3f8fb8"],["라디오국","#c46a12"],["교양국","#7d4fd0"]];
+// 6팀까지는 자리배치 표처럼 3열 2줄(1번이 무대 왼쪽 앞), 7~8팀은 4열 2줄
+const SLOTS6 = [[165,326],[500,326],[835,326],[165,512],[500,512],[835,512]], SLOTS8 = [[140,326],[330,326],[670,326],[860,326],[140,512],[330,512],[670,512],[860,512]];
+const wide = ()=>teamList().length<=6, slotOf = i=>(wide()?SLOTS6:SLOTS8)[i];
+const SEATS = 8, seatAt = (i,k,r)=>{ const a=-Math.PI/2+k/SEATS*Math.PI*2, [x,y]=slotOf(i); return [x+Math.cos(a)*r, y+Math.sin(a)*r]; };
 // 이름 → 팀 명단은 Firebase(roster)에만 있어요. 공개 저장소에 이름을 넣지 마세요.
 let roster = null;
 const nameKey = n=>String(n||"").replace(/\s+/g,"").replace(/(교수님|교수|선배님|선배|박사님|님)$/,"").replace(/[.#$\[\]\/]/g,"_");
@@ -640,12 +642,12 @@ function drawPlan(){
   el("text",{x:835,y:140,"text-anchor":"middle","font-size":30}).textContent="🏆";
   el("path",{d:"M150 184 L158 142 H192 L200 184 Z",fill:"#6b4a1e",stroke:"#e6b85f"}); el("path",{d:"M175 142 V122",stroke:"#c9b78f","stroke-width":2}); el("circle",{cx:175,cy:119,r:5,fill:"#f8efd9"});
   // 레드카펫
-  el("path",{d:"M452 218 H548 L562 626 H438 Z",fill:"url(#carpet)"}); el("path",{d:"M458 218 L445 626 M542 218 L555 626",fill:"none",stroke:"#e6b85f","stroke-width":2});
+  el("g",{id:"carpets"});
   // 스포트라이트
   for(const [x,t,r] of [[130,250,90],[870,750,90],[330,500,80],[670,500,80]]) el("path",{d:`M${x-6} 16 L${t-r} 206 H${t+r} L${x+6} 16Z`,fill:"url(#beam)",style:"pointer-events:none"});
   el("g",{id:"teamBases"});
   el("rect",{x:6,y:6,width:988,height:628,rx:6,fill:"none",stroke:"#e6b85f","stroke-width":3});
-  drawScreen("");
+  drawScreen(""); drawTeamBases();
 }
 let stageNow=""; const renderStage=()=>voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
 // 무대 스크린: 진행 중인 코너 이름, 발표한 1위
@@ -1052,14 +1054,16 @@ function rowEl(cls, t, rank, max, mine, suffix=" (우리 팀)"){
   r.append(rk,nm,pt); return r;
 }
 function drawTeamBases(){
-  const g=$("plan").querySelector("#teamBases"); if(!g) return; g.textContent=""; const el=(t,a)=>svgEl(t,a,g);
+  const g=$("plan").querySelector("#teamBases"); if(!g) return; g.textContent=""; const el=(t,a)=>svgEl(t,a,g), c=$("plan").querySelector("#carpets"); c.textContent="";
+  // 레드카펫: 테이블 열 사이 통로
+  for(const [x,h] of wide()?[[332,34],[668,34]]:[[500,48]]){ svgEl("path",{d:`M${x-h} 218 H${x+h} L${x+h+8} 626 H${x-h-8} Z`,fill:"url(#carpet)"},c); svgEl("path",{d:`M${x-h+6} 218 L${x-h-1} 626 M${x+h-6} 218 L${x+h+1} 626`,fill:"none",stroke:"#e6b85f","stroke-width":2},c); }
   teamList().slice(0,8).forEach((t,i)=>{
-    const [x,y]=TEAM_SLOTS[i], mine=me&&me.team===t.id;
+    const [x,y]=slotOf(i), mine=me&&me.team===t.id;
     el("circle",{cx:x,cy:y,r:92,fill:"url(#glow)",opacity:mine?1:.45});
     for(let k=0;k<SEATS;k++){ const [sx,sy]=seatAt(i,k,66); el("circle",{cx:sx,cy:sy,r:9,fill:"#5d1210",stroke:"#8f6a2c"}); }
     el("circle",{cx:x,cy:y,r:52,fill:"#17100a",stroke:t.color,"stroke-width":6}); el("circle",{cx:x,cy:y,r:46,fill:t.color,"fill-opacity":.32,stroke:mine?"#fff0c2":"#e6b85f","stroke-width":mine?2.5:1});
     const tx=(txt,dy,fs,fill)=>{el("text",{x,y:y+dy,"text-anchor":"middle",fill,"font-size":fs,"font-family":"Black Han Sans, sans-serif"}).textContent=txt;};
-    tx(t.name,-3,t.name.length>4?16:19,"#fff8e6"); tx(t.score+"점",20,18,"#ffe7a8");
+    tx(i+1,-24,14,"#ffe7a8"); tx(t.name,0,t.name.length>4?16:19,"#fff8e6"); tx(t.score+"점",23,18,"#ffe7a8");
   });
 }
 function renderTeams(){
