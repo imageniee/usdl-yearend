@@ -228,6 +228,12 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 .drapes{position:fixed;z-index:4;top:0;height:100%;width:calc(clamp(0px,50vw - 612px,120px) + 26px);pointer-events:none;filter:drop-shadow(0 0 14px rgba(0,0,0,.7))}
 .drapes.l{left:0}.drapes.r{right:0;transform:scaleX(-1)}
 @media (max-width:1240px){.drapes{display:none}}
+/* 팀 점수: 화면 맨 위에 늘 붙어 있어요 */
+.topscore{position:sticky;top:0;margin-top:-16px;z-index:12;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,.7vw,10px);padding:clamp(5px,.7vw,10px);background:#120c06;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 8px 20px rgba(0,0,0,.55)}
+.topscore[hidden]{display:none}.topscore div{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;padding:4px 2px;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),var(--c);color:#fff;text-align:center;border:2px solid transparent}
+.topscore span{font-size:clamp(11px,1.5vw,18px);line-height:1.25;font-weight:700;white-space:nowrap;letter-spacing:-.03em}.topscore b{font:400 clamp(20px,3vw,38px)/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.topscore b small{font-size:.5em;margin-left:1px}
+.topscore .mine{border-color:#fff0c2}.topscore .lead{box-shadow:0 0 0 2px var(--line),0 0 14px rgba(255,211,107,.6)}.topscore .lead::after{content:"🏆";position:absolute;right:clamp(-5px,1.6vw - 11px,10px);bottom:clamp(-6px,1.2vw - 10px,6px);font-size:clamp(14px,2.4vw,30px);line-height:1}
+@media (max-width:560px){.topscore b small{display:none}}
 .brand{align-items:center}.brand .laurel{height:46px;width:31px;color:var(--line);flex:none}.brand .laurel.r{transform:scaleX(-1)}
 .brand h1,.bigboard h2,.ticket h2 em,.entry h2{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand h1{font-size:32px;line-height:1.2}.brand small{display:block;font-family:var(--body);letter-spacing:0;font-size:13px}
@@ -324,6 +330,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 
 
 <div class="wrap">
+  <div class="topscore" id="topScore" role="group" aria-label="팀 점수" hidden></div>
   <header class="top">
     <div class="brand"><svg class="laurel" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg><div><small>2026 USDL 방송대상</small><h1>USDL 가상 연구실</h1></div><svg class="laurel r" viewBox="0 0 40 60" aria-hidden="true"><path d="M31 57C13 49 7 30 14 6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="7" ry="3.1" transform="rotate(60 8 9)" fill="currentColor"/><ellipse cx="18" cy="13" rx="7" ry="3.1" transform="rotate(-58 18 13)" fill="currentColor"/><ellipse cx="4.5" cy="20" rx="7" ry="3.1" transform="rotate(48 4.5 20)" fill="currentColor"/><ellipse cx="16" cy="24" rx="7" ry="3.1" transform="rotate(-48 16 24)" fill="currentColor"/><ellipse cx="5" cy="32" rx="7" ry="3.1" transform="rotate(34 5 32)" fill="currentColor"/><ellipse cx="17" cy="35" rx="7" ry="3.1" transform="rotate(-36 17 35)" fill="currentColor"/><ellipse cx="9" cy="43" rx="7" ry="3.1" transform="rotate(20 9 43)" fill="currentColor"/><ellipse cx="21" cy="45" rx="7" ry="3.1" transform="rotate(-24 21 45)" fill="currentColor"/><ellipse cx="17" cy="52" rx="7" ry="3.1" transform="rotate(6 17 52)" fill="currentColor"/><ellipse cx="28" cy="52" rx="7" ry="3.1" transform="rotate(-14 28 52)" fill="currentColor"/></svg></div>
     <div class="spacer"></div>
@@ -506,7 +513,6 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
         <div class="kicker">팀 대항전</div>
         <h3 id="myTeamName">우리 팀</h3>
         <p class="slogan" id="mySlogan"></p>
-        <div class="scorelist" id="scoreList"></div>
         <div class="row">
           <button class="btn small" id="goTeamBtn" type="button">우리 팀 테이블로</button>
           <button class="btn small" id="bigBoardBtn" type="button">점수판 크게 보기</button>
@@ -1083,7 +1089,9 @@ function renderTeams(){
   const mine=me&&teamOf(me.team);
   $("myTeamName").textContent = mine ? mine.name : "팀을 골라 주세요";
   $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("goTeamBtn").textContent = mine===MC?"무대로":"우리 팀 테이블로"; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
-  const sl=$("scoreList"); sl.textContent=""; ranked.forEach((t,i)=>sl.appendChild(rowEl("srow",t,i+1,max,mine&&mine.id===t.id)));
+  const ts=$("topScore"); ts.hidden=!on||!me; ts.textContent="";
+  for(const t of tl){ const d=document.createElement("div"), n=document.createElement("span"), b=document.createElement("b"), u=document.createElement("small"), lead=max>0&&t.score===max; d.style.setProperty("--c",t.color); d.className=(mine&&mine.id===t.id?"mine ":"")+(lead?"lead":"");
+    n.textContent=t.name; b.textContent=t.score; u.textContent="점"; b.append(u); const prev=lastScores.get("top"+t.id); if(prev!==undefined&&prev!==t.score) b.classList.add("bump"); lastScores.set("top"+t.id,t.score); d.append(n,b); ts.append(d); }
   const bl=$("bigList"); bl.textContent=""; ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
   const tc=$("teamChange"); if(!tc.hidden) pillRow(tc, tl.map(t=>({id:t.id,label:t.name,color:t.color})), me&&me.team, id=>setMyTeam(id));
   drawTeamBases();
