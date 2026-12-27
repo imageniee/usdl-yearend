@@ -621,7 +621,9 @@ const rosterTeam = n=>{ const t=roster&&roster[nameKey(n)]; return t&&teamOf(t)?
 let teams = {};
 const teamList = ()=>Object.entries(teams).filter(([id,t])=>t&&typeof t==="object").map(([id,t])=>({id,name:String(t.name||id).slice(0,10),slogan:String(t.slogan||"").slice(0,30),
   color:/^#[0-9a-f]{6}$/i.test(t.color||"")?t.color:"#777777",score:Number(t.score)||0,order:Number(t.order)||0})).sort((a,b)=>a.order-b.order);
-const teamOf = (id)=>teamList().find(t=>t.id===id)||null;
+// 진행자는 명단 값이 "mc": 팀과 점수가 없고 무대 마이크 옆에 서요
+const MC={id:"mc",name:"진행자",slogan:"",color:"#9a6a1c",score:0,order:99};
+const teamOf = (id)=>id==="mc"?MC:teamList().find(t=>t.id===id)||null;
 
 /* ---------- floor plan ---------- */
 const SVGNS="http://www.w3.org/2000/svg";
@@ -730,8 +732,8 @@ function renderEntry(){
   if(tl.length){ const auto=rosterTeam($("nick").value), typed=!!$("nick").value.trim(), box=$("myTeamBox"); if(auto) pick.team=auto; else if(pick.auto) pick.team=null; pick.auto=!!auto;
     if(!teamOf(pick.team)) pick.team=null;
     box.hidden=!auto; $("teamsPick").hidden=!!auto||(!!roster&&!typed);
-    if(auto){ const t=teamOf(auto); box.querySelector("i").style.background=t.color; box.querySelector("b").textContent=t.name; box.querySelector("span").textContent=t.slogan?"“"+t.slogan+"”":""; }
-    $("teamNote").textContent = auto?"우리 팀":!roster?"팀을 골라 주세요":typed?"명단에서 이름을 찾지 못했어요. 이름을 확인하거나 팀을 직접 골라 주세요.":"본명을 적으면 팀이 자동으로 정해져요.";
+    if(auto){ const t=teamOf(auto); box.querySelector("i").style.background=t.color; box.querySelector("b").textContent=t.name; box.querySelector("span").textContent=t.id==="mc"?"팀 없이 무대로 입장해요":t.slogan?"“"+t.slogan+"”":""; }
+    $("teamNote").textContent = auto==="mc"?"오늘의 진행":auto?"우리 팀":!roster?"팀을 골라 주세요":typed?"명단에서 이름을 찾지 못했어요. 이름을 확인하거나 팀을 직접 골라 주세요.":"본명을 적으면 팀이 자동으로 정해져요.";
     pillRow($("teamsPick"), tl.map(t=>({id:t.id,label:t.name,color:t.color})), pick.team, id=>{pick.team=id; renderEntry();}); }
 }
 function buildEntry(defaultName){
@@ -1080,7 +1082,7 @@ function renderTeams(){
   $("teamCard").hidden=!on || !me;
   const mine=me&&teamOf(me.team);
   $("myTeamName").textContent = mine ? mine.name : "팀을 골라 주세요";
-  $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
+  $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("goTeamBtn").textContent = mine===MC?"무대로":"우리 팀 테이블로"; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
   const sl=$("scoreList"); sl.textContent=""; ranked.forEach((t,i)=>sl.appendChild(rowEl("srow",t,i+1,max,mine&&mine.id===t.id)));
   const bl=$("bigList"); bl.textContent=""; ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
   const tc=$("teamChange"); if(!tc.hidden) pillRow(tc, tl.map(t=>({id:t.id,label:t.name,color:t.color})), me&&me.team, id=>setMyTeam(id));
@@ -1097,7 +1099,9 @@ function setMyTeam(id){
   renderTeams(); goTeam();
 }
 function goTeam(){
-  if(!me) return; const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>7) return;
+  if(!me) return;
+  if(me.team==="mc"){ const near=x=>Object.entries(presData).some(([id,p])=>id!==uid&&p&&Math.hypot(p.x-x,p.y-172)<30); target={x:[108,242,300].find(x=>!near(x))||108,y:172}; return; }
+  const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>7) return;
   const others=Object.entries(presData).filter(([id,p])=>id!==uid&&p&&typeof p.x==="number").map(([,p])=>p);
   const seats=[...Array(SEATS).keys()].map(k=>seatAt(i,k)), free=([x,y])=>Math.min(999,...others.map(p=>Math.hypot(p.x-x,p.y-y))), best=Math.max(...seats.map(q=>Math.min(40,free(q)))), open=seats.filter(q=>Math.min(40,free(q))>=best-1);
   const [x,y]=open[Math.floor(Math.random()*open.length)]; target={x,y};
@@ -1131,7 +1135,7 @@ function renderHostScores(){
   }
 }
 async function addScore(id,d){
-  if(!fx) return;
+  if(!fx) return; if(id==="mc"){ $("hTeamStatus").textContent="진행자는 팀이 없어서 점수를 넣지 않았어요."; return; }
   try{ await fx.runTransaction(R("teams/"+id+"/score"), cur=>(Number(cur)||0)+d); $("hTeamStatus").textContent=""; }
   catch(e){ $("hTeamStatus").textContent="점수를 바꾸지 못했어요. 진행자 로그인을 확인해 주세요."; }
 }
@@ -1158,7 +1162,7 @@ let checkins={};
 function renderPersonal(){ $("bigTeamCol").hidden = teamList().length===0; }
 async function addScoreFor(id,d){
   const c=checkins[id]||{}; const sd=(typeof soloData==="object"&&soloData[id])||{};
-  const t=teamOf(c.team)||teamOf(sd.team); const nm=String(c.alias||sd.name||"이 사람");
+  const t=teamOf(c.team)||teamOf(sd.team); if(t===MC) return true; const nm=String(c.alias||sd.name||"이 사람");
   if(!t){ $("hSoloStatus").textContent=nm+"님은 팀이 없어요."; return false; }
   await addScore(t.id,d); return true;
 }
