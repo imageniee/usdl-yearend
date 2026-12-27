@@ -228,6 +228,18 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 .drapes{position:fixed;z-index:4;top:0;height:100%;width:calc(clamp(0px,50vw - 612px,120px) + 26px);pointer-events:none;filter:drop-shadow(0 0 14px rgba(0,0,0,.7))}
 .drapes.l{left:0}.drapes.r{right:0;transform:scaleX(-1)}
 @media (max-width:1240px){.drapes{display:none}}
+.tsnote{margin:0;font-size:clamp(18px,2.4vw,34px);color:#fff0c2;text-align:center;min-height:1.4em}
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(6px,1.4vw,20px);align-items:end;width:min(1240px,100%)}
+.pod{min-width:0;display:flex;flex-direction:column;align-items:center;gap:min(12px,1.2vh)}
+.pod .step{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#e6b85f,#8f6421);color:#2a1a05;font:400 clamp(24px,4vw,56px)/1 var(--display)}
+.pod.r1 .step{height:min(12vh,150px)}.pod.r2 .step{height:min(8vh,100px)}.pod.r3 .step{height:min(5vh,64px);font-size:min(4vh,48px)}.pod:has(.tcard+.tcard) .crew svg{display:none}.pod:has(.tcard+.tcard) .tcard{padding:min(8px,1vh) 6px}.pod:has(.tcard+.tcard) .tcard b{display:inline-block;font-size:clamp(17px,2.6vw,40px)}.pod:has(.tcard+.tcard) .tcard em{display:inline-block;margin-left:8px;font-size:clamp(13px,1.6vw,24px)}
+.pod .tcard{width:100%;border-radius:14px;padding:min(14px,1.6vh) 6px;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),var(--c);border:2px solid #fff0c2;animation:podin .8s cubic-bezier(.2,1.4,.4,1) both}
+.pod .tcard b{display:block;font:400 clamp(18px,3.4vw,50px)/1.15 var(--display);white-space:nowrap}.pod.r1 .tcard b{font-size:clamp(21px,4.4vw,66px)}.pod .tcard em{font-style:normal;font-weight:700;font-size:clamp(15px,2vw,30px);color:#ffe7a8}
+.pod .q{font:400 clamp(40px,8vw,110px)/1 var(--display);color:rgba(230,184,95,.4)}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(3px,.6vw,10px);margin-top:min(8px,.8vh)}.crew div{width:clamp(38px,4.6vw,68px)}.crew svg{display:block;width:clamp(20px,3vw,44px);height:auto;margin:0 auto}.crew span{display:block;font-size:clamp(10px,1.15vw,17px);line-height:1.2;white-space:nowrap}
+@keyframes podin{from{transform:translateY(60px) scale(.6);opacity:0}}
+@media (max-width:700px){.crew svg{display:none}}
+@media (prefers-reduced-motion:reduce){.pod .tcard{animation:none}}
 /* 팀 점수: 화면 맨 위에 늘 붙어 있어요 */
 .topscore{position:sticky;top:0;margin-top:-16px;z-index:12;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,.7vw,10px);padding:clamp(5px,.7vw,10px);background:#120c06;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 8px 20px rgba(0,0,0,.55)}
 .topscore[hidden]{display:none}.topscore div{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;padding:4px 2px;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),var(--c);color:#fff;text-align:center;border:2px solid transparent}
@@ -449,6 +461,15 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
             <h4>팀 점수</h4>
             <div id="hScore"></div>
             <span class="status" id="hTeamStatus" role="status"></span>
+          </section>
+          <section class="hsec">
+            <h4>팀전 시상식</h4>
+            <p class="note" id="hTsInfo"></p>
+            <div class="row" id="hTsCtl"></div>
+            <span class="status" id="hTsStatus" role="status"></span>
+          </section>
+          <section class="hsec">
+            <h4>팀 설정</h4>
             <details class="prep" id="hTeamPrep"><summary>팀 이름 설정 · 점수 초기화</summary>
               <label class="f" for="hTeamN">팀 수<select id="hTeamN">
                 <option value="0">팀전 안 함</option><option value="2">2팀</option><option value="3">3팀</option>
@@ -550,6 +571,13 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   </div>
   <button class="btn" id="bigClose" type="button">닫기</button>
 </div>
+<div class="bigboard tsboard" id="tsBoard" hidden>
+  <h2>🏆 팀전 시상식</h2>
+  <p class="tsnote" id="tsNote" role="status"></p>
+  <div class="podium" id="podium"></div>
+  <div class="row" id="tsCtl"></div>
+  <button class="btn" id="tsClose" type="button">닫기</button>
+</div>
 <div class="bigboard gbwall" id="gbBoard" hidden>
   <h2>실시간 방명록</h2>
   <p class="note">가상 연구실에서 한마디를 남기면 여기에 바로 떠요 · 지금까지 <b id="gbWallN">0</b>개</p>
@@ -589,7 +617,7 @@ const PROGRAM = [
   ["17:30","입장","enter"],["18:00","저녁식사 & 인사 · 자유시간","dinner"],["18:30","2026 올해의 우리 & 현장 르포","year"],
   ["18:40","유(에스디엘) 퀴즈","quiz"],["19:20","나는 연구자","solo"],
   ["19:40","금쪽상담소","geum"],["19:40","사랑의 우체통","letter"],
-  ["20:00","선물교환","gift"],["20:15","2026 USDL 방송대상 시상식","awards"],["20:40","단체사진","photo"]];
+  ["20:00","선물교환","gift"],["20:15","방송대상 개인 시상식","awards"],["20:30","방송대상 팀전 시상식","teamawards"],["20:40","단체사진","photo"]];
 const BADGES = ["교수님","박사과정","석사과정","졸업생"];
 const LABS = [
   {id:"kim", prof:"김세훈 교수님", short:"김세훈 교수님 연구실", color:"#c0392b"},
@@ -665,7 +693,7 @@ function fitMap(){
   $("map").style.aspectRatio=W+"/"+h; s.setAttribute("viewBox",`0 0 ${W} ${h}`); s.querySelector("#floorR").setAttribute("height",h); s.querySelector("#frameR").setAttribute("height",h-12);
   drawTeamBases(); renderAll();
 }
-let stageNow=""; const renderStage=()=>voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
+let stageNow=""; const renderStage=()=>tsStage?drawScreen(tsStage.name,tsStage.top):voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
 // 무대 스크린: 진행 중인 코너 이름, 발표한 1위
 function drawScreen(name,top){
   const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent="";
@@ -1049,7 +1077,7 @@ function fillHost(){
 }
 async function saveConfig(patch,msg){
   if(!fx) return; $("hStatus").textContent="저장 중…";
-  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,...patch};
+  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,teamShow:config.teamShow||null,...patch};
   try{ await fx.set(R("config"),next); $("hStatus").textContent=msg||"저장했어요."; }
   catch(e){ $("hStatus").textContent="저장하지 못했어요. 진행자 비밀번호를 다시 확인해 주세요."; }
 }
@@ -1079,7 +1107,7 @@ function drawTeamBases(){
     for(let k=0;k<SEATS;k++){ const [sx,sy]=seatAt(i,k); el("circle",{cx:sx,cy:vy(sy),r:9,fill:"#5d1210",stroke:"#8f6a2c"}); }
     el("circle",{cx:x,cy:y,r:tall?60:52,fill:"#17100a",stroke:t.color,"stroke-width":6}); el("circle",{cx:x,cy:y,r:tall?54:46,fill:t.color,"fill-opacity":.32,stroke:mine?"#fff0c2":"#e6b85f","stroke-width":mine?2.5:1});
     const tx=(txt,dy,fs,fill)=>{el("text",{x,y:y+dy*z,"text-anchor":"middle",fill,"font-size":fs*z,"font-family":"Black Han Sans, sans-serif"}).textContent=txt;};
-    tx(i+1,-24,14,"#ffe7a8"); tx(t.name,0,t.name.length>4?16:19,"#fff8e6"); tx(t.score+"점",23,18,"#ffe7a8");
+    tx(i+1,-24,14,"#ffe7a8"); tx(t.name,0,t.name.length>4?16:19,"#fff8e6"); tx(tsHid(t.id)?"?":t.score+"점",23,18,"#ffe7a8");
   });
 }
 function renderTeams(){
@@ -1090,9 +1118,9 @@ function renderTeams(){
   $("myTeamName").textContent = mine ? mine.name : "팀을 골라 주세요";
   $("mySlogan").textContent = mine&&mine.slogan ? "“"+mine.slogan+"”" : ""; $("goTeamBtn").textContent = mine===MC?"무대로":"우리 팀 테이블로"; $("changeTeamBtn").hidden = !!(me&&rosterTeam(me.name));
   const ts=$("topScore"); ts.hidden=!on||!me; ts.textContent="";
-  for(const t of tl){ const d=document.createElement("div"), n=document.createElement("span"), b=document.createElement("b"), u=document.createElement("small"), lead=max>0&&t.score===max; d.style.setProperty("--c",t.color); d.className=(mine&&mine.id===t.id?"mine ":"")+(lead?"lead":"");
-    n.textContent=t.name; b.textContent=t.score; u.textContent="점"; b.append(u); const prev=lastScores.get("top"+t.id); if(prev!==undefined&&prev!==t.score) b.classList.add("bump"); lastScores.set("top"+t.id,t.score); d.append(n,b); ts.append(d); }
-  const bl=$("bigList"); bl.textContent=""; ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
+  for(const t of tl){ const d=document.createElement("div"), n=document.createElement("span"), b=document.createElement("b"), u=document.createElement("small"), lead=max>0&&t.score===max&&!tsVeil(); d.style.setProperty("--c",t.color); d.className=(mine&&mine.id===t.id?"mine ":"")+(lead?"lead":"");
+    n.textContent=t.name; b.textContent=tsHid(t.id)?"?":t.score; u.textContent="점"; if(!tsHid(t.id)) b.append(u); const prev=lastScores.get("top"+t.id); if(prev!==undefined&&prev!==t.score) b.classList.add("bump"); lastScores.set("top"+t.id,t.score); d.append(n,b); ts.append(d); }
+  const bl=$("bigList"); bl.textContent=""; if(tsVeil()) tl.forEach(t=>{ const r=rowEl("brow",{...t,score:0},"·",0,false); r.querySelector(".pt").textContent="?"; bl.appendChild(r); }); else ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
   const tc=$("teamChange"); if(!tc.hidden) pillRow(tc, tl.map(t=>({id:t.id,label:t.name,color:t.color})), me&&me.team, id=>setMyTeam(id));
   drawTeamBases();
   renderEntry();
@@ -1208,6 +1236,48 @@ function onVoteRounds(all){
     renderVote();
     if(me&&opened.length&&!Object.values(prev).includes("open")&&$("voteBoard").hidden&&!canEdit&&!voteTyping()) $("voteBar").scrollIntoView({block:"start",behavior:"smooth"});
   } else { L.forEach(v=>{ if(v.state==="shown") voteCame.add(v.id); }); renderVote(); }
+}
+/* ---------- 팀전 시상식: 3위부터 한 등수씩 발표 (config/teamShow = {at,n,steps:[{rank,teams}]}) ---------- */
+const tsNow=()=>{ const t=config.teamShow; return t&&Array.isArray(t.steps)&&t.steps.length?{at:t.at,n:Math.min(Number(t.n)||0,t.steps.length),steps:t.steps}:null; };
+const tsVeil=()=>{ const t=tsNow(); return !!t&&t.n<t.steps.length; }; // 1위 발표 전까지 점수를 가려요
+const tsHid=id=>{ const t=tsNow(); return tsVeil()&&!t.steps.slice(0,t.n).some(x=>x.teams.some(y=>y.id===id)); };
+const tsMedal=r=>["🥇","🥈","🥉"][r-1]||"", tsCrew=id=>Object.keys(roster||{}).filter(n=>roster[n]===id&&voteKey(n)===n).sort((a,b)=>a.localeCompare(b,"ko"));
+let tsStage=null, tsSeen, tsOn=false;
+function tsLabel(x){ return (x.teams.length>1?"공동 ":"")+x.rank+"위"; }
+function renderTeamShow(){
+  const t=tsNow(), key=t?t.at+"/"+t.n:"", cur=t&&t.n?t.steps[t.n-1]:null, fresh=tsSeen!==undefined&&tsSeen!==key, up=fresh&&!!cur&&(tsSeen===t.at+"/"+(t.n-1)); tsSeen=key;
+  tsStage=t?(cur?{name:cur.teams.map(x=>x.name).join(", "),top:tsMedal(cur.rank)+" 팀전 "+tsLabel(cur)}:{name:"팀전 시상식",top:"곧 "+tsLabel(t.steps[0])+"부터 발표해요"}):null;
+  renderStage(); if(fresh) renderTeams(); tsPaint();
+  if(!fresh||!me) return;
+  const mine=cur&&cur.teams.some(x=>x.id===me.team);
+  if(mine){ const j=cur.teams.findIndex(x=>x.id===me.team), all=tsCrew(me.team), N=Math.max(all.length,2), k=all.indexOf(voteKey(me.name)), i=k<0?Math.floor(Math.random()*N):k; tsOn=true; target={x:330+600*i/(N-1),y:190+Math.min(j,2)*46}; if(up) setTimeout(()=>emote("🏆"),1500); }
+  else if(tsOn||onStage){ tsOn=onStage=false; goTeam(); }
+  if(up){ if(cur.rank===1) fireworks(); else glitter(); setTimeout(()=>clapAll(),900); }
+}
+function tsPaint(){
+  const t=tsNow(), pod=$("podium"), next=t&&t.steps[t.n];
+  $("tsNote").textContent=!t?"아직 시작하지 않았어요":!t.n?"두구두구… "+tsLabel(next)+"부터 발표할게요":next?tsLabel(t.steps[t.n-1])+" 축하합니다! 다음은 "+tsLabel(next):"🎉 우승 "+t.steps[t.n-1].teams.map(x=>x.name).join(", ")+" 축하합니다!";
+  votePaint(pod,[t&&t.at,t&&t.n,!!roster],()=>{ for(const r of [2,1,3]){ const i=t?t.steps.findIndex(x=>x.rank===r):-1, d=document.createElement("div"), st=document.createElement("div"); d.className="pod r"+r; st.className="step"; st.textContent=r;
+      if(i>=0&&i<t.n) for(const x of t.steps[i].teams){ const c=document.createElement("div"), b=document.createElement("b"), e=document.createElement("em"), w=document.createElement("div"); c.className="tcard"; c.style.setProperty("--c",/^#[0-9a-f]{6}$/i.test(x.color||"")?x.color:"#777777"); if(i!==t.n-1) c.style.animation="none"; b.textContent=x.name; e.textContent=x.score+"점"; w.className="crew";
+        for(const n of tsCrew(x.id)){ const m=document.createElement("div"), sp=document.createElement("span"); m.innerHTML=voteLook(n); sp.textContent=n; m.append(sp); w.append(m); } c.append(b,e,w); d.append(c); }
+      else if(i>=0||!t){ const q=document.createElement("div"); q.className="q"; q.textContent="?"; d.append(q); }
+      d.append(st); pod.append(d); } });
+  if(!canEdit){ $("tsCtl").textContent=""; return; }
+  $("hTsInfo").textContent=!t?"개인 시상식이 끝나면 시작하세요. 그때 점수로 순위가 정해지고, 1위를 발표할 때까지 모두의 화면에서 점수가 가려져요.":next?"발표한 순위 "+t.n+" / "+t.steps.length+". 점수를 가려 둔 상태예요.":"모두 발표했어요. 끝내기를 누르면 무대가 원래대로 돌아가요.";
+  for(const [id,big] of [["hTsCtl",false],["tsCtl",true]]) votePaint($(id),[t&&t.at,t&&t.n],box=>{ const B=$(id);
+    if(!t){ B.append(vbtn("팀전 시상식 시작",tsStart,"primary")); return; }
+    if(next) B.append(vbtn(tsMedal(next.rank)+" "+tsLabel(next)+" 발표",()=>tsGo(t.n+1),"primary"));
+    if(!big) B.append(vbtn("크게 보기",tsOpen)); if(t.n) B.append(vbtn("하나 되돌리기",()=>tsGo(t.n-1)));
+    B.append(vbtn("끝내기",()=>{ if(next&&!confirm("아직 "+tsLabel(next)+"를 발표하지 않았어요. 끝내면 가려 둔 점수가 모두 보여요. 끝낼까요?")) return; $("tsBoard").hidden=true; tsSave({teamShow:null}); })); });
+}
+function tsOpen(){ $("tsBoard").hidden=false; tsPaint(); $("tsClose").focus({preventScroll:true}); }
+async function tsSave(p){ try{ await fx.update(R("config"),p); $("hTsStatus").textContent=""; return true; }catch(e){ $("hTsStatus").textContent="저장하지 못했어요. 진행자 로그인을 확인해 주세요."; return false; } }
+const tsGo=n=>tsSave({"teamShow/n":n});
+async function tsStart(){
+  const L=teamList(), no=m=>{ $("hTsStatus").textContent=m; }; if(L.length<2) return no("팀이 두 팀 이상 있어야 해요."); if(L.every(t=>t.score===L[0].score)) return no("모든 팀 점수가 같아서 순위를 정할 수 없어요. 점수를 먼저 넣어 주세요.");
+  const by={}; for(const t of L){ const r=1+L.filter(x=>x.score>t.score).length; if(r<=3) (by[r]=by[r]||[]).push({id:t.id,name:t.name,color:t.color,score:t.score}); }
+  const steps=Object.keys(by).map(Number).sort((a,b)=>b-a).map(rank=>({rank,teams:by[rank]}));
+  if(await tsSave({nowOn:"teamawards",teamShow:{at:Date.now(),n:0,steps}})) tsOpen();
 }
 let voteStage=null, onStage=false; const voteCame=new Set(); // 발표된 1위가 앞으로 나와요
 function voteLook(k){ // 접속 중이면 그 사람의 캐릭터, 아니면 팀 색 캐릭터
@@ -1503,6 +1573,7 @@ function wire(){
   $("hVoteKeep").onclick=async()=>{ const title=voteTitleInput(); if(title&&await voteTry(()=>fx.set(fx.push(R("votePrep")),{title}),"저장했어요. 당일에 ‘시작’만 누르면 돼요.")) $("hVoteTitle").value=""; };
   $("gbClose").onclick=()=>{ $("gbBoard").hidden=true; };
   $("gbToast").onclick=()=>{ $("gbToast").hidden=true; $("gbCard").scrollIntoView({behavior:"smooth",block:"start"}); };
+  $("tsClose").onclick=()=>{ $("tsBoard").hidden=true; };
   $("bigClose").onclick=()=>{ $("bigBoard").hidden=true; };
   $("matchClose").onclick=()=>{ $("matchBoard").hidden=true; };
   $("buzzBtn").onclick=()=>pressBuzz();
@@ -1524,7 +1595,7 @@ function wire(){
   $("hSoloReset").onclick=async()=>{ if(!confirm("매칭 결과와 모든 성향 답변을 지울까요?")) return;
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("tsBoard").hidden=true; $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
   $("glitBtn").onclick=()=>throwGlitter(false); let clapT=0; $("clapBtn").onclick=()=>{ const n=Date.now(); if(n-clapT<350) return; clapT=n; emote("👏"); }; $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
@@ -1535,7 +1606,7 @@ function wire(){
 }
 
 /* ---------- boot ---------- */
-function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); }
+function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); }
 function failGate(msg){ $("gateNote").dataset.err=msg; $("gateNote").textContent=msg; $("liveText").textContent="연결 안 됨"; }
 async function boot(){
   drawPlan(); startCurtains(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
@@ -1560,11 +1631,11 @@ async function boot(){
   fx.onValue(R(".info/serverTimeOffset"), s=>{ serverOffset = s.val()||0; });
   fx.onValue(R(".info/connected"), s=>{ const c=!!s.val(); $("liveChip").classList.toggle("live",c); if(c&&me){ armPresence(); sendPresence(true); } });
   const timer=setTimeout(()=>{ $("gateNote").textContent="입장 정보를 아직 불러오지 못했어요. 잠시만 기다려 주세요."; },10000);
-  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); if(canEdit)fillHost();
+  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); renderTeamShow(); if(canEdit)fillHost();
       if(saved && !me && (isOpen()||canEdit)) enterLab(saved); },
     ()=>{ clearTimeout(timer); failGate("입장 정보를 읽을 수 없어요. 데이터베이스 규칙을 확인해 주세요."); });
   fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); applyRoster(); }, ()=>{});
-  fx.onValue(R("roster"), s=>{ roster = s.val(); renderTeams(); applyRoster(); }, ()=>{});
+  fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); }, ()=>{});
   fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); }, ()=>{});
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); }, ()=>{});
