@@ -838,7 +838,7 @@ async function enterLab(prof){
   renderAll();
   $("map").focus({preventScroll:true});
   if (fx && uid){
-    try { const now=Date.now()+(serverOffset||0), old=checkins[uid], up={alias:prof.name, color:prof.color, badge:prof.badge, lab:prof.lab||null, team:prof.team||null, at:new Date(now).toISOString()};
+    try { const now=Date.now()+(serverOffset||0), old=checkins[uid]||await new Promise(r=>{ const t=setTimeout(()=>r(null),4000); fx.onValue(R("checkin/"+uid),x=>{ clearTimeout(t); r(x.val()); },()=>{ clearTimeout(t); r(null); },{onlyOnce:true}); }), up={alias:prof.name, color:prof.color, badge:prof.badge, lab:prof.lab||null, team:prof.team||null, at:new Date(now).toISOString()};
       up["log/"+Math.round(now)]={n:prof.name,b:prof.badge||null,t:prof.team||null};
       if(old&&!old.log&&old.alias&&Date.parse(old.at)) up["log/"+Date.parse(old.at)]={n:old.alias,b:old.badge||null,t:old.team||null}; // 예전 방식 기록도 남겨요
       await fx.update(R("checkin/"+uid),up); } catch(e){}
