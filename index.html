@@ -675,16 +675,17 @@ function drawPlan(){
   // 위쪽 드리움
   el("path",{id:"swag",fill:"#8b1f1a",stroke:"#e6b85f","stroke-width":2}); swayStage(0);
   // 무대 스크린
-  el("rect",{x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3}); el("g",{id:"screen"});
-  // 시상대와 트로피, 사회자 마이크
+  el("rect",{x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3});
+  // 시상대와 트로피, 사회자 마이크 (투표 화면이 넓게 뜨면 잠깐 숨겨요)
+  const base=el, props=base("g",{id:"props"}); { const el=(t,a)=>base(t,a,props);
   for(const [x,y,h,n] of [[772,160,24,"2"],[814,146,38,"1"],[856,166,18,"3"]]){ el("rect",{x,y,width:42,height:h,fill:"#e6b85f",stroke:"#fff0c2","stroke-width":.8}); el("text",{x:x+21,y:y+16,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":14}).textContent=n; }
   el("text",{x:835,y:140,"text-anchor":"middle","font-size":30}).textContent="🏆";
-  el("path",{d:"M150 184 L158 142 H192 L200 184 Z",fill:"#6b4a1e",stroke:"#e6b85f"}); el("path",{d:"M175 142 V122",stroke:"#c9b78f","stroke-width":2}); el("circle",{cx:175,cy:119,r:5,fill:"#f8efd9"});
+  el("path",{d:"M150 184 L158 142 H192 L200 184 Z",fill:"#6b4a1e",stroke:"#e6b85f"}); el("path",{d:"M175 142 V122",stroke:"#c9b78f","stroke-width":2}); el("circle",{cx:175,cy:119,r:5,fill:"#f8efd9"}); }
   // 레드카펫
   el("g",{id:"carpets"});
   // 스포트라이트
   for(const [x,t,r] of [[130,250,90],[870,750,90],[330,500,80],[670,500,80]]) el("path",{d:`M${x-6} 16 L${t-r} 206 H${t+r} L${x+6} 16Z`,fill:"url(#beam)",style:"pointer-events:none"});
-  el("g",{id:"teamBases"});
+  el("g",{id:"screen"}); el("g",{id:"teamBases"});
   el("rect",{id:"frameR",x:6,y:6,width:988,height:628,rx:6,fill:"none",stroke:"#e6b85f","stroke-width":3});
   drawScreen(""); drawTeamBases(); new ResizeObserver(fitMap).observe($("map")); fitMap();
 }
@@ -693,10 +694,23 @@ function fitMap(){
   $("map").style.aspectRatio=W+"/"+h; s.setAttribute("viewBox",`0 0 ${W} ${h}`); s.querySelector("#floorR").setAttribute("height",h); s.querySelector("#frameR").setAttribute("height",h-12);
   drawTeamBases(); renderAll();
 }
-let stageNow=""; const renderStage=()=>tsStage?drawScreen(tsStage.name,tsStage.top):voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
+let stageNow=""; const renderStage=()=>tsStage?drawScreen(tsStage.name,tsStage.top):stageVotes().length&&!(voteStage&&Date.now()-voteStage.t<12000)?drawVote():voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
+// 투표 중에는 무대 스크린이 넓어지고 투표 제목과 후보가 나와요. 여러 개면 5초마다 넘어가고, 누르면 크게 보기가 열려요
+let vsI=0; setInterval(()=>{ vsI++; if(me&&stageVotes().length) renderStage(); },5000);
+function stageVotes(){ const L=voteList_(), o=L.filter(v=>v.state==="open"); return o.length?o:voteStage?[]:L.filter(v=>v.state==="closed"); }
+function drawVote(){
+  const g=$("plan").querySelector("#screen"); if(!g) return; const V=stageVotes(), i=vsI%V.length, v=V[i], open=v.state==="open", len=t=>[...t].reduce((n,c)=>n+(/[가-힣]/.test(c)?.92:c===" "?.28:.62),0);
+  g.textContent=""; $("plan").querySelector("#props").style.display="none"; svgEl("rect",{x:130,y:20,width:740,height:142,rx:5,fill:"#080502",stroke:"#e6b85f","stroke-width":4},g);
+  const put=(t,y,fs,fill,ff)=>{ svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":Math.min(fs,700/len(t)),"font-family":ff},g).textContent=t; }, sans="IBM Plex Sans KR, sans-serif";
+  put((open?"🗳️ 지금 투표 중":"🔒 투표 마감")+(V.length>1?" "+(i+1)+"/"+V.length:"")+" · 누르면 크게 보기",49,tall?24:19,"#ff9d8a",sans);
+  put(v.title,99,46,"#ffe7a8","Black Han Sans, sans-serif");
+  const N=voteOpts(v).map(o=>o.name), fs=tall?29:26; let k=0, t=""; for(;k<N.length;k++){ const n=(t?t+" · ":"")+N[k], rest=N.length-k-1; if(len(n+(rest?" 외 "+rest+"명":""))*fs>700&&k) break; t=n; } if(k<N.length) t+=" 외 "+(N.length-k)+"명";
+  put(t||(open?"첫 후보를 추가해 주세요":"후보가 없어요"),141,fs,"#f8efd9",sans);
+  g.style.cursor="pointer"; g.onpointerdown=e=>e.stopPropagation(); g.onclick=()=>openVoteBoard(v.id);
+}
 // 무대 스크린: 진행 중인 코너 이름, 발표한 1위
 function drawScreen(name,top){
-  const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent="";
+  const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent=""; g.style.cursor=""; g.onclick=g.onpointerdown=null; $("plan").querySelector("#props").style.display="";
   const big=name||"2026 USDL 방송대상", units=[...big].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===" "?.28:.6),0), size=Math.min(44,412/units);
   const put=(t,y,fs,fill,ff)=>{svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":fs,"font-family":ff},g).textContent=t;};
   put(top||(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다"),70,15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
@@ -1287,7 +1301,7 @@ function voteLook(k){ // 접속 중이면 그 사람의 캐릭터, 아니면 팀
 function voteComeOut(){
   if(voteStage&&(voteBy(voteStage.id)||{}).state!=="shown"){ voteStage=null; renderStage(); if(onStage){ onStage=false; goTeam(); } }
   for(const v of voteList_()) if(v.state==="shown"&&!voteCame.has(v.id)){
-    const W=voteRank(v).filter(o=>o.win); if(!W.length) continue; voteCame.add(v.id); voteStage={id:v.id,title:v.title,name:W.map(o=>o.name).join(", ")}; renderStage(); setTimeout(()=>clapAll(W.map(o=>o.k)),1200);
+    const W=voteRank(v).filter(o=>o.win); if(!W.length) continue; voteCame.add(v.id); setTimeout(renderStage,12100); voteStage={t:Date.now(),id:v.id,title:v.title,name:W.map(o=>o.name).join(", ")}; renderStage(); setTimeout(()=>clapAll(W.map(o=>o.k)),1200);
     const i=me?W.findIndex(o=>o.k===voteKey(me.name)):-1; if(i>=0){ onStage=true; target={x:500+(i-(W.length-1)/2)*70,y:186}; setTimeout(()=>emote("🏆"),1500); } else if(onStage){ onStage=false; goTeam(); } // 앞 수상자는 자리로
   }
 }
@@ -1317,7 +1331,7 @@ function voteList(box,v,big){
     } });
 }
 function renderVote(){
-  if(voteHold) return; const L=voteList_(); voteComeOut(); $("voteBar").hidden=!L.length||!me;
+  if(voteHold) return; const L=voteList_(); voteComeOut(); renderStage(); $("voteBar").hidden=!L.length||!me;
   if(!L.length) $("voteBoard").hidden=true;
   else {
     const todo=L.filter(v=>v.state==="open"&&!votePicked(v)); if(!voteBy(voteSel)) voteSelect((todo[0]||L[0]).id); const v=voteBy(voteSel), opens=L.filter(x=>x.state==="open");
