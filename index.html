@@ -332,7 +332,13 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
 .vbcast div{display:flex;flex-direction:column;align-items:center;animation:castin .7s cubic-bezier(.2,1.3,.4,1) both}.vbcast span{width:clamp(56px,min(17vh,19vw),170px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}.vbcast svg{display:block;width:100%;height:auto}.vbcast b{font:400 clamp(18px,2.8vw,42px)/1.2 var(--display);color:#ffe7a8;white-space:nowrap}
 .vbcast.many span{width:clamp(40px,min(10vh,13vw),96px)}.vbcast.many b{font-size:clamp(14px,1.8vw,26px)}
 @keyframes castin{from{transform:translateX(-60px);opacity:0}}
-.av.npc{transition:left 1.4s ease-in-out,top 1.4s ease-in-out;animation:fadein .8s both}.av.prize{z-index:4}.av.prize .disc{scale:1.35;transform-origin:50% 100%}.av .cup{position:absolute;left:78%;bottom:34%;font-size:clamp(17px,3.6cqw,40px);line-height:1;animation:cupfall 1.2s 1.6s cubic-bezier(.3,1.5,.5,1) both}
+.spane{position:absolute;left:7%;right:7%;top:2.5%;height:56%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;padding:2cqw 3cqw;overflow:hidden;background:radial-gradient(70% 60% at 50% 0,rgba(236,178,80,.28),transparent),#080502;border:3px solid #e6b85f;border-radius:6px;box-shadow:0 0 5cqw rgba(236,178,80,.3);color:#f8efd9;font-family:inherit;text-align:left;cursor:pointer}.spane[hidden]{display:none}
+.spane strong{font:400 clamp(18px,4cqw,56px)/1.1 var(--display);color:#ffe7a8}.spane .sl{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1cqw 2.4cqw;align-content:center}.spane .sn{grid-column:1/-1;text-align:center;font-size:clamp(13px,2.4cqw,32px)}
+.spane .sr{display:flex;align-items:center;gap:1.2cqw;font-size:clamp(12px,2.7cqw,38px);line-height:1.25;border-left:.7cqw solid var(--c,#c9a227);padding:.4cqw 1cqw;background:rgba(255,231,168,.07);border-radius:4px}.spane .sr i{font-style:normal;color:#c9b78f}.spane .sr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spane .sr em{font-style:normal;font-weight:700;color:#ffe7a8;white-space:nowrap}.spane.match .sr{font-size:clamp(11px,2.1cqw,30px)}
+.spane .sg{display:block;min-width:0;border-left:.7cqw solid var(--c);padding:.6cqw 1.2cqw;background:rgba(255,231,168,.07);border-radius:4px;font-size:clamp(11px,1.9cqw,27px);line-height:1.35}.spane .sg b{display:block;color:#ffe7a8;font-size:.85em}.spane .sg span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@container (max-width:560px){.spane{left:3%;right:3%;height:66%}.spane.match .sl{grid-template-columns:1fr;gap:3px}.spane.match .sr{padding:0 1cqw}.spane .sl{align-content:safe center}}
+.thbar{justify-content:flex-end;margin-top:8px}#stageWrap.theater{position:fixed;inset:0;z-index:50;background:#0a0703;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px}#stageWrap.theater>*:not(.mapbox):not(.thbar){display:none}#stageWrap.theater .mapbox{width:min(100vw,calc((100vh - 62px)*1.5625))}#stageWrap.theater .thbar{justify-content:center;margin:0}@media (max-width:760px){.thbar{display:none}}
+.av .nm:empty{display:none}.av.front{z-index:4}.av.big .disc{scale:1.35;transform-origin:50% 100%}.av.big .nm{margin-top:-.5cqw;z-index:1}.av.npc{transition:left 1.4s ease-in-out,top 1.4s ease-in-out;animation:fadein .8s both}.av.prize{z-index:4}.av.prize .disc{scale:1.35;transform-origin:50% 100%}.av .cup{position:absolute;left:78%;bottom:34%;font-size:clamp(17px,3.6cqw,40px);line-height:1;animation:cupfall 1.2s 1.6s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes cupfall{from{transform:translateY(-90px) rotate(-40deg) scale(1.8);opacity:0}40%{opacity:1}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.vbcast div,.vbpod .cup,.who,.av .cup,.av.npc{animation:none}}
 @media (prefers-reduced-motion:reduce){.vbwin div,.vbwin span,.vbwin b{animation:none}}
@@ -439,9 +445,14 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
               <button class="btn" id="hOpenNow">지금 바로 문 열기</button>
               <button class="btn" id="hClose">문 닫기</button>
               <a class="btn" href="letter.html" target="_blank" rel="noopener">💌 우체통 화면</a>
-              <button class="btn" id="hGbBig" type="button">📖 방명록 크게 보기</button>
               <button class="btn" id="hFire" type="button">🎆 폭죽 터뜨리기</button>
               <button class="btn" id="hClap" type="button">👏 다 같이 박수</button>
+            </div>
+            <p class="note" style="margin:10px 0 4px">모두의 무대 스크린에 띄우기</p>
+            <div class="row" id="hScr">
+              <button class="btn" data-scr="score" type="button">🏆 점수판</button>
+              <button class="btn" data-scr="gb" type="button">📖 방명록</button>
+              <button class="btn" data-scr="match" type="button">💕 매칭 결과</button>
             </div>
             <details class="prep"><summary>입장 시각 · 장소 설정</summary>
               <label class="f" for="hOpen">입장 시작 시각<input type="datetime-local" id="hOpen"></label>
@@ -499,7 +510,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
               <button class="btn" id="hSoloOpen" type="button">성향 받기 시작</button>
               <button class="btn primary" id="hSoloRun" type="button">매칭 계산</button>
               <button class="btn" id="hSoloReveal" type="button">결과 공개</button>
-              <button class="btn" id="hSoloBig" type="button">크게 보기</button>
+              <button class="btn" data-scr="match" type="button">무대 스크린에 띄우기</button>
             </div>
             <div id="hSoloPreview"></div>
             <div class="row">
@@ -513,11 +524,13 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
         </div>
       </div>
     </details>
-    <div>
+    <div id="stageWrap">
       <div class="mapbox" id="map" tabindex="0" aria-label="시상식장. 누르거나 방향키로 이동">
         <svg id="plan" viewBox="0 0 1000 640" role="img" aria-label="무대와 팀별 테이블이 있는 시상식장"></svg>
         <div class="avl layer" id="avLayer"></div>
+        <button class="spane" id="spane" type="button" hidden></button>
       </div>
+      <div class="row thbar" id="thBar"><span class="row" id="thCtl"></span><button class="btn small" id="thBtn" type="button">⛶ 무대 전체 화면</button></div>
       <div class="toolbar">
         <button class="glit" id="glitBtn" type="button">✦ 반짝이 뿌리기</button>
         <button class="glit" id="clapBtn" type="button">👏 박수치기</button>
@@ -689,7 +702,7 @@ function drawPlan(){
   // 위쪽 드리움
   el("path",{id:"swag",fill:"#8b1f1a",stroke:"#e6b85f","stroke-width":2}); swayStage(0);
   // 무대 스크린
-  el("rect",{x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3});
+  el("rect",{id:"screenR",x:276,y:40,width:448,height:104,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3});
   // 시상대와 트로피, 사회자 마이크 (투표 화면이 넓게 뜨면 잠깐 숨겨요)
   const base=el, props=base("g",{id:"props"}); { const el=(t,a)=>base(t,a,props);
   for(const [x,y,h,n] of [[772,160,24,"2"],[814,146,38,"1"],[856,166,18,"3"]]){ el("rect",{x,y,width:42,height:h,fill:"#e6b85f",stroke:"#fff0c2","stroke-width":.8}); el("text",{x:x+21,y:y+16,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":14}).textContent=n; }
@@ -708,27 +721,28 @@ function fitMap(){
   $("map").style.aspectRatio=W+"/"+h; s.setAttribute("viewBox",`0 0 ${W} ${h}`); s.querySelector("#floorR").setAttribute("height",h); s.querySelector("#frameR").setAttribute("height",h-12);
   drawTeamBases(); drawPodium(); renderAll();
 }
-let stageNow=""; const renderStage=()=>tsStage?drawScreen(tsStage.name,tsStage.top):castNow()?castScreen(castNow()):stageVotes().length&&!(voteStage&&Date.now()-voteStage.t<12000)?drawVote():voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
+let stageNow=""; const renderStage=()=>tsStage?tsScreen():castNow()?castScreen(castNow()):stageVotes().length&&!(voteStage&&Date.now()-voteStage.t<12000)?drawVote():voteStage?drawScreen(voteStage.name,"🏆 "+voteStage.title):drawScreen(stageNow);
 // 투표 중에는 무대 스크린이 넓어지고 투표 제목과 후보가 나와요. 여러 개면 5초마다 넘어가고, 누르면 크게 보기가 열려요
 let vsI=0; setInterval(()=>{ vsI++; if(me&&stageVotes().length) renderStage(); },5000);
 function stageVotes(){ const L=voteList_(), o=L.filter(v=>v.state==="open"); return o.length?o:voteStage?[]:L.filter(v=>v.state==="closed"); }
 function drawVote(){
   const g=$("plan").querySelector("#screen"); if(!g) return; const V=stageVotes(), i=vsI%V.length, v=V[i], open=v.state==="open", len=t=>[...t].reduce((n,c)=>n+(/[가-힣]/.test(c)?.92:c===" "?.28:.62),0);
-  g.textContent=""; $("plan").querySelector("#props").style.display="none"; svgEl("rect",{x:130,y:20,width:740,height:142,rx:5,fill:"#080502",stroke:"#e6b85f","stroke-width":4},g);
+  g.textContent=""; $("plan").querySelector("#props").style.display="none"; svgEl("rect",{x:130,y:20,width:740,height:188,rx:5,fill:"#080502",stroke:"#e6b85f","stroke-width":4},g);
   const put=(t,y,fs,fill,ff)=>{ svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":Math.min(fs,700/len(t)),"font-family":ff},g).textContent=t; }, sans="IBM Plex Sans KR, sans-serif";
-  put((open?"🗳️ 지금 투표 중":"🔒 투표 마감")+(V.length>1?" "+(i+1)+"/"+V.length:"")+" · 누르면 크게 보기",49,tall?24:19,"#ff9d8a",sans);
-  put(v.title,99,46,"#ffe7a8","Black Han Sans, sans-serif");
-  const N=voteOpts(v).map(o=>o.name), fs=tall?29:26; let k=0, t=""; for(;k<N.length;k++){ const n=(t?t+" · ":"")+N[k], rest=N.length-k-1; if(len(n+(rest?" 외 "+rest+"명":""))*fs>700&&k) break; t=n; } if(k<N.length) t+=" 외 "+(N.length-k)+"명";
-  put(t||(open?"첫 후보를 추가해 주세요":"후보가 없어요"),141,fs,"#f8efd9",sans);
+  put((open?"🗳️ 지금 투표 중":"🔒 투표 마감")+(V.length>1?" "+(i+1)+"/"+V.length:"")+" · 누르면 크게 보기",46,tall?24:19,"#ff9d8a",sans);
+  put(v.title,86,38,"#ffe7a8","Black Han Sans, sans-serif");
+  const A=voteOpts(v), pages=Math.ceil(A.length/8), pg=pages>1?Math.floor(vsI/V.length)%pages:0, N=A.slice(pg*8,pg*8+8), st=Math.min(118,715/Math.max(N.length,1)); // 8명씩 번갈아
+  if(!N.length) put(open?"첫 후보를 추가해 주세요":"후보가 없어요",150,tall?32:28,"#f8efd9",sans);
+  N.forEach((o,k)=>{ const x=500+(k-(N.length-1)/2)*st; g.insertAdjacentHTML("beforeend",voteLook(o.k).replace("<svg",`<svg x="${x-28}" y="98" width="56" height="68"`)); svgEl("text",{x,y:193,"text-anchor":"middle",fill:"#ffe7a8","font-size":Math.min(tall?31:24,st*.96/len(o.name)),"font-family":sans,"font-weight":700},g).textContent=o.name; });
   g.style.cursor="pointer"; g.onpointerdown=e=>e.stopPropagation(); g.onclick=()=>openVoteBoard(v.id);
 }
 // 무대 스크린: 진행 중인 코너 이름, 발표한 1위
 function drawScreen(name,top){
-  const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent=""; g.style.cursor=""; g.onclick=g.onpointerdown=null; $("plan").querySelector("#props").style.display="";
-  const big=name||"2026 USDL 방송대상", units=[...big].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===" "?.28:.6),0), size=Math.min(44,412/units);
+  const g=$("plan").querySelector("#screen"); if(!g) return; g.textContent=""; g.style.cursor=""; g.onclick=g.onpointerdown=null; const ts=!!tsNow(); $("plan").querySelector("#props").style.display=ts||castNow()?"none":""; $("plan").querySelector("#screenR").style.visibility=ts?"hidden":""; if(ts) svgEl("rect",{x:276,y:16,width:448,height:84,rx:4,fill:"#080502",stroke:"#e6b85f","stroke-width":3},g);
+  const big=name||"2026 USDL 방송대상", units=[...big].reduce((n,c)=>n+(/[가-힣]/.test(c)?.9:c===" "?.28:.6),0), size=Math.min(ts?36:44,412/units);
   const put=(t,y,fs,fill,ff)=>{svgEl("text",{x:500,y,"text-anchor":"middle",fill,"font-size":fs,"font-family":ff},g).textContent=t;};
-  put(top||(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다"),70,15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
-  put(big,98+size*.34,size,"#ffe7a8","Black Han Sans, sans-serif");
+  put(top||(name?"지금 진행 중":"올해도 연구보다 분량을 뽑았습니다"),ts?39:70,ts&&tall?19:15,name?"#ff9d8a":"#c9b78f","IBM Plex Sans KR, sans-serif");
+  put(big,(ts?68:98)+size*.34,size,"#ffe7a8","Black Han Sans, sans-serif");
 }
 
 /* ---------- state ---------- */
@@ -976,14 +990,15 @@ function renderPeers(){
   const nowMs=Date.now();
   const peers = fx ? Object.entries(presData).map(([id,pr])=>({peer:id,sameTab:id===uid,kind:"viewer",guest:false,presence:(pr&&typeof pr==="object")?pr:{},
       updatedAt:(pr&&typeof pr.t==="number")?pr.t-serverOffset:nowMs})).filter(p=>nowMs-p.updatedAt<10*60*1000) : [];
-  const live = new Set(["me"]);
+  const live = new Set(["me"]), spots0=castSpots();
   for(const p of peers){
     if(p.sameTab || p.kind!=="viewer") continue;
     const pr=p.presence||{}; const x=validNum(pr.x,20,980), y=validNum(pr.y,20,620);
     if(x===null||y===null) continue;
     live.add(p.peer);
     const a=avatarEl(p.peer);
-    placeAv(a,{x,y,color:pr.color,name:pr.name,badge:pr.badge,lab:pr.lab,team:pr.team},String(pr.name||"참가자").slice(0,12)+(p.guest?" · 게스트":""));
+    const sp0=spots0[voteKey(pr.name||"")]; a.style.scale=sp0&&sp0.s||""; a.classList.toggle("front",!!sp0); a.classList.toggle("big",!!(sp0&&sp0.big));
+    placeAv(a,{x:sp0?sp0.x:x,y:sp0?sp0.y:y,color:pr.color,name:pr.name,badge:pr.badge,lab:pr.lab,team:pr.team},(spots0[voteKey(pr.name||"")]||{}).mute?"":String(pr.name||"참가자").slice(0,12)+(p.guest?" · 게스트":""));
     a.style.opacity = (Date.now()-p.updatedAt>120000)?.5:1;
     const first=!peerSeen.has(p.peer), seen=peerSeen.get(p.peer)||{};
     if(pr.sayAt && pr.sayAt!==seen.sayAt && typeof pr.say==="string"){ if(seen.sayAt!==undefined||Date.now()-p.updatedAt<8000) showBubble(a,pr.say.slice(0,40)); seen.sayAt=pr.sayAt; }
@@ -992,7 +1007,7 @@ function renderPeers(){
     peerSeen.set(p.peer,seen);
   }
   const spots=castSpots(), here=new Set(peers.filter(p=>!p.sameTab).map(p=>voteKey((p.presence||{}).name||""))); if(me) here.add(voteKey(me.name));
-  for(const k in spots) if(!here.has(k)){ const id="npc:"+k, L=LABS.find(l=>voteKey(l.prof)===k), a=avatarEl(id); live.add(id); a.classList.add("npc"); placeAv(a,{...spots[k],lab:L&&L.id,badge:L?"교수님":"석사과정",color:(teamOf(rosterTeam(k))||{}).color||"#c9a227",team:rosterTeam(k)},spots[k].name.slice(0,12)); castPrize(a,!!spots[k].win); }
+  for(const k in spots) if(!here.has(k)){ const id="npc:"+k, L=LABS.find(l=>voteKey(l.prof)===k), a=avatarEl(id); live.add(id); a.classList.add("npc","front"); a.style.scale=spots[k].s||""; a.classList.toggle("big",!!spots[k].big); placeAv(a,{...spots[k],lab:L&&L.id,badge:L?"교수님":"석사과정",color:(teamOf(rosterTeam(k))||{}).color||"#c9a227",team:rosterTeam(k)},spots[k].mute?"":spots[k].name.slice(0,12)); castPrize(a,!!spots[k].win); }
   for(const p of peers) if(!p.sameTab&&avEls.has(p.peer)) castPrize(avEls.get(p.peer),!!(spots[voteKey((p.presence||{}).name||"")]||{}).win);
   for(const [k,a] of avEls){ if(!live.has(k)){a.remove();avEls.delete(k);peerSeen.delete(k);} }
   // people list
@@ -1009,7 +1024,7 @@ function renderPeers(){
 }
 
 function renderMe(){
-  if(!me) return; const a=avatarEl("me"); placeAv(a,me,me.name+(tall?"":" (나)")); castPrize(a,!!(castSpots()[voteKey(me.name)]||{}).win);
+  if(!me) return; const a=avatarEl("me"), sp0=castSpots()[voteKey(me.name)]; a.style.scale=sp0&&sp0.s||""; a.classList.toggle("front",!!sp0); a.classList.toggle("big",!!(sp0&&sp0.big)); placeAv(a,me,me.name+(tall||sp0?"":" (나)")); castPrize(a,!!(castSpots()[voteKey(me.name)]||{}).win);
 }
 function renderAll(){ renderMe(); renderPeers(); if(me && me.say && Date.now()-me.sayAt<8000){ const a=avEls.get("me"); if(a && !a.querySelector(".bubble")) showBubble(a,me.say); } }
 function renderSchedule(){
@@ -1051,7 +1066,7 @@ function startGuestbook(){
     // 처음 불러온 글이 아니라 그 뒤에 올라온 글만 반짝이고 알려요
     const fresh=gbSeen?docs.filter(d=>gbSeen.get(d.id)!==d.at):[]; gbSeen=new Map(docs.map(d=>[d.id,d.at]));
     for(const d of fresh) gbNew.set(d.id,Date.now());
-    gbDocs=docs; renderGb(); const t=fresh.find(d=>!gbMine(d)); if(t) gbToast(t);
+    gbDocs=docs; renderGb(); renderScreen(); const t=fresh.find(d=>!gbMine(d)); if(t) gbToast(t);
   },err=>{clearTimeout(timer);$("gbStatus").textContent="방명록 연결이 끊겼어요. 새로고침해 주세요.";});
 }
 const gbMine=d=>d.uid===uid||d.id===uid;
@@ -1108,7 +1123,7 @@ function fillHost(){
 }
 async function saveConfig(patch,msg){
   if(!fx) return; $("hStatus").textContent="저장 중…";
-  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,teamShow:config.teamShow||null,call:config.call||null,...patch};
+  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,teamShow:config.teamShow||null,call:config.call||null,screen:config.screen||null,...patch};
   try{ await fx.set(R("config"),next); $("hStatus").textContent=msg||"저장했어요."; }
   catch(e){ $("hStatus").textContent="저장하지 못했어요. 진행자 비밀번호를 다시 확인해 주세요."; }
 }
@@ -1151,7 +1166,7 @@ function renderTeams(){
   const ts=$("topScore"); ts.hidden=!on||!me; ts.textContent="";
   for(const t of tl){ const d=document.createElement("div"), n=document.createElement("span"), b=document.createElement("b"), u=document.createElement("small"), lead=max>0&&t.score===max&&!tsVeil(); d.style.setProperty("--c",t.color); d.className=(mine&&mine.id===t.id?"mine ":"")+(lead?"lead":"");
     n.textContent=t.name; b.textContent=tsHid(t.id)?"?":t.score; u.textContent="점"; if(!tsHid(t.id)) b.append(u); const prev=lastScores.get("top"+t.id); if(prev!==undefined&&prev!==t.score) b.classList.add("bump"); lastScores.set("top"+t.id,t.score); d.append(n,b); ts.append(d); }
-  const bl=$("bigList"); bl.textContent=""; if(tsVeil()) tl.forEach(t=>{ const r=rowEl("brow",{...t,score:0},"·",0,false); r.querySelector(".pt").textContent="?"; bl.appendChild(r); }); else ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
+  renderScreen(); const bl=$("bigList"); bl.textContent=""; if(tsVeil()) tl.forEach(t=>{ const r=rowEl("brow",{...t,score:0},"·",0,false); r.querySelector(".pt").textContent="?"; bl.appendChild(r); }); else ranked.forEach((t,i)=>bl.appendChild(rowEl("brow",t,i+1,max,false)));
   const tc=$("teamChange"); if(!tc.hidden) pillRow(tc, tl.map(t=>({id:t.id,label:t.name,color:t.color})), me&&me.team, id=>setMyTeam(id));
   drawTeamBases();
   renderEntry();
@@ -1167,6 +1182,7 @@ function setMyTeam(id){
 }
 function goTeam(){
   if(!me) return; const sp=castSpots()[voteKey(me.name)]; if(sp){ onStage=true; target={x:sp.x,y:sp.y}; return; }
+  if(me.team==="mc"&&(tsNow()||castNow()||stageVotes().length)){ const i=tsCrew("mc").indexOf(voteKey(me.name)); target={x:i%2?668:332,y:300}; return; }
   if(me.team==="mc"){ const near=x=>Object.entries(presData).some(([id,p])=>id!==uid&&p&&Math.hypot(p.x-x,p.y-172)<30); target={x:[108,242,300].find(x=>!near(x))||108,y:172}; return; }
   const i=teamList().findIndex(t=>me&&t.id===me.team); if(i<0||i>7) return;
   const others=Object.entries(presData).filter(([id,p])=>id!==uid&&p&&typeof p.x==="number").map(([,p])=>p);
@@ -1274,15 +1290,53 @@ const tsVeil=()=>{ const t=tsNow(); return !!t&&t.n<t.steps.length; }; // 1위 �
 const tsHid=id=>{ const t=tsNow(); return tsVeil()&&!t.steps.slice(0,t.n).some(x=>x.teams.some(y=>y.id===id)); };
 const tsMedal=r=>["🥇","🥈","🥉"][r-1]||"", tsCrew=id=>Object.keys(roster||{}).filter(n=>roster[n]===id&&voteKey(n)===n).sort((a,b)=>a.localeCompare(b,"ko"));
 let tsStage=null, tsSeen, tsOn=false;
+// 가상 연구실 무대: 발표한 팀이 1·2·3위 단상에 차례로 올라와 함께 서요. 한 팀은 4명씩 두 줄
+function tsGeo(){
+  const t=tsNow(); if(!t) return []; const by=r=>(t.steps.find(x=>x.rank===r)||{teams:[]}).teams, on=r=>t.steps.findIndex(x=>x.rank===r)<t.n&&by(r).length>0, T=[2,1,3].flatMap(r=>by(r).length?by(r).map(x=>({...x,rank:r,on:on(r)})):[]), w=880/T.length;
+  return T.map((x,i)=>({...x,w,x:60+w*(i+.5),y:[0,122,132,138][x.rank],many:T.length>3}));
+}
+function tsSpots(){
+  const out={}; for(const g of tsGeo()) if(g.on&&g.id) tsCrew(g.id).forEach((k,i,a)=>{ const per=tall&&!g.many?3:Math.ceil(a.length/2), rows=Math.ceil(a.length/per), f=a.length-per*(rows-1), row=i<f?0:1+Math.floor((i-f)/per), n=row?per:f, j=row?(i-f)%per:i, st=Math.min(tall?96:72,(g.w-(tall?4:24))/Math.max(n,1)); out[k]={x:Math.round(g.x+(j-(n-1)/2)*st),y:Math.round(tall&&!g.many?unvy(g.y+row*67):g.y+row*78),name:k,mute:g.many}; }); return out;
+}
+function tsPodium(){
+  const g=$("plan").querySelector("#castPod"); if(!g) return; g.textContent=""; const b=vy(tall?282:260);
+  for(const p of tsGeo()){ const c=p.on&&/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#5a3c17", top=p.y+18; svgEl("rect",{x:p.x-p.w/2+2,y:top,width:p.w-4,height:b-top,rx:4,fill:p.rank===1?"#e6b85f":"#b9842f",stroke:"#fff0c2","stroke-width":1.5},g); svgEl("rect",{x:p.x-p.w/2+2,y:b-(tall?30:22),width:p.w-4,height:tall?30:22,fill:c},g);
+    svgEl("text",{x:p.x,y:b-(tall?7:6),"text-anchor":"middle",fill:"#fff8e6","font-family":"Black Han Sans, sans-serif","font-size":Math.min(tall?24:18,p.w/9)},g).textContent=p.rank+"위"+(p.on?" "+p.name+" "+p.score+"점":p.id?" ?":""); if(!p.on&&p.id) svgEl("text",{x:p.x,y:top+66,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":60},g).textContent="?";
+    if(p.on&&p.rank===1) svgEl("text",{x:p.x,y:p.y+52,"text-anchor":"middle","font-size":36},g).textContent="🏆"; }
+}
+function tsScreen(){ drawScreen(tsStage.name,tsStage.top); const g=$("plan").querySelector("#screen"); if(g){ g.style.cursor="pointer"; g.onpointerdown=e=>e.stopPropagation(); g.onclick=tsOpen; } }
+/* ---------- 무대 스크린 공유: 진행자가 띄우면(config.screen) 모두의 무대에 같은 화면이 떠요 ---------- */
+const scrNow=()=>!tsNow()&&!castNow()&&config.screen&&["score","gb","match"].includes(config.screen.k)?config.screen.k:"";
+const setScreen=k=>fx.update(R("config"),{screen:(config.screen||{}).k===k?null:{k,at:Date.now()}}).then(()=>{ $("hStatus").textContent=config.screen?"모두의 무대 스크린에 띄웠어요.":"무대 스크린에서 내렸어요."; }).catch(()=>{ $("hStatus").textContent="띄우지 못했어요. 진행자 로그인을 확인해 주세요."; });
+function renderScreen(){
+  const k=scrNow(), P=$("spane"); for(const b of document.querySelectorAll("[data-scr]")){ const on=(config.screen||{}).k===b.dataset.scr; b.classList.toggle("primary",on); b.setAttribute("aria-pressed",on); }
+  P.hidden=!k; if(!k) return; P.className="spane "+k; P.textContent="";
+  const add=(p,t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; p.append(e); return e; };
+  add(P,"strong","",{score:"🏆 점수판",gb:"📖 실시간 방명록",match:"💕 나는 연구자 · 매칭 결과"}[k]); const L=add(P,"span","sl"), none=t=>add(L,"span","sn",t);
+  if(k==="score"){ const T=teamList(), v=tsVeil(), R0=v?T:[...T].sort((a,b)=>b.score-a.score); if(!T.length) none("아직 팀이 없어요"); for(const t of R0){ const r=add(L,"span","sr"); r.style.setProperty("--c",/^#[0-9a-f]{6}$/i.test(t.color||"")?t.color:"#777777"); add(r,"i","",v?"·":1+T.filter(x=>x.score>t.score).length); add(r,"b","",t.name); add(r,"em","",v?"?":t.score+"점"); } }
+  if(k==="gb"){ if(!gbDocs.length) none("한마디를 남기면 여기에 바로 떠요"); for(const d of gbDocs.slice(0,6)){ const r=add(L,"span","sg"), T=teamOf(d.team||(checkins[d.id]||{}).team); r.style.setProperty("--c",T&&/^#[0-9a-f]{6}$/i.test(T.color||"")?T.color:"#8f6a2c"); add(r,"b","",String(d.alias||"익명").slice(0,12)); add(r,"span","",String(d.text||"").slice(0,140)); } }
+  if(k==="match"){ const G=Array.isArray(soloMatch.groups)?soloMatch.groups:[]; if(!soloMatch.revealed||!G.length) none("두구두구… 곧 결과를 공개해요"); else { G.slice(0,10).forEach((g,i)=>{ const r=add(L,"span","sr"); add(r,"i","",i+1); add(r,"b","",(g.names||[]).join(" 💕 ")); add(r,"em","",g.score+"%"); }); if(G.length>10) none("외 "+(G.length-10)+"쌍 · 누르면 모두 보여요"); } }
+}
+let lookKey=null; function lookStage(){ // 무대에서 새로 시작하면 모두의 화면이 무대로 가요. 글 쓰는 중이거나 진행자면 그대로 둬요
+  const k=[(tsNow()||{}).at,(config.call||{}).id,(config.screen||{}).at].join("|"), old=lookKey; lookKey=k; if(old===null||old===k||k==="||"||!me||canEdit||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) return;
+  $("map").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
+}
+function theater(on){ $("stageWrap").classList.toggle("theater",on); document.documentElement.style.overflow=on?"hidden":""; $("thBtn").textContent=on?"닫기":"⛶ 무대 전체 화면"; thPaint(); }
+function thPaint(){ // 전체 화면에서도 발표를 이어 갈 수 있게
+  const on=canEdit&&$("stageWrap").classList.contains("theater"), t=tsNow(), c=castNow(), L=voteList_(), next=L.find(x=>x.state==="closed"&&(!c||x.id!==c.id));
+  votePaint($("thCtl"),[on,t&&t.at,t&&t.n,c&&c.id,c&&c.state,next&&next.id,L.some(v=>v.state==="open")],()=>{ const B=$("thCtl"); if(!on) return;
+    if(t){ const n=t.steps[t.n]; if(n) B.append(vbtn(tsMedal(n.rank)+" "+tsLabel(n)+" 발표",()=>tsGo(t.n+1),"primary")); return; }
+    if(c&&c.state==="closed") B.append(vbtn("결과 발표",()=>voteShow(c.id),"primary")); else if(L.some(v=>v.state==="open")) B.append(vbtn("투표 모두 마감",voteCloseAll,"primary"));
+    else if(next) B.append(vbtn("후보 입장: "+next.title,()=>voteTry(()=>voteCall(next.id)),"primary")); });
+}
 function tsLabel(x){ return (x.teams.length>1?"공동 ":"")+x.rank+"위"; }
 function renderTeamShow(){
   const t=tsNow(), key=t?t.at+"/"+t.n:"", cur=t&&t.n?t.steps[t.n-1]:null, fresh=tsSeen!==undefined&&tsSeen!==key, up=fresh&&!!cur&&(tsSeen===t.at+"/"+(t.n-1)); tsSeen=key;
-  tsStage=t?(cur?{name:cur.teams.map(x=>x.name).join(", "),top:tsMedal(cur.rank)+" 팀전 "+tsLabel(cur)}:{name:"팀전 시상식",top:"곧 "+tsLabel(t.steps[0])+"부터 발표해요"}):null;
-  renderStage(); if(fresh) renderTeams(); tsPaint();
-  if(!fresh||!me) return;
-  const mine=cur&&cur.teams.some(x=>x.id===me.team);
-  if(mine){ const j=cur.teams.findIndex(x=>x.id===me.team), all=tsCrew(me.team), N=Math.max(all.length,2), k=all.indexOf(voteKey(me.name)), i=k<0?Math.floor(Math.random()*N):k; tsOn=true; target={x:330+600*i/(N-1),y:190+Math.min(j,2)*46}; if(up) setTimeout(()=>emote("🏆"),1500); }
-  else if(tsOn||onStage){ tsOn=onStage=false; goTeam(); }
+  tsStage=t?(cur?{name:cur.teams.map(x=>x.name).join(", "),top:tsMedal(cur.rank)+" 팀전 "+tsLabel(cur)}:{name:"팀전 시상식",top:"곧 "+tsLabel(t.steps[0])+"부터 발표해요 · 누르면 크게 보기"}):null;
+  drawPodium(); renderStage(); if(fresh) renderTeams(); tsPaint(); if(!t&&!canEdit) $("tsBoard").hidden=true;
+  if(!me) return; renderPeers(); renderMe(); if(!fresh) return;
+  const on=!!castSpots()[voteKey(me.name)]; if(on||tsOn||onStage||me.team==="mc") goTeam(); tsOn=on; if(!on) onStage=false;
+  if(up&&cur.teams.some(x=>x.id===me.team)) setTimeout(()=>emote("🏆"),1500);
   if(up){ if(cur.rank===1) fireworks(); else glitter(); setTimeout(()=>clapAll(),900); }
 }
 function tsPaint(){
@@ -1293,7 +1347,7 @@ function tsPaint(){
         for(const n of tsCrew(x.id)){ const m=document.createElement("div"), sp=document.createElement("span"); m.innerHTML=voteLook(n); sp.textContent=n; m.append(sp); w.append(m); } c.append(b,e,w); d.append(c); }
       else if(i>=0||!t){ const q=document.createElement("div"); q.className="q"; q.textContent="?"; d.append(q); }
       d.append(st); pod.append(d); } });
-  if(!canEdit){ $("tsCtl").textContent=""; return; }
+  thPaint(); if(!canEdit){ $("tsCtl").textContent=""; return; }
   $("hTsInfo").textContent=!t?"개인 시상식이 끝나면 시작하세요. 그때 점수로 순위가 정해지고, 1위를 발표할 때까지 모두의 화면에서 점수가 가려져요.":next?"발표한 순위 "+t.n+" / "+t.steps.length+". 점수를 가려 둔 상태예요.":"모두 발표했어요. 끝내기를 누르면 무대가 원래대로 돌아가요.";
   for(const [id,big] of [["hTsCtl",false],["tsCtl",true]]) votePaint($(id),[t&&t.at,t&&t.n],box=>{ const B=$(id);
     if(!t){ B.append(vbtn("팀전 시상식 시작",tsStart,"primary")); return; }
@@ -1308,7 +1362,7 @@ async function tsStart(){
   const L=teamList(), no=m=>{ $("hTsStatus").textContent=m; }; if(L.length<2) return no("팀이 두 팀 이상 있어야 해요."); if(L.every(t=>t.score===L[0].score)) return no("모든 팀 점수가 같아서 순위를 정할 수 없어요. 점수를 먼저 넣어 주세요.");
   const by={}; for(const t of L){ const r=1+L.filter(x=>x.score>t.score).length; if(r<=3) (by[r]=by[r]||[]).push({id:t.id,name:t.name,color:t.color,score:t.score}); }
   const steps=Object.keys(by).map(Number).sort((a,b)=>b-a).map(rank=>({rank,teams:by[rank]}));
-  if(await tsSave({nowOn:"teamawards",call:null,teamShow:{at:Date.now(),n:0,steps}})) tsOpen();
+  if(await tsSave({nowOn:"teamawards",call:null,screen:null,teamShow:{at:Date.now(),n:0,steps}})) $("hTsStatus").textContent="모두의 무대에서 시작했어요. 아래 무대에서 바로 볼 수 있어요.";
 }
 /* ---------- 시상: 마감하고 부르면 후보가 무대로, 발표하면 1위가 앞으로 나와 상을 받아요 ---------- */
 const castNow=()=>{ const v=config.call&&!tsNow()?voteBy(config.call.id):null; return v&&v.state!=="open"?v:null; };
@@ -1316,17 +1370,19 @@ const votePlace=v=>{ const L=voteRank(v).filter(o=>o.n>0); return L.map(o=>({...
 function podGeo(v){ // 단마다 [가운데, 윗면, 너비, 사람들]. 동점이면 단이 넓어져요
   const P=votePlace(v), G={}; for(const n of [1,2,3]){ const L=P.filter(o=>o.rank===n).slice(0,4); G[n]={L,w:Math.max(120,L.length*96),y:[0,192,206,214][n]}; } G[1].x=500; G[2].x=500-(G[1].w+G[2].w)/2; G[3].x=500+(G[1].w+G[3].w)/2; return G; }
 function castSpots(){ // {이름키:{x,y,name,win}} 마감: 후보가 한 줄에 8명, 두 줄까지. 발표: 1·2·3등이 단상에
-  const v=castNow(), out={}; if(!v) return out; const O=voteOpts(v).slice(0,16), rows=Math.ceil(O.length/8);
-  if(v.state==="shown"){ const G=podGeo(v); for(const rank of [1,2,3]) G[rank].L.forEach((o,i,a)=>{ out[o.k]={x:Math.round(G[rank].x+(i-(a.length-1)/2)*96),y:G[rank].y-12,name:o.name,win:rank===1}; }); return out; }
-  O.forEach((o,i)=>{ const r=Math.floor(i/8), n=r<rows-1?8:O.length-r*8, step=n>1?Math.min(100,600/(n-1)):0, x0=n<5?500-step*(n-1)/2:330; out[o.k]={x:Math.round(x0+step*(i%8)),y:r?238:180,name:o.name}; });
+  if(tsNow()) return tsSpots(); const v=castNow(), out={}; if(!v) return out; const O=voteOpts(v).slice(0,16), rows=Math.ceil(O.length/8);
+  if(v.state==="shown"){ const G=podGeo(v); for(const rank of [1,2,3]) G[rank].L.forEach((o,i,a)=>{ out[o.k]={x:Math.round(G[rank].x+(i-(a.length-1)/2)*96),y:G[rank].y-12,name:o.name,win:rank===1,s:G[rank].L.length>1?1:tall?1.2:1.5}; }); return out; }
+  const cols=O.length>8?Math.ceil(O.length/2):O.length, step=Math.min(150,cols>1?800/(cols-1):150), sz=Math.max(1,Math.min(1.8,step/(tall?96:78),rows>1?1.25:9));
+  O.forEach((o,i)=>{ const r=Math.floor(i/cols), n=r?O.length-cols:Math.min(cols,O.length); out[o.k]={x:Math.round(500+(i%cols-(n-1)/2)*step),y:rows>1?(r?258:178):218,name:o.name,s:sz,big:rows<2}; });
   return out;
 }
 function drawPodium(){ // 발표할 때 무대 가운데에 큰 단상
-  const g=$("plan").querySelector("#castPod"), v=castNow(), on=!!v&&v.state==="shown"&&votePlace(v).length>0; if(!g) return; g.textContent=""; [...$("plan").querySelector("#props").children].slice(0,7).forEach(e=>e.style.visibility=on?"hidden":""); if(!on) return;
-  const b=vy(248), G=podGeo(v); for(const n of [2,3,1]){ const {x,y,w}=G[n]; svgEl("rect",{x:x-w/2,y,width:w,height:b-y,rx:3,fill:n===1?"#e6b85f":"#b9842f",stroke:"#fff0c2","stroke-width":1.5},g); svgEl("text",{x,y:b-7,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":tall?28:22},g).textContent=n; }
+  if(tsNow()) return tsPodium(); const g=$("plan").querySelector("#castPod"), v=castNow(), on=!!v&&v.state==="shown"&&votePlace(v).length>0; if(!g) return; g.textContent=""; [...$("plan").querySelector("#props").children].slice(0,7).forEach(e=>e.style.visibility=on?"hidden":""); if(!on) return;
+  const b=vy(248), G=podGeo(v); for(const n of [2,3,1]){ const {x,y,w}=G[n]; svgEl("rect",{x:x-w/2,y,width:w,height:b-y,rx:3,fill:n===1?"#e6b85f":"#b9842f",stroke:"#fff0c2","stroke-width":1.5},g); svgEl("text",{x,y:b-7,"text-anchor":"middle",fill:"#3a2508","font-family":"Black Han Sans, sans-serif","font-size":tall?26:21},g).textContent=n+"등"+(G[n].L.length?" · "+G[n].L[0].n+"표":""); }
 }
-let castKey="";
+let castKey="", mcAisle=false;
 function castSync(){
+  const aisle=!!castNow()||stageVotes().length>0; if(me&&me.team==="mc"&&aisle!==mcAisle){ mcAisle=aisle; if(!onStage) goTeam(); }
   const v=castNow(), sp=castSpots(), key=v?JSON.stringify([v.id,v.state,Object.entries(sp)]):""; if(key===castKey) return; castKey=key; drawPodium(); renderStage(); renderPeers(); renderMe();
   if(!me||tsNow()) return; const p=sp[voteKey(me.name)]; if(p){ onStage=true; target={x:p.x,y:p.y}; } else if(onStage){ onStage=false; goTeam(); }
 }
@@ -1335,7 +1391,7 @@ function castScreen(v){
   const g=$("plan").querySelector("#screen"); if(g){ g.style.cursor="pointer"; g.onpointerdown=e=>e.stopPropagation(); g.onclick=()=>openVoteBoard(v.id); }
 }
 function castPrize(a,on){ a.classList.toggle("prize",on); const c=a.querySelector(".cup"); if(on&&!c){ const e=document.createElement("div"); e.className="cup"; e.textContent="🏆"; a.append(e); } else if(!on&&c) c.remove(); }
-const voteCall=id=>(config.call||{}).id===id?Promise.resolve():fx.update(R("config"),{call:{id,at:Date.now()}});
+const voteCall=id=>(config.call||{}).id===id?Promise.resolve():fx.update(R("config"),{call:{id,at:Date.now()},screen:null});
 let voteStage=null, onStage=false; const voteCame=new Set(); // 발표된 1위가 앞으로 나와요
 function voteLook(k){ // 접속 중이면 그 사람의 캐릭터, 아니면 팀 색 캐릭터
   const pr=[me,...Object.values(presData||{})].find(p=>p&&p.name&&voteKey(p.name)===k), L=LABS.find(l=>voteKey(l.prof)===k), col=(labOf(pr&&pr.lab)||L||teamOf(pr?pr.team:rosterTeam(k))||{}).color;
@@ -1378,7 +1434,7 @@ function voteList(box,v,big){
     } });
 }
 function renderVote(){
-  if(voteHold) return; const L=voteList_(); voteComeOut(); castSync(); renderStage(); $("voteBar").hidden=!L.length||!me;
+  if(voteHold) return; const L=voteList_(); voteComeOut(); castSync(); renderScreen(); thPaint(); renderStage(); $("voteBar").hidden=!L.length||!me;
   if(!L.length) $("voteBoard").hidden=true;
   else {
     const todo=L.filter(v=>v.state==="open"&&!votePicked(v)); if(!voteBy(voteSel)) voteSelect((todo[0]||L[0]).id); const v=voteBy(voteSel), opens=L.filter(x=>x.state==="open");
@@ -1423,6 +1479,7 @@ const voteTry=async(f,ok="")=>{ try{ await f(); $("hVoteStatus").textContent=ok;
 function voteStart(items){ // [{title,desc,prep}] 를 한꺼번에 열어요
   const t=Date.now(), busy=new Set(voteList_().filter(v=>v.state!=="shown").map(v=>v.prep||v.title)), up={}; let n=0;
   for(const [i,x] of items.entries()) if(!busy.has(x.prep||x.title)){ up["v"+t+"_"+String(i).padStart(2,"0")]={title:x.title,desc:x.desc||null,prep:x.prep||null,state:"open",at:t+i}; n++; }
+  if(n&&config.screen) voteTry(()=>fx.update(R("config"),{screen:null}));
   if(!n){ $("hVoteStatus").textContent="이미 열려 있는 투표예요."; return Promise.resolve(false); }
   const old=voteList_().filter(v=>v.state==="shown"&&items.some(x=>x.prep&&x.prep===v.prep)), all={}; // 같은 상을 다시 열면 지난 결과는 치워요
   for(const [k,x] of Object.entries(up)) all["rounds/"+k]=x; for(const v of old) for(const p of ["rounds","options","ballots"]) all[p+"/"+v.id]=null;
@@ -1439,9 +1496,9 @@ function voteEnd(L){ if(L.some(v=>v.state!=="shown")&&!confirm("아직 발표하
 function openVoteBoard(id){ if(!voteList_().length) return; boardSel=id; if(canEdit&&(voteBy(id)||{}).state==="closed") voteTry(()=>voteCall(id)); $("voteBoard").hidden=false; renderVote(); $("vbClose").focus(); }
 function renderHostVote(){
   const L=voteList_(), now=$("hVoteNow"), P=Object.entries(votePrep||{}).filter(([,v])=>v&&v.title), live=new Set(L.filter(v=>v.state!=="shown").map(v=>v.prep)), rest=P.filter(([id,v])=>!v.won&&!live.has(id));
-  votePaint(now,L.map(v=>[v.id,v.title,v.state,voteOpts(v)]),()=>{ if(!L.length) return;
+  votePaint(now,[(config.call||{}).id,L.map(v=>[v.id,v.title,v.state,voteOpts(v)])],()=>{ if(!L.length) return;
     const r=document.createElement("div"); r.className="row"; if(L.some(v=>v.state==="open")) r.append(vbtn("모두 마감",voteCloseAll,"primary")); r.append(vbtn("크게 보기",()=>openVoteBoard("all")),vbtn("모두 끝내기",()=>voteEnd(voteList_()))); now.append(r);
-    for(const v of L){ const d=document.createElement("div"), t=document.createElement("span"), m=document.createElement("small"); d.className="vrow"; t.textContent=v.title; m.dataset.v=v.id; t.append(m); d.append(t,...voteButtons(v),vbtn("크게",()=>openVoteBoard(v.id)),vbtn("끝내기",()=>voteEnd([v])));
+    for(const v of L){ const d=document.createElement("div"), t=document.createElement("span"), m=document.createElement("small"); d.className="vrow"; t.textContent=v.title; m.dataset.v=v.id; t.append(m); if(v.state==="closed"&&(config.call||{}).id!==v.id) d.append(t,vbtn("후보 입장",()=>voteTry(()=>voteCall(v.id)),"primary"),vbtn("다시 열기",()=>voteTry(()=>fx.update(R("vote/rounds/"+v.id),{state:"open"})))); else d.append(t,...voteButtons(v)); d.append(vbtn("크게",()=>openVoteBoard(v.id)),vbtn("끝내기",()=>voteEnd([v])));
       const O=voteOpts(v); if(v.state!=="shown"&&O.length){ const q=document.createElement("details"), y=document.createElement("summary"); y.textContent="후보 "+O.length+"명 보기 · 지우기"; q.open=voteOpen.has(v.id); q.ontoggle=()=>{ q.open?voteOpen.add(v.id):voteOpen.delete(v.id); }; q.append(y);
         for(const o of O){ const e=document.createElement("div"), x=document.createElement("span"), b=document.createElement("button"); e.className="vrow"; x.textContent=o.name; b.type="button"; b.className="vx"; b.textContent="후보 지우기"; b.setAttribute("aria-label",o.name+" 후보 지우기");
           b.onclick=()=>{ if(confirm("‘"+o.name+"’ 후보를 지울까요? 이 후보에게 간 표도 빠져요.")) voteTry(()=>fx.set(R("vote/options/"+v.id+"/"+o.k),null),"후보를 지웠어요."); }; e.append(x,b); q.append(e); } d.append(q); }
@@ -1627,7 +1684,10 @@ function wire(){
     if(ok){ $("hostKey").value=""; $("hostLoginStatus").textContent=""; becomeHost(); }
     else { $("hostLoginStatus").textContent="비밀번호가 맞지 않아요. Firebase 데이터 탭의 secret › hostKey 값과 같은지 확인해 주세요."; } };
   $("bigBoardBtn").onclick=()=>{ $("bigBoard").hidden=false; $("bigClose").focus(); };
-  $("gbBig").onclick=$("gbMore").onclick=$("hGbBig").onclick=()=>openGbWall();
+  $("gbBig").onclick=$("gbMore").onclick=()=>openGbWall();
+  for(const b of document.querySelectorAll("[data-scr]")) b.onclick=()=>setScreen(b.dataset.scr);
+  $("spane").onpointerdown=e=>e.stopPropagation(); $("spane").onclick=e=>{ e.stopPropagation(); const k=scrNow(); if(k==="score"){ $("bigBoard").hidden=false; $("bigClose").focus(); } else if(k==="gb") openGbWall(); else if(k==="match"&&soloMatch.revealed) openMatchBoard(); };
+  $("thBtn").onclick=()=>theater(!$("stageWrap").classList.contains("theater"));
   $("vbClose").onclick=()=>{ $("voteBoard").hidden=true; };
   $("voteAdd").onsubmit=addVoteOption;
   $("hVoteGo").onclick=async()=>{ const t=voteTitleInput(); if(t&&await voteStart([{title:t}])) $("hVoteTitle").value=""; };
@@ -1647,7 +1707,6 @@ function wire(){
   $("hSoloReveal").onclick=()=>{ const has=Array.isArray(soloMatch.groups)&&soloMatch.groups.length>0;
     if(!soloMatch.revealed && !has){ $("hSoloStatus").textContent="먼저 ‘매칭 계산’을 눌러 주세요."; return; }
     hostSolo({revealed:!soloMatch.revealed}, soloMatch.revealed?"결과를 숨겼어요.":"결과를 공개했어요!"); };
-  $("hSoloBig").onclick=()=>openMatchBoard();
   $("hSoloBest").onclick=async()=>{ const g=(soloMatch.groups||[])[0]; if(!g){ $("hSoloStatus").textContent="먼저 매칭을 계산해 주세요."; return; }
     if(!confirm((g.names||[]).join(", ")+"의 팀에 각각 +20점을 줄까요?")) return; for(const id of g.m) await addScoreFor(id,20); $("hSoloStatus").textContent="궁합 1위 커플의 팀에 +20점씩 줬어요."; };
   $("hSoloWorst").onclick=async()=>{ const gs=soloMatch.groups||[]; if(gs.length<2){ $("hSoloStatus").textContent="매칭된 커플이 두 쌍 이상이어야 해요."; return; }
@@ -1656,14 +1715,14 @@ function wire(){
   $("hSoloReset").onclick=async()=>{ if(!confirm("매칭 결과와 모든 성향 답변을 지울까요?")) return;
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("tsBoard").hidden=true; $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!document.querySelector(".bigboard:not([hidden])")) theater(false); $("tsBoard").hidden=true; $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
   $("glitBtn").onclick=()=>throwGlitter(false); let clapT=0; $("clapBtn").onclick=()=>{ const n=Date.now(); if(n-clapT<350) return; clapT=n; emote("👏"); }; $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
   $("hTeamN").onchange=()=>{ hostTeamDraft=Number($("hTeamN").value)||0; fillTeamHost(); };
   $("hTeamSave").onclick=()=>saveTeams();
   $("hScoreReset").onclick=()=>{ if(confirm("모든 팀 점수를 0으로 바꿀까요? 되돌릴 수 없어요.")) resetScores(); };
-  $("hNow").onchange=()=>saveConfig({nowOn:$("hNow").value||null,...($("hNow").value==="awards"?{}:{call:null})},"진행 중 코너를 바꿨어요.");
+  $("hNow").onchange=()=>saveConfig({nowOn:$("hNow").value||null,screen:null,...($("hNow").value==="awards"?{}:{call:null})},"진행 중 코너를 바꿨어요.");
 }
 
 /* ---------- boot ---------- */
@@ -1692,14 +1751,14 @@ async function boot(){
   fx.onValue(R(".info/serverTimeOffset"), s=>{ serverOffset = s.val()||0; });
   fx.onValue(R(".info/connected"), s=>{ const c=!!s.val(); $("liveChip").classList.toggle("live",c); if(c&&me){ armPresence(); sendPresence(true); } });
   const timer=setTimeout(()=>{ $("gateNote").textContent="입장 정보를 아직 불러오지 못했어요. 잠시만 기다려 주세요."; },10000);
-  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); renderTeamShow(); castSync(); if(canEdit)fillHost();
+  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); renderTeamShow(); castSync(); renderScreen(); if(canEdit) renderHostVote(); lookStage(); if(canEdit)fillHost();
       if(saved && !me && (isOpen()||canEdit)) enterLab(saved); },
     ()=>{ clearTimeout(timer); failGate("입장 정보를 읽을 수 없어요. 데이터베이스 규칙을 확인해 주세요."); });
   fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); applyRoster(); }, ()=>{});
   fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); }, ()=>{});
   fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); }, ()=>{});
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
-  fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); }, ()=>{});
+  fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); renderScreen(); }, ()=>{});
   fx.onValue(R("buzz"), s=>{ buzz=s.val()||{}; renderBuzz(); }, ()=>{});
   fx.onValue(R("vote/rounds"), s=>onVoteRounds(s.val()), ()=>{});
   fx.onValue(R("vote/options"), s=>{ voteO=s.val()||{}; renderVote(); }, ()=>{});
