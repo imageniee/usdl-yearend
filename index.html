@@ -318,6 +318,15 @@ body{background:radial-gradient(60% 420px at 50% 0,rgba(236,178,80,.34),transpar
 .balboard .balo{min-height:min(300px,34vh);padding:2vh 2vw}.balboard .balo>.l{font-size:clamp(36px,6vw,92px)}.balboard .balo>.x{font-size:clamp(15px,2.3vw,36px)}.balboard.res .balo{min-height:0;padding:1.4vh 2vw}.balboard .balo>.m{font-size:clamp(18px,2.2vw,34px)}.balboard .balo>.m:empty{display:none}.balboard.res .balo>.l{font-size:clamp(26px,3.4vw,52px)}.balboard.res .balo>.x{font-size:clamp(13px,1.5vw,24px)}
 .balfoot{display:flex;flex-direction:column;align-items:center;gap:min(18px,2vh);text-align:center;color:#f8efd9;font-size:clamp(16px,2vw,30px)}.balboard .balres{height:clamp(50px,9vh,100px);font-size:clamp(18px,3.4vw,52px)}.balboard .balteams>span{font-size:clamp(14px,1.9vw,28px)}.balrank{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 1.4em;font-size:.76em}.balrank span{white-space:nowrap}.balrank span:first-child{color:#ffe7a8;font-weight:700}.balboard.res{gap:min(16px,1.6vh)}.balboard.res h2{font-size:min(clamp(26px,4.4vw,60px),7.5vh)}.balfoot strong{color:#ffe7a8;font:400 1.35em/1.2 var(--display)}
 @media (max-width:560px){.balboard .balo>.m{font-size:15px}.balres{font-size:15px}}
+.drwin{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}.drwin>span{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.35em .9em;border:2px solid #ffe7a8;border-radius:14px;background:linear-gradient(#5a3a12,#2c1b08);color:#ffe7a8;font:400 clamp(26px,8vw,40px)/1.2 var(--display);white-space:nowrap}.drwin.roll>span{min-width:7em;border-color:rgba(255,231,168,.45);color:#f8efd9}
+.drwin>.me{background:linear-gradient(#ffe7a8,#d9a441);color:#2c1b08}.drwin>span>i{font-style:normal;font-size:.72em;opacity:.8}.drwin.many>span{font-size:17px;border-width:1px;border-radius:9px}
+.balboard .drwin{width:min(1400px,100%);gap:min(22px,2.4vh)}.balboard .drwin>span{font-size:min(clamp(36px,9vw,130px),20vh)}.balboard .drwin.few>span{font-size:min(clamp(28px,5vw,76px),11vh)}.balboard .drwin.many{gap:min(10px,1.1vh)}.balboard .drwin.many>span{font-size:min(clamp(15px,1.9vw,30px),3.6vh)}
+.drchips{display:flex;flex-wrap:wrap;gap:6px}.drchips button{border:1px solid var(--line);border-radius:999px;background:#2c1b08;color:#ffe7a8;font:inherit;font-size:14px;padding:6px 12px;min-height:36px;cursor:pointer}.drchips button[aria-pressed=true]{opacity:.5;text-decoration:line-through}.drlog{margin:8px 0}.drlog b{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+@media (min-width:1000px){.wrap.hostlay{max-width:1500px}.hostlay .lab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.hostlay .host{grid-column:1;grid-row:1}.hostlay .hgrid{grid-template-columns:minmax(0,1fr);padding:0 14px 16px}.hostlay #stageWrap:not(.theater){grid-column:2;grid-row:1;position:sticky;top:88px}.hostlay .rail{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}:root:has(.wrap.hostlay) .drapes{width:calc((100vw - 1520px)/2 + 26px)}}@media (max-width:1660px){:root:has(.wrap.hostlay) .drapes{display:none}}
+.scrhint{display:none}.screenonly{overflow:hidden}.screenonly .wrap>:not(.topscore):not(.lab):not(.buzzbar),.screenonly .rail,.screenonly .host,.screenonly .thbar,.screenonly .balctl,.screenonly .buzzbtn,.screenonly .av.me,.screenonly #gbToast{display:none!important}
+.screenonly .topscore{position:fixed;top:0;left:0;right:0;margin:0;z-index:45;border-radius:0;height:86px;box-sizing:border-box}.screenonly .topscore .mine{border-color:transparent}.screenonly #stageWrap.theater{top:86px;z-index:40}.screenonly #stageWrap.theater .mapbox{width:min(100vw,calc((100vh - 100px)*1.5625))}
+.screenonly .buzzbar:not([hidden]){position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:56;width:max-content;max-width:94vw;font-size:clamp(18px,2vw,30px);background:#1a1209;box-shadow:0 0 0 3px #ffe7a8}
+.screenonly .scrhint{display:block;position:fixed;right:14px;bottom:14px;z-index:60;padding:8px 14px;border-radius:999px;background:#1a1209;border:1px solid var(--line);color:#ffe7a8;font-size:15px}.screenonly:fullscreen .scrhint,.screenonly .scrhint.off{display:none}
 .votebar{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:radial-gradient(70% 160px at 50% 0,rgba(236,178,80,.3),transparent),#1a1209;box-shadow:0 0 0 5px rgba(230,184,95,.12);display:flex;flex-direction:column;gap:12px}
 .vhead small{display:block;color:var(--muted);font-size:14px}.vhead b{font:400 26px/1.25 var(--display);color:#fff0c2}
 .vopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
@@ -400,6 +409,12 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
     <div class="balopts" id="balOpts"></div>
     <p class="note" id="balNote" role="status"></p>
   </section>
+  <section class="balbar drawbar" id="drawBar" aria-labelledby="drTitle" hidden>
+    <div class="baltop"><small>🎁 선물 랜덤 추첨</small></div>
+    <b class="balq" id="drTitle"></b>
+    <div class="drwin" id="drWin" aria-live="polite"></div>
+    <p class="note" id="drNote" role="status"></p>
+  </section>
   <div class="banner buzzbar" id="buzzBar" hidden>
     <div class="order"><b>✋ 손들기</b><span class="note" id="buzzNote"></span><span id="buzzOrder" class="order"></span></div>
     <button class="buzzbtn" id="buzzBtn" type="button">✋ 손들기!</button>
@@ -462,6 +477,12 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
       <div class="hgrid">
         <div class="hcol">
           <section class="hsec">
+            <h4>큰 스크린</h4>
+            <p class="note">현장 스크린에는 버튼 없이 시상식장만 나오는 창을 띄우세요. 여기서 누르는 대로 따라 바뀌어요.</p>
+            <div class="row"><button class="btn primary" id="hScreen" type="button">🖥 큰 스크린 창 열기</button></div>
+            <span class="status" id="hScreenStatus" role="status"></span>
+          </section>
+          <section class="hsec">
             <h4>진행 순서</h4>
             <label class="f" for="hNow">지금 진행 중인 코너<select id="hNow"></select></label>
             <div class="row">
@@ -501,6 +522,18 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
               <label class="f" for="hBalPts">맞힌 팀 점수<select id="hBalPts"><option value="5">+5점</option><option value="10" selected>+10점</option><option value="15">+15점</option><option value="20">+20점</option></select></label></div>
             <div class="row" id="hBalCtl"></div>
             <span class="status" id="hBalStatus" role="status"></span>
+          </section>
+          <section class="hsec">
+            <h4>선물 랜덤 추첨</h4>
+            <p class="note" id="hDrInfo"></p>
+            <label class="f" for="hDrGift">선물 이름<input type="text" id="hDrGift" maxlength="30" autocomplete="off"></label>
+            <div class="row"><label class="f" for="hDrSrc" style="flex:1;min-width:0">뽑을 사람<select id="hDrSrc"><option value="today">오늘 입장한 사람</option><option value="on">지금 접속한 사람</option><option value="all">명단 전체</option></select></label>
+              <label class="f" for="hDrN">뽑는 수<select id="hDrN"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="5">5명</option><option value="10">10명</option><option value="all">전원에게 번호</option></select></label></div>
+            <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="hDrOnce" checked>이미 뽑힌 사람은 빼기</label>
+            <div class="row" id="hDrCtl"></div>
+            <span class="status" id="hDrStatus" role="status"></span>
+            <details class="prep"><summary>추첨에서 뺄 사람 고르기</summary><p class="note">이름을 누르면 빠지고, 다시 누르면 들어가요.</p><div class="drchips" id="hDrPool"></div></details>
+            <details class="prep" open><summary>뽑힌 사람</summary><p class="note">자리에 없으면 이름을 눌러 취소하고 다시 뽑으세요.</p><div id="hDrLog"></div></details>
           </section>
           <section class="hsec">
             <h4>투표</h4>
@@ -671,6 +704,13 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
   <div class="balfoot" id="bbFoot"></div>
   <div class="row balctl"><span class="row" id="bbCtl"></span><button class="btn" id="bbClose" type="button">닫기</button></div>
 </div>
+<div class="bigboard balboard" id="drawBoard" hidden>
+  <div class="baltop"><small>🎁 선물 랜덤 추첨</small></div>
+  <h2 id="dbTitle"></h2>
+  <div class="drwin" id="dbWin"></div>
+  <div class="balfoot" id="dbFoot"></div>
+  <div class="row balctl"><span class="row" id="dbCtl"></span><button class="btn" id="dbClose" type="button">닫기</button></div>
+</div>
 <div class="bigboard" id="matchBoard" hidden>
   <h2>💕 나는 연구자 · 매칭 결과</h2>
   <div class="biglist" id="matchList"></div>
@@ -795,8 +835,12 @@ function drawScreen(name,top){
 /* ---------- state ---------- */
 let fx=null, uid=null, canEdit=false, presData={}, serverOffset=0, claiming=false;
 const R=(p)=>fx.ref(fx.db,p);
-function pres(patch){ if(!fx||!uid) return Promise.resolve(); return fx.update(R("presence/"+uid),{...patch,t:fx.serverTimestamp()}).catch(()=>{}); }
-function armPresence(){ if(fx&&uid) fx.onDisconnect(R("presence/"+uid)).remove().catch(()=>{}); }
+// ?screen=1: 현장 스크린 전용 창. 입장하지 않고 보기만 해요(접속·입장 기록을 쓰지 않아요)
+const SCREEN=new URLSearchParams(location.search).has("screen");
+function enterScreen(){ document.documentElement.classList.add("screenonly"); me={name:"📺",badge:"",color:"#777777",lab:null,team:null,x:-300,y:-300}; show("labView"); theater(true); renderTeams(); renderBuzz(); renderVote(); renderAll();
+  const h=document.createElement("div"); h.className="scrhint"; h.textContent="화면을 한 번 누르면 전체 화면이 돼요"; document.body.append(h); setTimeout(()=>h.classList.add("off"),15000); addEventListener("click",()=>{ h.classList.add("off"); if(!document.fullscreenElement&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); }); }
+function pres(patch){ if(!fx||!uid||SCREEN) return Promise.resolve(); return fx.update(R("presence/"+uid),{...patch,t:fx.serverTimestamp()}).catch(()=>{}); }
+function armPresence(){ if(fx&&uid&&!SCREEN) fx.onDisconnect(R("presence/"+uid)).remove().catch(()=>{}); }
 let config = {};            // config/event
 let me = null;              // {name,color,badge,x,y}
 let target = null, keys = new Set(), lastSent = 0;
@@ -877,7 +921,7 @@ async function enterLab(prof){
   me = {...prof, x:SPAWN.x, y:SPAWN.y};
   ssSet("usdl-me3", JSON.stringify(prof));
   show("labView");
-  renderTeams(); renderPersonal(); renderSolo(); renderBuzz(); renderVote(); renderGb(); renderBal(); setTimeout(goTeam, 400);
+  renderTeams(); renderPersonal(); renderSolo(); renderBuzz(); renderVote(); renderGb(); renderBal(); renderDraw(); setTimeout(goTeam, 400);
   armPresence();
   sendPresence(true);
   renderAll();
@@ -1181,7 +1225,7 @@ function fillHost(){
 }
 async function saveConfig(patch,msg){
   if(!fx) return; $("hStatus").textContent="저장 중…";
-  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,teamShow:config.teamShow||null,call:config.call||null,screen:config.screen||null,bal:config.bal||null,...patch};
+  const next={openAt:config.openAt||null,place:config.place||"",nowOn:config.nowOn||null,forceOpen:!!config.forceOpen,closed:!!config.closed,teamShow:config.teamShow||null,call:config.call||null,screen:config.screen||null,bal:config.bal||null,draw:config.draw||null,...patch};
   try{ await fx.set(R("config"),next); $("hStatus").textContent=msg||"저장했어요."; }
   catch(e){ $("hStatus").textContent="저장하지 못했어요. 진행자 비밀번호를 다시 확인해 주세요."; }
 }
@@ -1405,6 +1449,46 @@ function balHost(b){ const done=(config.bal||{}).done||{}, sel=$("hBalQ"), idle=
 }
 function balTick(){ const b=balNow(), s=b&&BAL_SEC[b.k]?Math.max(0,Math.ceil(BAL_SEC[b.k]-(balClock()-b.at)/1000)):null, t=s===null?"":s?s+"초":"시간 끝!"; for(const id of ["balTime","bbTime"]){ const e=$(id); if(e.textContent!==t) e.textContent=t; e.classList.toggle("low",s!==null&&s<=5); } }
 
+/* ---------- 선물 랜덤 추첨 ---------- */
+// config.draw {cur:{id,g:선물,w:{0:이름..},num:번호 배정,pool:[이름..],at},log:{id:{g,w,num,at}},off:{이름키:true}}. 결과는 DR_ROLL 동안 굴린 뒤 모두에게 동시에 보여요
+const DR_ROLL=4500; let drBig=false, drSeen, drTimer=0, drBusy=false;
+const drData=()=>config.draw||{}, drNow=()=>{ const c=drData().cur; return c&&c.id&&c.w?c:null; }, drNames=c=>Object.keys(c.w||{}).sort((a,b)=>a-b).map(i=>[Number(i)+1,String(c.w[i])]), drRolling=c=>!!c&&balClock()-c.at<DR_ROLL;
+const drLogs=d=>Object.entries((d||{}).log||{}).filter(([,l])=>l).map(([id,l])=>({id,...l})).sort((a,b)=>b.at-a.at);
+function drRand(n){ const m=Math.floor(4294967296/n)*n, a=new Uint32Array(1); do crypto.getRandomValues(a); while(a[0]>=m); return a[0]%n; } // 치우침 없는 무작위
+function drShuffle(L){ L=[...L]; for(let i=L.length-1;i>0;i--){ const j=drRand(i+1); [L[i],L[j]]=[L[j],L[i]]; } return L; }
+function drPeople(){ const s=$("hDrSrc").value, M=new Map(), N=s==="today"?logPeople(dayOf(Date.now())).map(p=>p.n):s==="on"?Object.values(presData||{}).filter(p=>p&&p.name).map(p=>p.name):Object.keys(roster||{}).filter(n=>voteKey(n)===n); for(const n of N){ const k=voteKey(n); if(k&&!M.has(k)) M.set(k,String(n).slice(0,20)); } return [...M].map(([k,n])=>({k,n})).sort((a,b)=>a.n.localeCompare(b.n,"ko")); }
+function drPool(d){ const off=d.off||{}, won=new Set($("hDrOnce").checked?drLogs(d).flatMap(l=>drNames(l).map(x=>voteKey(x[1]))):[]); return drPeople().filter(p=>!off[p.k]&&!won.has(p.k)); }
+async function drWrite(f,msg){ if(drBusy) return; drBusy=true; try{ const m=await f(); $("hDrStatus").textContent=m||msg||""; }catch(e){ $("hDrStatus").textContent="저장하지 못했어요. 진행자 로그인을 확인하고 다시 눌러 주세요."; } drBusy=false; renderDraw(); }
+const drGo=()=>drWrite(async()=>{ const id="d"+Date.now(), v=$("hDrN").value, typed=$("hDrGift").value.trim(); let empty=false;
+  const r=await fx.runTransaction(R("config/draw"),d=>{ d=d||{}; if(d.cur&&drRolling(d.cur)) return; const P=drPool(d); if(!P.length){ empty=true; return; } empty=false; const n=v==="all"?P.length:Math.min(Number(v)||1,P.length), at=balClock(), w=Object.fromEntries(drShuffle(P).slice(0,n).map((p,i)=>["n"+i,p.n]));
+    const e={g:typed||(v==="all"?"선물 번호":"선물 "+(drLogs(d).length+1)),w:Object.fromEntries(Object.entries(w).map(([k,x])=>[k.slice(1),x])),num:v==="all"||null,at}; return {...d,cur:{id,...e,pool:drShuffle(P).slice(0,40).map(p=>p.n)},log:{...(d.log||{}),[id]:e}}; });
+  if(empty) return "뽑을 사람이 없어요."; if(r.committed) $("hDrGift").value=""; });
+const drCancel=(l,i,n)=>{ if(confirm(n+"님 당첨을 취소할까요? 다시 추첨 대상에 들어가요.")) drWrite(async()=>{ const c=drNow(), u={["log/"+l.id+"/w/"+(i-1)]:null}; if(Object.keys(l.w).length<2) u["log/"+l.id]=null, delete u["log/"+l.id+"/w/"+(i-1)]; if(c&&c.id===l.id){ if(Object.keys(c.w).length<2) u.cur=null; else u["cur/w/"+(i-1)]=null; } await fx.update(R("config/draw"),u); },n+"님 당첨을 취소했어요."); };
+function drClose(){ drBig=false; if($("stageWrap").classList.contains("theater")) theater(false); renderDraw(); }
+function drPaint(box,c,roll,frame){ const N=drNames(c), mine=me?voteKey(me.name):""; box.classList.toggle("roll",roll); box.classList.toggle("few",!roll&&N.length>1&&N.length<=10); box.classList.toggle("many",!roll&&N.length>10);
+  if(roll){ if(!box._r){ box._r=true; box._k=null; box.replaceChildren(document.createElement("span")); box.setAttribute("aria-busy","true"); } const P=Object.values(c.pool||{}); box.firstChild.textContent=P.length?P[frame%P.length]:"…"; return; }
+  if(box._r){ box._r=false; box._k=null; box.removeAttribute("aria-busy"); } votePaint(box,[c.id,N,mine],B=>{ for(const [i,n] of N){ const e=document.createElement("span"); if(mine&&voteKey(n)===mine) e.className="me"; if(c.num){ const k=document.createElement("i"); k.textContent=i+"번"; e.append(k); } e.append(n); B.append(e); } }); }
+function renderDraw(){
+  const c=drNow(), b=balNow(), roll=drRolling(c), th=$("stageWrap").classList.contains("theater"); if(!c) drBig=false;
+  $("drawBar").hidden=!c||!me; $("drawBoard").hidden=!c||!(drBig||(th&&!(b&&b.at>c.at)));
+  if(c){ const f=Math.floor((balClock()-c.at)/90), N=drNames(c), hit=me&&N.find(x=>voteKey(x[1])===voteKey(me.name));
+    for(const x of ["drTitle","dbTitle"]) $(x).textContent=c.g||"선물"; drPaint($("drWin"),c,roll,f); drPaint($("dbWin"),c,roll,f);
+    $("drNote").textContent=roll?"누가 뽑힐까요?":hit?(c.num?"🎁 내 선물은 "+hit[0]+"번이에요!":"🎉 축하해요! 내가 뽑혔어요. 앞으로 나와 주세요."):c.num?"":"뽑힌 분은 앞으로 나와 주세요.";
+    votePaint($("dbFoot"),[c.id,roll,N.length],B=>B.append(balLine(roll?"두구두구두구…":c.num?"내 번호의 선물을 받아 가세요!":"축하합니다!")));
+    if(roll&&drSeen!==c.id+"r"){ drSeen=c.id+"r"; if(me&&!canEdit&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) $("drawBar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}); }
+    if(!roll){ if(drSeen===c.id+"r"&&me){ fireworks(); glitter(); } drSeen=c.id; }
+    if(roll&&!drTimer) drTimer=setInterval(()=>{ if(!drRolling(drNow())){ clearInterval(drTimer); drTimer=0; } renderDraw(); },90); }
+  if(canEdit) drHost(c,roll);
+}
+function drHost(c,roll){ const d=drData(), P=drPeople(), pool=drPool(d), off=d.off||{}, v=$("hDrN").value, L=drLogs(d).filter(l=>!(roll&&l.id===c.id));
+  const info=roll?"추첨 중이에요…":"지금 추첨 대상 "+pool.length+"명"; if($("hDrInfo").textContent!==info) $("hDrInfo").textContent=info; $("hDrGift").placeholder=v==="all"?"비우면 ‘선물 번호’":"비우면 ‘선물 "+(drLogs(d).length+1)+"’";
+  for(const [id,big] of [["hDrCtl",false],["dbCtl",true]]) votePaint($(id),[c&&c.id,roll,pool.length>0,v,big],B=>{ const x=vbtn(v==="all"?"🎁 전원 번호 뽑기":"🎁 "+(c&&big?"다음 선물 ":"")+v+"명 뽑기",drGo,"primary"); x.disabled=roll||!pool.length; B.append(x);
+    if(c&&!big){ B.append(vbtn("📺 큰 화면",()=>{ drBig=true; renderDraw(); })); const y=vbtn("추첨 화면 내리기",()=>drWrite(()=>fx.update(R("config/draw"),{cur:null}))); y.disabled=roll; B.append(y); } });
+  votePaint($("hDrPool"),[P,off],B=>{ if(!P.length) B.textContent="아직 아무도 없어요."; for(const p of P){ const x=vbtn(p.n,()=>drWrite(()=>fx.update(R("config/draw/off"),{[p.k]:off[p.k]?null:true}))); x.className=""; x.setAttribute("aria-pressed",!!off[p.k]); B.append(x); } });
+  votePaint($("hDrLog"),[L,roll],B=>{ if(!L.length){ const p=document.createElement("p"); p.className="note"; p.textContent="아직 없어요."; B.append(p); return; } for(const l of L){ const r=document.createElement("div"), t=document.createElement("b"), h=document.createElement("div"); r.className="drlog"; h.className="drchips"; t.textContent=l.g; for(const [i,n] of drNames(l)) h.append(vbtn((l.num?i+"번 ":"")+n+" ✕",()=>drCancel(l,i,n))); r.append(t,h); B.append(r); }
+    const z=vbtn("추첨 기록 모두 지우기",()=>{ if(confirm("뽑힌 사람 기록을 모두 지울까요? 되돌릴 수 없어요.")) drWrite(()=>fx.update(R("config/draw"),{cur:null,log:null}),"추첨 기록을 지웠어요."); },"warn"); z.disabled=roll; B.append(z); });
+}
+
 /* ---------- 현장 투표: 여러 개를 동시에 열 수 있고, 후보도 참가자가 추가해요 ---------- */
 // vote/rounds/{id} {title,desc,prep,state:open|closed|shown,at}, vote/options/{id}/{이름키} {name,at}, vote/ballots/{id}/{uid} {c:이름키}
 let voteRs={}, voteO={}, voteB={}, votePrep={}, voteSubs={}, voteMine={}, voteAdds={}, voteStates=null, voteSel=null, boardSel="all", voteHold=false; const voteOpen=new Set();
@@ -1476,7 +1560,7 @@ let lookKey=null; function lookStage(){ // 무대에서 새로 시작하면 모�
   const k=[(tsNow()||{}).at,(config.call||{}).id,(config.screen||{}).at].join("|"), old=lookKey; lookKey=k; if(old===null||old===k||k==="||"||!me||canEdit||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) return;
   $("map").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
 }
-function theater(on){ $("stageWrap").classList.toggle("theater",on); document.documentElement.style.overflow=on?"hidden":""; $("thBtn").textContent=on?"닫기":"⛶ 무대 전체 화면"; thPaint(); renderBal(); }
+function theater(on){ if(SCREEN) on=true; $("stageWrap").classList.toggle("theater",on); document.documentElement.style.overflow=on?"hidden":""; $("thBtn").textContent=on?"닫기":"⛶ 무대 전체 화면"; thPaint(); renderBal(); renderDraw(); }
 function thPaint(){ // 전체 화면에서도 발표를 이어 갈 수 있게
   const on=canEdit&&$("stageWrap").classList.contains("theater"), t=tsNow(), c=castNow(), L=voteList_(), next=L.find(x=>x.state==="closed"&&(!c||x.id!==c.id));
   votePaint($("thCtl"),[on,t&&t.at,t&&t.n,c&&c.id,c&&c.state,next&&next.id,L.some(v=>v.state==="open")],()=>{ const B=$("thCtl"); if(!on) return;
@@ -1517,7 +1601,7 @@ async function tsStart(){
   const L=teamList(), no=m=>{ $("hTsStatus").textContent=m; }; if(L.length<2) return no("팀이 두 팀 이상 있어야 해요."); if(L.every(t=>t.score===L[0].score)) return no("모든 팀 점수가 같아서 순위를 정할 수 없어요. 점수를 먼저 넣어 주세요.");
   const by={}; for(const t of L){ const r=1+L.filter(x=>x.score>t.score).length; if(r<=3) (by[r]=by[r]||[]).push({id:t.id,name:t.name,color:t.color,score:t.score}); }
   const steps=Object.keys(by).map(Number).sort((a,b)=>b-a).map(rank=>({rank,teams:by[rank]}));
-  if(await tsSave({nowOn:"teamawards",call:null,screen:null,teamShow:{at:Date.now(),n:0,steps}})) $("hTsStatus").textContent="모두의 무대에서 시작했어요. 아래 무대에서 바로 볼 수 있어요.";
+  if(await tsSave({nowOn:"teamawards",call:null,screen:null,teamShow:{at:Date.now(),n:0,steps}})) $("hTsStatus").textContent="모두의 무대에서 시작했어요.";
 }
 /* ---------- 시상: 마감하고 부르면 후보가 무대로, 발표하면 1위가 앞으로 나와 상을 받아요 ---------- */
 const castNow=()=>{ const v=config.call&&!tsNow()?voteBy(config.call.id):null; return v&&v.state!=="open"?v:null; };
@@ -1817,6 +1901,8 @@ function wire(){
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
   $("nick").oninput=()=>{ const k=nameKey($("nick").value), L=k.length>2&&LABS.find(l=>nameKey(l.prof)===k||(l.id==="lim"&&k==="임저스틴")); if(L){ if(!pick.was) pick.was={badge:pick.badge,lab:pick.lab}; pick.badge="교수님"; pick.lab=L.id; } else if(pick.was){ pick.badge=pick.was.badge; pick.lab=pick.was.lab; pick.was=null; } renderEntry(); };
   BAL.forEach((q,i)=>$("hBalQ").append(new Option("문제 "+(i+1)+". "+q[0],i+1))); $("hBalQ").onchange=()=>{ balPick=true; renderBal(); }; $("hBalPts").onchange=()=>renderBal(); $("bbClose").onclick=balClose; setInterval(balTick,250);
+  $("hScreen").onclick=()=>{ const w=window.open(location.pathname+"?screen=1","usdlscreen","popup,width=1280,height=760"); $("hScreenStatus").textContent=w?"열었어요. 창을 큰 스크린으로 옮기고 화면을 한 번 누르면 전체 화면이 돼요.":"창이 막혔어요. 주소창에서 팝업을 허용하고 다시 눌러 주세요."; };
+  for(const x of ["hDrSrc","hDrN","hDrOnce"]) $(x).onchange=()=>renderDraw(); $("dbClose").onclick=drClose;
   $("nameAgain").onclick=()=>{ $("nick").value=""; $("nick").oninput(); $("nameField").scrollIntoView({block:"nearest"}); };
   $("enterBtn").onclick=()=>{ show("entryView"); renderEntry(); if(!roster) $("nick").focus(); };
   $("previewBtn").onclick=()=>{ show("entryView"); renderEntry(); if(!roster) $("nick").focus(); };
@@ -1873,7 +1959,7 @@ function wire(){
   $("hSoloReset").onclick=async()=>{ if(!confirm("매칭 결과와 모든 성향 답변을 지울까요?")) return;
     try{ await fx.set(R("solo"),null); await fx.set(R("soloMatch"),null); soloDraft=null; $("hSoloStatus").textContent="초기화했어요."; }
     catch(e){ $("hSoloStatus").textContent="초기화하지 못했어요."; } };
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("balBoard").hidden) balClose(); else if(!document.querySelector(".bigboard:not([hidden])")) theater(false); $("tsBoard").hidden=true; $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("drawBoard").hidden) drClose(); else if(!$("balBoard").hidden) balClose(); else if(!document.querySelector(".bigboard:not([hidden])")) theater(false); $("tsBoard").hidden=true; $("voteBoard").hidden=true; $("gbBoard").hidden=true; $("bigBoard").hidden=true; $("matchBoard").hidden=true; } });
   $("glitBtn").onclick=()=>throwGlitter(false); let clapT=0; $("clapBtn").onclick=()=>{ const n=Date.now(); if(n-clapT<350) return; clapT=n; emote("👏"); }; $("hFire").onclick=()=>throwGlitter(true); $("hClap").onclick=()=>throwGlitter("clap");
   $("goTeamBtn").onclick=()=>goTeam();
   $("changeTeamBtn").onclick=()=>{ const tc=$("teamChange"); tc.hidden=!tc.hidden; renderTeams(); };
@@ -1884,7 +1970,7 @@ function wire(){
 }
 
 /* ---------- boot ---------- */
-function becomeHost(){ if(canEdit) return; canEdit=true; $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); renderLog(); renderBal(); }
+function becomeHost(){ if(canEdit||SCREEN) return; canEdit=true; document.querySelector(".wrap").classList.add("hostlay"); $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); renderLog(); renderBal(); renderDraw(); }
 function failGate(msg){ $("gateNote").dataset.err=msg; $("gateNote").textContent=msg; $("liveText").textContent="연결 안 됨"; }
 async function boot(){
   drawPlan(); startCurtains(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
@@ -1903,24 +1989,24 @@ async function boot(){
     const app = appM.initializeApp(cfg);
     const cred = await authM.signInAnonymously(authM.getAuth(app));
     uid = cred.user.uid;
-    fx = {...dbM, db: dbM.getDatabase(app)};
+    fx = {...dbM, db: dbM.getDatabase(app)}; if(SCREEN){ uid="screen"; enterScreen(); }
   }catch(e){ console.error(e); failGate("가상 연구실에 연결하지 못했어요. 새로고침해 주세요."); return; }
 
   fx.onValue(R(".info/serverTimeOffset"), s=>{ serverOffset = s.val()||0; });
   fx.onValue(R(".info/connected"), s=>{ const c=!!s.val(); $("liveChip").classList.toggle("live",c); if(c&&me){ armPresence(); sendPresence(true); } });
   const timer=setTimeout(()=>{ $("gateNote").textContent="입장 정보를 아직 불러오지 못했어요. 잠시만 기다려 주세요."; },10000);
-  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); renderTeamShow(); castSync(); renderScreen(); if(canEdit) renderHostVote(); lookStage(); renderBal(); if(canEdit)fillHost();
+  fx.onValue(R("config"), s=>{ clearTimeout(timer); config=s.val()||{}; renderGate(); renderSchedule(); renderTeamShow(); castSync(); renderScreen(); if(canEdit) renderHostVote(); lookStage(); renderBal(); renderDraw(); if(canEdit)fillHost();
       if(saved && !me && (isOpen()||canEdit)) enterLab(saved); },
     ()=>{ clearTimeout(timer); failGate("입장 정보를 읽을 수 없어요. 데이터베이스 규칙을 확인해 주세요."); });
   fx.onValue(R("teams"), s=>{ teams = s.val()||{}; renderTeams(); applyRoster(); renderBal(); }, ()=>{});
-  fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); renderLog(); if(!$("entryView").hidden) renderEntry(); }, ()=>{});
-  fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); renderLog(); renderBal(); }, ()=>{});
+  fx.onValue(R("roster"), s=>{ roster = s.val(); tsPaint(); renderTeams(); applyRoster(); renderLog(); renderDraw(); if(!$("entryView").hidden) renderEntry(); }, ()=>{});
+  fx.onValue(R("checkin"), s=>{ $("checkChip").hidden=false; $("checkN").textContent=s.size; checkins=s.val()||{}; renderPersonal(); renderLog(); renderBal(); renderDraw(); }, ()=>{});
   fx.onValue(R("solo"), s=>{ soloData=s.val()||{}; if(soloData[uid] && soloDraft && !Object.keys(soloDraft.me).length && !Object.keys(soloDraft.want).length) soloDraft=null; renderSolo(); }, ()=>{});
   fx.onValue(R("soloMatch"), s=>{ soloMatch=s.val()||{}; renderSolo(); renderScreen(); }, ()=>{});
   fx.onValue(R("buzz"), s=>{ buzz=s.val()||{}; renderBuzz(); }, ()=>{});
   fx.onValue(R("vote/rounds"), s=>onVoteRounds(s.val()), ()=>{});
   fx.onValue(R("vote/options"), s=>{ voteO=s.val()||{}; renderVote(); }, ()=>{});
-  fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); renderLog(); }, ()=>{});
+  fx.onValue(R("presence"), s=>{ presData = s.val()||{}; if(me) renderPeers(); renderLog(); renderDraw(); }, ()=>{});
   fx.onValue(R("hostClaims/"+uid), s=>{ if(s.exists() && !claiming) becomeHost(); }, ()=>{});
   startGuestbook();
   renderGate();
