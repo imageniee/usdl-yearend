@@ -150,7 +150,7 @@ let fx,db,uid,host=false,cfg=null,letters={},unsub=null,sub="",shown=new Set();
 let wasOpen=null, delay=0;
 const R=p=>fx.ref(db,p), OTHER="__other";
 const norm=n=>String(n||"").replace(/\s+/g,"").replace(/(교수님|교수|선배님|선배|박사님|님)$/,"");
-const list=()=>Object.entries(letters||{}).filter(([,l])=>l&&l.text).map(([id,l])=>({id,to:String(l.to||""),text:String(l.text)}));
+const list=()=>Object.entries(letters||{}).filter(([,l])=>l&&l.text&&l.to!=="__geum").map(([id,l])=>({id,to:String(l.to||""),text:String(l.text)}));
 const names=()=>Array.isArray(cfg&&cfg.names)?cfg.names:[];
 
 function watch(){ // 편지는 우체통이 열린 뒤에만(진행자는 언제나) 읽을 수 있어요
