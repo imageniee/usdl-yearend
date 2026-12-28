@@ -198,6 +198,9 @@ textarea{resize:vertical;min-height:70px}
 .hcol{display:flex;flex-direction:column;gap:14px;min-width:0}
 .hsec{border:1px solid rgba(230,184,95,.3);border-radius:10px;background:rgba(5,3,1,.66);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .hsec h4{margin:0;font:400 20px/1.2 var(--display);color:var(--g2)}
+.hsec h4 button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:calc(100% + 32px);margin:-14px -16px;padding:14px 16px;min-height:48px;cursor:pointer;border-radius:10px}.hsec h4 button:hover{background:rgba(230,184,95,.1)}.hsec h4 button:focus-visible{outline:2px solid var(--g1);outline-offset:-3px}
+.hsec h4 button::after{content:"접기 ▴";flex:none;font:14px/1 var(--body,inherit);color:var(--hm)}.hsec.shut h4 button::after{content:"펼치기 ▾"}.hsec.shut>:not(h4){display:none!important}
+.hfoldall{display:flex;justify-content:flex-end;gap:8px;grid-column:1/-1}.host .hfoldall .btn{min-height:38px;padding:4px 14px;font-size:14px}
 .hsec .note,.hsec .status,.hsec label.f{color:var(--hm);margin:0}.hsec .status:empty{display:none}
 .host .btn{min-height:42px;border-color:rgba(230,184,95,.55);color:var(--g1);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:normal}
 .host .btn:hover{background:rgba(230,184,95,.16)}
@@ -490,6 +493,7 @@ button.vo:hover{background:#241908}.vo:disabled{cursor:default;color:var(--ink)}
         <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="hgrid">
+        <div class="hfoldall"><button class="btn" id="hShutAll" type="button">모두 접기</button><button class="btn" id="hOpenAll" type="button">모두 펼치기</button></div>
         <div class="hcol">
           <section class="hsec">
             <h4>큰 스크린</h4>
@@ -2053,7 +2057,13 @@ function wire(){
 }
 
 /* ---------- boot ---------- */
-function becomeHost(){ if(canEdit||SCREEN) return; canEdit=true; document.querySelector(".wrap").classList.add("hostlay"); $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); renderLog(); renderBal(); renderDraw(); geumWatch(); }
+function hsecFold(){
+  const K="usdl-host-folds", S=[...document.querySelectorAll("#hostCard .hsec")]; let F=[]; try{ F=JSON.parse(localStorage.getItem(K))||[]; }catch(e){} if(!Array.isArray(F)) F=[];
+  const set=(s,shut)=>{ s.classList.toggle("shut",shut); s.querySelector("h4 button").setAttribute("aria-expanded",String(!shut)); }, keep=()=>{ try{ localStorage.setItem(K,JSON.stringify(S.filter(s=>s.classList.contains("shut")).map(s=>s.dataset.t))); }catch(e){} };
+  for(const s of S){ const h=s.querySelector("h4"), b=document.createElement("button"); b.type="button"; b.textContent=s.dataset.t=h.textContent; h.replaceChildren(b); b.onclick=()=>{ set(s,!s.classList.contains("shut")); keep(); }; set(s,F.includes(s.dataset.t)); }
+  $("hShutAll").onclick=()=>{ S.forEach(s=>set(s,true)); keep(); }; $("hOpenAll").onclick=()=>{ S.forEach(s=>set(s,false)); keep(); };
+}
+function becomeHost(){ if(canEdit||SCREEN) return; canEdit=true; document.querySelector(".wrap").classList.add("hostlay"); $("previewBtn").hidden=false; tsPaint(); $("hostCard").hidden=false; $("hostLogin").hidden=true; hsecFold(); fillHost(); fillTeamHost(); renderSolo(); renderBuzz(); voteHostWatch(); renderLog(); renderBal(); renderDraw(); geumWatch(); }
 function failGate(msg){ $("gateNote").dataset.err=msg; $("gateNote").textContent=msg; $("liveText").textContent="연결 안 됨"; }
 async function boot(){
   drawPlan(); startCurtains(); wire(); renderSchedule(); buildEntry(""); renderGate(); show("gateView");
